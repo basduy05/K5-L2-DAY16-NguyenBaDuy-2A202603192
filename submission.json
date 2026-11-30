@@ -14,7 +14,7 @@
       "name": "Small-Box Disagreement (SSDlite320 vs YOLO11m) + Ablation (CLIP, DINOv2 MaxSim, Hybrid Fusion)",
       "seed": null
     },
-    "split_rule": "Lay mau ngau nhien co dinh seed=16 tu 5000 anh COCO 2017 validation hop le: tach 30 anh dev (4 anh loi mau) va 120 anh pool (0 cap trung pHash<=4 xuyen tap); khoa nhan GT cua pool trong data/hidden_eval_gt.json.",
+    "split_rule": "Lay mau ngau nhien co dinh seed=16 tu 5000 anh COCO 2017 validation hop le: tach 30 anh dev (4 anh loi mau) va 120 anh pool (0 cap trung pHash<=4 xuyen tap); tach nhan GT cua pool vao data/hidden_eval_gt.json theo quy trinh; kiem AST chi ra soat tham chieu truc tiep trong hai module, khong chung minh lich su truy cap hay khoa quyen he dieu hanh.",
     "verification_rule": "Chi mo data/hidden_eval_gt.json sau khi da chot danh sach K=20 anh; khop GT person nho (bbox_area < 1024 px2, iscrowd=0) voi du doan SSDlite320 tai nguong tin cay >= 0.30 va IoU >= 0.50.",
     "k": 20,
     "target_failure": "Anh chua it nhat 1 doi tuong person kich thuoc nho (bbox_area < 32x32 = 1024 px2) ma Target Model torchvision SSDlite320 (conf >= 0.30, IoU >= 0.50) bo sot."

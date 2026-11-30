@@ -12,7 +12,7 @@
 | :---: | :--- | :--- | :---: | :---: |
 | **01** | Bìa & Phân công 4 thành viên | **Nguyễn Bá Duy (`2A202603192`)** | `00:00 – 00:30` | `00:00 – 00:45` |
 | **02** | Vấn đề, định nghĩa lỗi & giả thuyết $H_1$ | **Nguyễn Bá Duy (`2A202603192`)** | `00:30 – 01:15` | `00:45 – 02:00` |
-| **03** | Cơ sở nghiên cứu `[R03, R04, R06, R10, R26]` | **Nguyễn Bá Duy (`2A202603192`)** | `01:15 – 02:00` | `02:00 – 03:15` |
+| **03** | Cơ sở nghiên cứu `[R03, D2, R06, R10, R26]` | **Nguyễn Bá Duy (`2A202603192`)** | `01:15 – 02:00` | `02:00 – 03:15` |
 | **04** | Dữ liệu 150 ảnh, bản quyền & Zero-Leakage | **Hoàng Nhật Anh (`2A202603183`)** | `02:00 – 02:50` | `03:15 – 04:45` |
 | **05** | Kiến trúc PoC & 5 nhánh đối chứng ($K=20$) | **Nguyễn Đức Cường (`2A202603040`)** | `02:50 – 03:40` | `04:45 – 06:00` |
 | **06** | Kết quả định lượng (`17/20 = 85.0%`) | **Phạm Mạnh Hùng (`2A202603240`)** | `03:40 – 04:30` | `06:00 – 07:15` |
@@ -42,9 +42,9 @@
 - *Action Cue:* Nhấn lần lượt 3 nút trên mô phỏng góc phải: `1. Ảnh gốc` → `2. SSDlite320 (320×320)` → `3. Auxiliary YOLO11m (640)`.
 
 ### SLIDE 03: Cơ Sở Nghiên Cứu Kỹ Thuật (Nguyễn Bá Duy — `2A202603192`)
-> "Để trả lời câu hỏi này, nhóm đã đọc và đối chiếu 4 nguồn kỹ thuật trong danh mục tham khảo `[R03, R04, R06, R10, R26]`:
+> "Để trả lời câu hỏi này, nhóm đối chiếu các nguồn kỹ thuật trong danh mục tham khảo `[R03, D2, R06, R10, R26]`:
 > Thứ nhất, **Slide 58 & tài liệu FiftyOne `[R10]`** gợi ý phương pháp `Embedding-MaxSim`: lấy vector đặc trưng chuẩn hóa L2 và xếp hạng theo độ tương đồng cosine cực đại với các ảnh lỗi mẫu ở tập phát triển.
-> Thứ hai, nhóm so sánh giữa **CLIP `[R06]`** (mạnh về ngữ nghĩa cảnh) và **DINOv2 `[R04]`** (học tự giám sát, giữ cấu trúc không gian tốt hơn).
+> Thứ hai, nhóm so sánh giữa **CLIP `[R06]`** (mạnh về ngữ nghĩa cảnh) và **DINOv2 `[D2]`** (học tự giám sát). Cả hai nhánh dùng embedding toàn ảnh. `[D2]` là nguồn DINOv2 nhóm bổ sung; `[R04]` trong slide giảng viên nói về DINOv3.
 > Thứ ba, lấy cảm hứng từ **Wang & Zhao CVPR 2025 `[R03]`**, nhóm đề xuất nhánh **Small-Box Disagreement**: dùng bất đồng giữa Target Model (`SSDlite320`) và một Auxiliary Detector mạnh hơn (`YOLO11m`) chỉ trên các box kích thước nhỏ `< 1024 px²`, kết hợp lọc trùng lặp bằng `pHash`.
 > Tiếp theo, xin mời bạn **Hoàng Nhật Anh** trình bày phần dữ liệu và kiểm soát quyền sử dụng."
 
@@ -67,11 +67,11 @@
 **Thời lượng bổ sung:** khoảng 75–105 giây cho hai đoạn mới. Nếu giữ mốc 7 phút, dùng mỗi đoạn 1–2 câu và rút ngắn phần liệt kê phương pháp. Số slide giữ nguyên 10.
 
 ### SLIDE 05: Kiến Trúc PoC & 5 Nhánh Đối Chứng (Nguyễn Đức Cường — `2A202603040`)
-> "Để chứng minh công bằng, cả 5 nhánh đều chạy trên **cùng 120 ảnh `pool`**, **cùng ngân sách `K = 20` ảnh** và không đọc nhãn `pool`:
+> "Để so sánh cùng điều kiện, cả 5 nhánh đều chạy trên **cùng 120 ảnh `pool`**, **cùng ngân sách `K = 20` ảnh** và không đọc nhãn `pool`:
 > - Nhánh 1 là **Baseline chọn ngẫu nhiên**: nhóm chạy tổng cộng 5 seeds (`16..20`), bao gồm `seed=16` để đo độ dao động.
 > - Nhánh 2 và 3 là **Embedding MaxSim** theo Slide 58, lần lượt dùng **CLIP** và **DINOv2** so với 4 ảnh `seed_errors`.
 > - Nhánh 4 là **Hybrid Fusion + pHash Dedup**, trộn điểm CLIP và Disagreement với `alpha = 0.50` rồi lọc trùng.
-> - Nhánh 5 là **Proposed: Small-Box Disagreement** — tính tổng độ tin cậy các box `person` nhỏ `< 1024 px²` mà `YOLO11m` phát hiện (`conf >= 0.35`) nhưng `SSDlite320` bỏ sót (`IoU < 0.50`).
+> - Nhánh 5 là **Proposed: Small-Box Disagreement** — tính tổng độ tin cậy các box `person` nhỏ `< 1024 px²` mà `YOLO11m` phát hiện (`conf >= 0.35`) nhưng `SSDlite320` bỏ sót (`IoU < 0.50`). Khi YOLO không có khung nhỏ đủ ngưỡng, dùng điểm dự phòng từ khung nhỏ SSDlite trong `[0.10, 0.30)`. Hai nguồn xếp chung theo điểm.
 > Mời **Phạm Mạnh Hùng** trình bày kết quả thực đo."
 
 ### SLIDE 06: Kết Quả Định Lượng (Phạm Mạnh Hùng — `2A202603240`)

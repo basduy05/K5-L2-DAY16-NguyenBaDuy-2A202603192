@@ -86,11 +86,11 @@ Kết quả ví dụ: đối chứng 0/2, cách của nhóm 1/2, chênh lệch *
 
 - **Phạm vi & vấn đề thực tế:** Các mô hình phát hiện đối tượng tối ưu tốc độ trên thiết bị biên như `torchvision` **SSDlite320 MobileNetV3** (`[R26]`) thường resize ảnh đầu vào về `320×320`, làm mất chi tiết không gian và thường xuyên **bỏ sót người ở xa hoặc có kích thước nhỏ**.
 - **Định nghĩa lỗi mục tiêu (chốt trước khi đo):** Một ảnh được tính là chứa lỗi mục tiêu khi có ít nhất `1` nhãn chuẩn `person` (`iscrowd=0`) có diện tích khung bao `bbox_area < 32×32 = 1024 px²` nhưng `SSDlite320` (`conf >= 0.30`) không có dự đoán `person` nào đạt `IoU >= 0.50`.
-- **Giả thuyết nghiên cứu ($H_1$):** Trong kho ảnh chưa gán nhãn (`pool`, $N = 120$), các phương pháp khai thác có chủ đích — đặc biệt là **Embedding MaxSim** (`[R10]`, `[R04]`, `[R06]`, Slide 58) và **Small-Box Disagreement** giữa Target Model (`SSDlite320`) với Auxiliary Detector (`YOLO11m`, mở rộng từ `[R03]`) — sẽ đạt tỷ lệ thu hồi ảnh lỗi mục tiêu (`Hit Rate @ 20`) cao hơn rõ rệt so với **chọn ngẫu nhiên (`Random@20`)** trên cùng ngân sách $K = 20$ ảnh.
+- **Giả thuyết nghiên cứu ($H_1$):** Trong kho ảnh chưa gán nhãn (`pool`, $N = 120$), các phương pháp khai thác có chủ đích — đặc biệt là **Embedding MaxSim** (`[R10]`, `[D2]`, `[R06]`, Slide 58) và **Small-Box Disagreement** giữa Target Model (`SSDlite320`) với Auxiliary Detector (`YOLO11m`, mở rộng từ `[R03]`) — sẽ đạt tỷ lệ thu hồi ảnh lỗi mục tiêu (`Hit Rate @ 20`) cao hơn rõ rệt so với **chọn ngẫu nhiên (`Random@20`)** trên cùng ngân sách $K = 20$ ảnh.
 - **Tài liệu kỹ thuật đã đọc:**
   - `[R26]` **Torchvision SSDlite320 MobileNetV3 Large** — cơ chế mất thông tin phân giải nhỏ ở lưới đặc trưng `320×320`.
   - `[R10]` **FiftyOne Similarity Search** & Slide 58 — biểu diễn vector chuẩn hóa L2 và xếp hạng `scores = (E_pool @ E_seed.T).max(axis=1)`.
-  - `[R06]` **OpenAI CLIP (`clip-vit-base-patch32`)** & `[R04]` **Meta DINOv2 (`dinov2-small`)** — đối chiếu biểu diễn ngữ nghĩa toàn cảnh (CLIP) với đặc trưng cấu trúc không gian tự giám sát (DINOv2).
+  - `[R06]` **OpenAI CLIP (`clip-vit-base-patch32`)** & `[D2]` **DINOv2 (`facebook/dinov2-small`)** — hai nhánh trích embedding toàn ảnh để so sánh cosine với ảnh lỗi mẫu. Nguồn `[D2]`: [mã nguồn DINOv2](https://github.com/facebookresearch/dinov2), [model card dinov2-small](https://huggingface.co/facebook/dinov2-small). `[D2]` là mã tham khảo bổ sung của nhóm; `[R04]` trong slide giảng viên chỉ **DINOv3**, không phải mô hình nhóm đã chạy.
   - `[R03]` **Wang & Zhao (CVPR 2025 — Uncertainty Meets Diversity)** — kết hợp tín hiệu bất đồng mô hình và khử trùng lặp `pHash` để giữ độ đa dạng cảnh.
 
 ### Dữ liệu và quyền sử dụng
@@ -98,7 +98,7 @@ Kết quả ví dụ: đối chứng 0/2, cách của nhóm 1/2, chênh lệch *
 - **Nguồn dữ liệu & lý do chọn:** Trích mẫu ngẫu nhiên có tái lập (`seed = 16`) gồm **150 ảnh** từ `5.000` ảnh hợp lệ của **COCO 2017 `validation`** (`COCO-2017-Val`), đảm bảo có đa dạng bối cảnh đường phố, công viên, bãi biển, thể thao và trong nhà có người ở nhiều tỷ lệ kích thước.
 - **Phân chia tập & chống rò rỉ nhãn (Zero-Leakage):**
   - `role = dev` (`30` ảnh): Chạy `SSDlite320` đối chiếu với `data/dev_gt.json`, thu được **4 ảnh lỗi mẫu** (`coco-val-136633`, `coco-val-207306`, `coco-val-282037`, `coco-val-424551`).
-  - `role = pool` (`120` ảnh): Tỷ lệ nền thực tế chứa lỗi mục tiêu là **18/120 (15.00%)**. Nhãn GT của `pool` được tách và khóa hoàn toàn trong `data/hidden_eval_gt.json`; các mô-đun `src/target_model.py` và `src/methods.py` chỉ đọc ảnh thô (được kiểm chứng tự động bằng AST test).
+  - `role = pool` (`120` ảnh): Tỷ lệ nền đo sau đánh giá là **18/120 (15.00%)**. Nhãn GT của `pool` được tách vào `data/hidden_eval_gt.json`; quy trình chọn ảnh dùng ảnh, dự đoán và dữ liệu dev trước khi chấm danh sách với nhãn pool. Kiểm AST không tìm thấy tham chiếu trực tiếp đến nhãn pool trong `src/target_model.py` và `src/methods.py`; kiểm này không chứng minh lịch sử truy cập hoặc khóa quyền truy cập hệ điều hành.
   - **Kiểm gần trùng:** Đã tính lại toàn bộ **3.600 cặp** giữa `dev` và `pool`: **0 cặp** có khoảng cách `pHash Hamming <= 4`; khoảng cách nhỏ nhất là **16**. Các ID `scene-001`… được giữ để tương thích kết quả nhóm, nhưng thực chất là cụm pHash ước lượng (`<= 6`), **chưa xác nhận là những cảnh độc lập**. Minh chứng: [data_audit.json](contributions/2A202603183/evidence/data_audit.json).
 - **Quyền sử dụng & chia sẻ:**
   - `data_manifest.csv` ghi đủ 16 cột cho toàn bộ 150 ảnh kèm `source_url`, `source_item_id`, `license_ref` (CC BY 2.0: 28 ảnh; CC BY-SA 2.0: 11 ảnh; CC BY-NC 2.0: 22 ảnh; CC BY-NC-SA 2.0: 48 ảnh; CC BY-NC-ND 2.0: 33 ảnh; CC BY-ND 2.0: 8 ảnh) và `checksum` SHA-256 thực tế.
@@ -109,7 +109,7 @@ Kết quả ví dụ: đối chứng 0/2, cách của nhóm 1/2, chênh lệch *
 
 ### Cài đặt và chạy lại
 
-- **Môi trường đã kiểm chứng:** Python 3.14 (hỗ trợ 3.10+), `torch 2.13.0+cpu`, `torchvision 0.28.0+cpu`, `ultralytics 8.4.215`, `transformers 5.16.1`, `ImageHash 4.3.2`, `pandas 3.0.3`, `numpy 2.4.6`, `matplotlib 3.10.9`, `pytest 9.2.0` (liệt kê trong [requirements.txt](requirements.txt)).
+- **Môi trường được ghi trong bản nộp ban đầu:** Python 3.14, `torch 2.13.0+cpu`, `torchvision 0.28.0+cpu`, `ultralytics 8.4.215`, `transformers 5.16.1`, `ImageHash 4.3.2`, `pandas 3.0.3`, `numpy 2.4.6`, `matplotlib 3.10.9`, `pytest 9.2.0`. [Ghi chép chạy lại của Cường](docs/cuong_poc_engineering.md#2-kết-quả-dry-run-trên-máy-sạch-30112026) mô tả môi trường khác; giữ riêng hai bản ghi. [requirements.txt](requirements.txt) chỉ đặt giới hạn phiên bản tối thiểu (`>=`), chưa khóa chính xác môi trường nào.
 - **Tham số cố định (`src/config.py`):** `seed = 16`, `total_images = 150`, `dev_size = 30`, `k = 20`, `small_area_px2 = 1024.0`, `target_conf = 0.30`, `aux_conf = 0.35`, `iou_match = 0.50`, `phash_dedup_thresh = 6`.
 - **Lệnh chạy lại toàn trình (từ thư mục `A/`):**
 
@@ -124,10 +124,10 @@ pytest -q tests/test_submission_contract.py
 
 ### Đối chứng và kết quả
 
-- **Điều kiện so sánh:** Tất cả các phương pháp cùng chọn đúng `K = 20` ảnh trên cùng kho ứng viên `pool` (`N = 120` ảnh, đơn vị đếm: `image`), hoàn toàn mù với `hidden_eval_gt.json`.
+- **Điều kiện so sánh:** Tất cả các phương pháp cùng chọn đúng `K = 20` ảnh trên cùng kho ứng viên `pool` (`N = 120` ảnh, đơn vị đếm: `image`). Quy trình tách bước chọn khỏi bước chấm bằng nhãn pool; giới hạn của kiểm AST được nêu ở phần dữ liệu.
 - **Bảng kết quả tổng hợp** (nguồn máy đọc được: [selected.csv](evidence/selected.csv), [ablation_table.csv](evidence/ablation_table.csv), [ablation_summary.json](evidence/ablation_summary.json), [per_image_eval.csv](evidence/per_image_eval.csv)):
 
-| Phương pháp | Trúng lỗi / 20 | Hit Rate @ 20 | Số `person` nhỏ bỏ sót tìm được | Cụm pHash độc lập | Chênh lệch vs Random (5-seed mean) |
+| Phương pháp | Trúng lỗi / 20 | Hit Rate @ 20 | Số `person` nhỏ bỏ sót tìm được | Cụm pHash ước lượng | Chênh lệch vs Random (5-seed mean) |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | **Baseline: Random (`seed=16`)** | `2 / 20` | `10.00%` | 11 | 20 | `-4.00 pp` |
 | **Baseline: Random (5 seeds `16..20`)** | `2.8 / 20` | `14.00% ± 7.35%` | — | — | Đối chứng chuẩn |
@@ -135,6 +135,8 @@ pytest -q tests/test_submission_contract.py
 | **Ablation 2: DINOv2 Embedding MaxSim** | `7 / 20` | `35.00%` | 36 | 20 | `+21.00 pp` (`2.50×`) |
 | **Ablation 3: Hybrid Fusion + pHash Dedup** | `14 / 20` | `70.00%` | 83 | 20 | `+56.00 pp` (`5.00×`) |
 | **Proposed: Small-Box Disagreement (`SSDlite320` vs `YOLO11m`)** | **`17 / 20`** | **`85.00%`** | **`88`** | **`20`** | **`+71.00 pp`** (`6.07×`) |
+
+- **Cách tính điểm Proposed:** cộng độ tin cậy các khung người nhỏ của YOLO đủ ngưỡng không khớp SSDlite. Nếu không có khung nhỏ YOLO đủ ngưỡng, dùng `0,05 × tổng score` khung nhỏ SSDlite trong `[0,10; 0,30)`. Hai nguồn tín hiệu xếp chung theo điểm; lọc ưu tiên hai tầng mới là đề xuất cho lượt sau.
 
 - **Biểu đồ minh chứng:** [comparison_bar.png](evidence/figures/comparison_bar.png) và [ablation_seed_stability.png](evidence/figures/ablation_seed_stability.png).
 - **Diễn giải kết quả:** `Small-Box Disagreement` có **17/20** ảnh được chọn chứa lỗi mục tiêu (`85.00%`). Số này tương ứng **17/18** ảnh có lỗi trong toàn kho. Trong 20 ảnh được chọn, có 88 người nhỏ bị bỏ sót và 20 nhóm theo ngưỡng pHash. Với 4 ảnh lỗi mẫu, `DINOv2 MaxSim` đạt `35.00%` và `CLIP MaxSim` đạt `25.00%`.
@@ -152,7 +154,7 @@ pytest -q tests/test_submission_contract.py
 ### Demo và đóng góp
 
 - **Phân công & đóng góp nhóm 4 thành viên (`Nhóm A-005`, xem chi tiết tại [TEAM_PLAN.md](TEAM_PLAN.md)):**
-  - **Nguyễn Bá Duy (`2A202603192` — Research, Architecture & Integration Lead):** Nghiên cứu `[R03]`, `[R04]`, `[R06]`, `[R10]`, `[R26]`; chốt định nghĩa `target_failure` (`< 1024 px²`), `IoU = 0.50`, thiết kế ablation, tổng hợp `README.md` / `TEAM_PLAN.md`, quản trị repo GitHub và trình bày Slide 01–03, 09.
+  - **Nguyễn Bá Duy (`2A202603192` — Research, Architecture & Integration Lead):** Nghiên cứu `[R03]`, `[D2]`, `[R06]`, `[R10]`, `[R26]`; chốt định nghĩa `target_failure` (`< 1024 px²`), `IoU = 0.50`, thiết kế ablation, tổng hợp `README.md` / `TEAM_PLAN.md`, quản trị repo GitHub và trình bày Slide 01–03, 09.
   - **Hoàng Nhật Anh (`2A202603183` — Data, Licensing & Zero-Leakage Lead):** Xây dựng `src/prepare_data.py`, tạo `data_manifest.csv` 150 dòng chuẩn `day16-codex-v1` kèm SHA-256 & kiểm tra quyền từng license (`share_allowed`), tách `dev`/`pool` (`0` near-dup), viết `tests/test_submission_contract.py` và trình bày Slide 04.
   - **Nguyễn Đức Cường (`2A202603040` — PoC & Baseline Engineering Lead):** Triển khai `src/target_model.py` (`SSDlite320`, `YOLO11m`) và `src/methods.py` (`Random` 5-seed, `CLIP`, `DINOv2`, `Small-Box Disagreement`, `Hybrid + pHash`), đảm bảo chạy lại 1 lệnh và trình bày Slide 05, 07.
   - **Phạm Mạnh Hùng (`2A202603240` — Evaluation, Error Analysis & Presentation Lead):** Xây dựng `src/evaluate.py`, xuất `evidence/selected.csv`, `ablation_*`, 3 biểu đồ/lưới ảnh minh họa (`374545`, `411754`, `225670`, `252716`), thiết kế slide [slides_day16_de_a.html](presentation/slides_day16_de_a.html), kịch bản [presentation_script.md](presentation/presentation_script.md) và trình bày Slide 06–09.

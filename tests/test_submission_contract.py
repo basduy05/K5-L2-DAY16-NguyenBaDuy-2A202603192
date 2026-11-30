@@ -1,4 +1,4 @@
-"""Automated contract, license, budget, and zero-leakage tests for Day 16 Track A."""
+"""Automated contract, license metadata, budget, and direct GT-reference checks for Day 16 Track A."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ from src.config import (
 
 
 def test_no_leakage_in_selection_modules() -> None:
-    """Target inference and selection modules must never reference hidden_eval_gt."""
+    """Check direct GT references in two modules; this does not attest access history."""
     forbidden = {"HIDDEN_EVAL_GT_PATH", "hidden_eval_gt"}
     for rel in ["src/target_model.py", "src/methods.py"]:
         text = (SUBMISSION_ROOT / rel).read_text(encoding="utf-8")

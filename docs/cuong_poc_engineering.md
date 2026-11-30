@@ -19,8 +19,9 @@ phải tải bù.
 Thử trên một bản `git clone` mới: xóa `outputs/*.json` và `.cache/embeddings_*`, rồi chạy lại
 SSDlite320, YOLO11m (tự tải bản v8.4.0), CLIP và DINOv2 trên CPU.
 
-Môi trường: Windows 11, Python 3.13, torch 2.15.0+cpu, torchvision 0.29.2, ultralytics 8.4.222,
-transformers 5.24.1.
+Môi trường được ghi cho lượt chạy lại này: Windows 11, Python 3.13, torch 2.15.0+cpu, torchvision 0.29.2,
+ultralytics 8.4.222, transformers 5.24.1. Đây là bản ghi riêng với môi trường bản nộp ban đầu trong README;
+`requirements.txt` chỉ quy định phiên bản tối thiểu, chưa phải tệp khóa môi trường.
 
 | Hạng mục | Kết quả |
 |---|---|
@@ -37,7 +38,8 @@ dùng **`yolo11n.pt`**, một model khác. Số liệu Proposed khi đó không 
 
 ## 3. Proposed lấy điểm từ đâu (`evidence/method_signal_breakdown.csv`)
 
-`score_small_disagreement` có **2 tầng tín hiệu** (docstring trong `src/methods.py` đã ghi rõ):
+`score_small_disagreement` có **2 nguồn tín hiệu** (docstring trong `src/methods.py` đã ghi rõ).
+Cả hai dùng chung một điểm để xếp hạng; chưa áp dụng lọc ưu tiên hai tầng. Fallback có thể đứng trên ảnh có điểm bất đồng thấp.
 
 | Tầng | Điều kiện | Ảnh trong top-20 | Đúng |
 |---|---|---|---|
@@ -49,7 +51,7 @@ dùng **`yolo11n.pt`**, một model khác. Số liệu Proposed khi đó không 
 - 17 hit đứng liền nhau ở rank 1–17. Cả 3 ảnh sai đều nằm cuối danh sách (rank 18–20).
 - **Đính chính ca sai `coco-val-225670` (rank 18):** YOLO11m **không** có box người nhỏ nào ≥ 0,35
   ở ảnh này. Điểm 0,4652 đến từ tầng fallback: SSDlite sinh rất nhiều box "person" score thấp quanh
-  khán đài và băng rôn. README và kịch bản Slide 08 đang ghi "YOLO11m sinh false positive", cần sửa lại.
+  khán đài và băng rôn. **Đã đồng bộ:** README, slide 08 và kịch bản chung đã sửa mô tả này ở phần tích hợp của Hùng (`1b5bba0`, merge `904ab0a`).
 - Ca sai thật của tầng bất đồng là `coco-val-268000` (rank 19, YOLO11m có 1 box nhỏ không khớp).
 
 ## 4. Vì sao Hybrid (70%) thua Disagreement (85%) (`evidence/hybrid_vs_proposed_swap.csv`)
@@ -63,15 +65,16 @@ So với Proposed, Hybrid (`0,5·CLIP + 0,5·Disagreement`, rồi lọc pHash) *
 - **pHash dedup không đóng góp gì:** mọi nhánh đều có 20/20 cụm pHash, nên không ảnh nào bị lọc.
   Toàn bộ mức giảm đến từ thành phần CLIP.
 - **Nguyên nhân gốc:** sau min-max, CLIP có biên độ hẹp nhưng được trọng số ngang Disagreement. Tín hiệu
-  "cảnh giống ảnh mẫu" không mang thông tin về **kích thước người**. Kịch bản Slide 07 đang ghi "kéo vào
-  3 ảnh", đúng ra là "đổi 5 ảnh, mất ròng 3 hit".
+  "cảnh giống ảnh mẫu" chưa đủ để xác định **người nhỏ bị bỏ sót**. **Đã đồng bộ:** kịch bản chung và slide 07
+  ghi "đổi 5 ảnh, mất ròng 3 hit" sau phần tích hợp của Hùng (`904ab0a`).
 
 ## 5. Gợi ý lời thoại Slide 05 và 07
 
 **Slide 05 — Kiến trúc PoC (khoảng 50 giây):**
-> "Cả 5 nhánh chạy trên cùng 120 ảnh pool, cùng K = 20, và không nhánh nào đọc nhãn pool. AST test
-> chứng minh `target_model.py` và `methods.py` không chạm tới `hidden_eval_gt.json`.
-> - Random: seed 16, cộng thêm 5 seed để đo dao động.
+> "Cả 5 nhánh chạy trên cùng 120 ảnh pool, cùng K = 20; quy trình tách bước chọn khỏi bước chấm bằng nhãn pool.
+> Kiểm AST không tìm thấy tham chiếu trực tiếp đến nhãn pool trong `target_model.py` và `methods.py`.
+> Kiểm này không chứng minh lịch sử truy cập hoặc khóa quyền truy cập hệ điều hành.
+> - Random: tổng cộng 5 seed từ 16 đến 20, gồm seed 16, để đo dao động.
 > - CLIP và DINOv2: lấy max cosine tới 4 ảnh lỗi mẫu của dev, theo Slide 58.
 > - Proposed: với mỗi ảnh, cộng score các box người nhỏ dưới 1024 px² mà YOLO11m thấy nhưng SSDlite
 >   không khớp. Nếu YOLO11m không có box nhỏ nào, dùng điểm không chắc chắn của SSDlite làm điểm phụ.
@@ -81,7 +84,7 @@ So với Proposed, Hybrid (`0,5·CLIP + 0,5·Disagreement`, rồi lọc pHash) *
 > của cả 5 nhánh trùng tuyệt đối với bản nộp."
 
 **Slide 07 — Ablation (phần của Cường, khoảng 40 giây):**
-> "Tách Proposed theo nguồn tín hiệu: 18 ảnh lấy điểm từ bất đồng thật thì đúng 17. Hai ảnh cuối lấy
+> "Tách Proposed theo nguồn tín hiệu: 18 ảnh lấy điểm từ bất đồng thật thì đúng 17. Hai ảnh ở hạng 18 và 20 lấy
 > điểm từ fallback thì sai cả hai. Toàn pool chỉ có 18 ảnh có bất đồng, và chúng chứa 17 trên 18 ảnh
 > lỗi. Vì vậy tín hiệu bất đồng vừa chính xác vừa gần như đủ.
 > Hybrid đổi 5 ảnh: CLIP kéo vào 5 cảnh ngoài trời giống ảnh mẫu nhưng không có người nhỏ, và đẩy ra
@@ -92,10 +95,11 @@ So với Proposed, Hybrid (`0,5·CLIP + 0,5·Disagreement`, rồi lọc pHash) *
 1. **Thay `yolo11m` bằng model khác thì sao?** Kết quả phụ thuộc vào detector phụ. Vì vậy code đã chốt
    cứng `yolo11m.pt` và in ra weights đã dùng. Bản cũ có thể âm thầm rơi về `yolo11n`, đã sửa.
 2. **Fallback có phải "ăn gian" không?** Fallback không đọc nhãn, nó chỉ là độ không chắc của SSDlite.
-   Nhưng nó cho **0/2** trong top-20. Bỏ fallback thì Proposed lấy 18 ảnh bất đồng (17 đúng), còn 2 suất
-   cuối sẽ xếp ngẫu nhiên. Bước tiếp theo nên báo riêng hai tầng, hoặc giảm hệ số fallback.
-3. **Có tinh chỉnh `aux_conf = 0,35` trên pool không?** Không. Tham số khóa trong `src/config.py`
-   trước khi đánh giá. Số liệu không đổi khi chạy lại từ đầu trên máy khác.
+   Nhưng nó cho **0/2** trong top-20. Nếu chỉ bỏ fallback, còn 18 ảnh có điểm bất đồng dương (17 đúng);
+   hai suất còn lại có điểm 0 và code phá hòa theo `sample_id`, không chọn ngẫu nhiên. Bước tiếp theo nên báo riêng hai nguồn tín hiệu, hoặc thử lọc ưu tiên hai tầng.
+3. **Có tinh chỉnh `aux_conf = 0,35` trên pool không?** Tham số hiện tại nằm trong `src/config.py`.
+   Chạy lại cho kết quả giống nhau kiểm tra tính tái lập, chưa chứng minh được thời điểm chốt tham số.
+   Với lượt thử mới, cần lưu hash cấu hình và shortlist cùng dấu thời gian trước khi mở nhãn đánh giá.
 4. **YOLO11m học trên COCO train, pool là COCO val: có lợi thế không công bằng không?** Có lợi thế về
    phân phối dữ liệu, đây là giới hạn đã nêu. Trên ảnh camera xe, detector phụ yếu hơn nên precision
    dự kiến thấp hơn. Cần thử lại trên KITTI hoặc BDD100K.

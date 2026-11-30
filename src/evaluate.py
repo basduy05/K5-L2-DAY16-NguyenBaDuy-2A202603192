@@ -326,7 +326,9 @@ def write_submission_json(k: int) -> None:
             "split_rule": (
                 "Lay mau ngau nhien co dinh seed=16 tu 5000 anh COCO 2017 validation hop le: "
                 "tach 30 anh dev (4 anh loi mau) va 120 anh pool (0 cap trung pHash<=4 xuyen tap); "
-                "khoa nhan GT cua pool trong data/hidden_eval_gt.json."
+                "tach nhan GT cua pool vao data/hidden_eval_gt.json theo quy trinh; "
+                "kiem AST chi ra soat tham chieu truc tiep trong hai module, "
+                "khong chung minh lich su truy cap hay khoa quyen he dieu hanh."
             ),
             "verification_rule": (
                 "Chi mo data/hidden_eval_gt.json sau khi da chot danh sach K=20 anh; "
