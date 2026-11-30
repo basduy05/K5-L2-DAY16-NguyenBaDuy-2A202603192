@@ -1,0 +1,5 @@
+{
+  "invalid_split_rejected": true,
+  "dimension_mismatch_rejected": true,
+  "cross_split_duplicates_rejected_before_export": true
+}
