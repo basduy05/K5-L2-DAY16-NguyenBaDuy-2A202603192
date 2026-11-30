@@ -32,8 +32,9 @@
 
 ### SLIDE 02: Vấn Đề & Giả Thuyết (Nguyễn Bá Duy — `2A202603192`)
 > "Trên thực tế, các detector nhẹ chạy ở biên như **SSDlite320 MobileNetV3** resize ảnh đầu vào về `320×320`, nên rất dễ bỏ sót người đứng xa hoặc có kích thước nhỏ.
-> Để đo lường minh bạch theo Slide 51, nhóm chốt cứng định nghĩa trước khi chạy: một đối tượng `person` không phải `iscrowd` được tính là **người nhỏ** khi diện tích bounding box nhỏ hơn `32 × 32 = 1024 px²`. Một ảnh chứa **lỗi mục tiêu** khi có ít nhất 1 người nhỏ như vậy bị `SSDlite320` bỏ sót tại ngưỡng `conf >= 0.30` và `IoU >= 0.50`.
-> Trong kho ứng viên `120` ảnh của chúng em, tỷ lệ ảnh có lỗi này chỉ khoảng `15%`. Câu hỏi nghiên cứu đặt ra là: với ngân sách gán nhãn chỉ `K = 20` ảnh, làm sao chọn trúng được nhiều ảnh chứa người nhỏ bị bỏ sót nhất mà **không hề nhìn trộm nhãn của kho ứng viên**?"
+> Như phần mô phỏng trực tiếp bên phải: ở **ảnh gốc**, cả người đứng gần và người ở xa (`18×28 px`) đều rõ ràng. Nhưng khi qua lưới thô `10×10` của **SSDlite320**, người ở xa bị nén gọn vào chưa tới một ô đặc trưng, khiến điểm tin cậy tụt xuống `0.11` và bị **bỏ sót hoàn toàn**; trong khi **YOLO11m** ở lưới mịn hơn vẫn phát hiện được với `0.74`, tạo ra tín hiệu bất đồng.
+> Để đo lường minh bạch theo Slide 51, nhóm chốt cứng định nghĩa trước khi chạy: một đối tượng `person` không phải `iscrowd` được tính là **người nhỏ** khi diện tích bounding box nhỏ hơn `32 × 32 = 1024 px²`. Một ảnh chứa **lỗi mục tiêu** khi có ít nhất 1 người nhỏ như vậy bị `SSDlite320` bỏ sót tại ngưỡng `conf >= 0.30` và `IoU >= 0.50`."
+- *Action Cue:* Nhấn lần lượt 3 nút trên mô phỏng góc phải: `1. Ảnh gốc` → `2. SSDlite320 (320×320)` → `3. Auxiliary YOLO11m (640)`.
 
 ### SLIDE 03: Cơ Sở Nghiên Cứu Kỹ Thuật (Nguyễn Bá Duy — `2A202603192`)
 > "Để trả lời câu hỏi này, nhóm đã đọc và đối chiếu 4 nguồn kỹ thuật trong danh mục tham khảo `[R03, R04, R06, R10, R26]`:
@@ -44,8 +45,9 @@
 
 ### SLIDE 04: Dữ Liệu, Bản Quyền & Chống Rò Rỉ Nhãn (Hoàng Nhật Anh — `2A202603183`)
 > "Về dữ liệu, nhóm trích mẫu ngẫu nhiên tái lập được với `seed = 16` gồm **150 ảnh** từ `5.000` ảnh hợp lệ của **COCO 2017 `validation`**.
-> Tập này được tách rạch ròi: **30 ảnh `dev`** để chạy `SSDlite320` tìm ra **4 ảnh lỗi mẫu** (`coco-val-136633, 207306, 282037, 424551`), và **120 ảnh `pool`** giả lập kho chưa gán nhãn. Toàn bộ nhãn GT của 120 ảnh `pool` được khóa riêng trong `data/hidden_eval_gt.json`. Nhóm kiểm tra bằng AST test để chứng minh `target_model.py` và `methods.py` không bao giờ chạm tới tệp này, đồng thời kiểm tra `pHash` cho thấy **0 cặp gần trùng** xuyên tập giữa `dev` và `pool`.
-> Về pháp lý, tệp `data_manifest.csv` ghi đủ 16 cột chuẩn `day16-codex-v1` kèm `SHA-256` checksum và URL giấy phép từng ảnh: nhóm phân tách rõ `share_allowed = yes` cho 39 ảnh `CC BY / BY-SA`, `review` cho 70 ảnh `NonCommercial`, và `no` cho 41 ảnh `NoDerivs`. Riêng 4 ảnh minh họa trong slide và báo cáo đều được lọc để không vi phạm `NoDerivs`. Mời **Nguyễn Đức Cường** trình bày phần triển khai."
+> Như sơ đồ luồng dữ liệu đang chạy: tập được tách thành **30 ảnh `dev`** (tìm ra **4 ảnh lỗi mẫu**) và **120 ảnh `pool`** giả lập kho chưa gán nhãn. Toàn bộ nhãn GT của `pool` được **khóa kín** trong `data/hidden_eval_gt.json`; chỉ sau khi mỗi phương pháp chốt đủ `K = 20` ảnh mới mở khóa để kiểm chứng. Nhóm kiểm tra bằng AST test để chứng minh `target_model.py` và `methods.py` không bao giờ chạm tới tệp này, và kiểm tra `pHash` cho thấy **0 cặp gần trùng** xuyên tập.
+> Về pháp lý, `data_manifest.csv` ghi đủ 16 cột chuẩn `day16-codex-v1` kèm `SHA-256` checksum và URL giấy phép từng ảnh (`39` ảnh `yes`, `70` ảnh `review`, `41` ảnh `no` đối với `NoDerivs`). Mời **Nguyễn Đức Cường** trình bày phần triển khai."
+- *Action Cue:* Nhấn chuyển giữa `Baseline Random (14%)` → `DINOv2 MaxSim (35%)` → `Proposed Disagreement (85%)` để minh họa cơ chế khóa GT trước khi mở kiểm chứng.
 
 ### SLIDE 05: Kiến Trúc PoC & 5 Nhánh Đối Chứng (Nguyễn Đức Cường — `2A202603040`)
 > "Để chứng minh công bằng, cả 5 nhánh đều chạy trên **cùng 120 ảnh `pool`**, **cùng ngân sách `K = 20` ảnh** và không đọc nhãn `pool`:
@@ -71,6 +73,7 @@
 > - Hai ảnh trên là **True Hit** ở rank 1 và rank 2 của Proposed: ảnh công viên `coco-val-374545` có tới `13/13` người nhỏ bị `SSDlite320` bỏ sót hoàn toàn; ảnh `coco-val-411754` bỏ sót `3` người nhỏ cuối hành lang.
 > - Ảnh dưới bên trái là **ca sai False Alarm** (`coco-val-225670`, rank 18): chú chó đen nhảy qua hồ bơi không có người nào trong GT, nhưng chi tiết khán đài và biển chữ nhỏ làm `YOLO11m` sinh false positive kích thước nhỏ, trong khi `SSDlite320` cũng nhận nhầm chú chó thành người.
 > - Ảnh dưới bên phải là **ca bị bỏ sót** (`coco-val-252716`): có `2` người cực nhỏ sát đường chân trời bị cả `SSDlite320` lẫn `YOLO11m` bỏ sót nên tín hiệu bất đồng bằng 0."
+- *Action Cue:* Bấm lần lượt từng thẻ ca `1 → 2 → 3 → 4` bên phải để khung định vị phóng chiếu đúng góc ảnh tương ứng.
 
 ### SLIDE 09: Giới Hạn & Bước Tiếp Theo (Nguyễn Bá Duy & Phạm Mạnh Hùng)
 > *(Bá Duy):* "Nhóm xin giữ nguyên tắc trung thực theo Slide 51: PoC này mới chứng minh khả năng **chọn đúng ảnh lỗi từ kho chưa gán nhãn**, **chưa huấn luyện lại** `SSDlite320` nên chưa kết luận về mức tăng recall sau retrain. Ngoài ra, tập COCO là ảnh tĩnh tổng quát, vẫn có domain gap so với ảnh camera xe thực tế."
