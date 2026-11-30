@@ -4,8 +4,12 @@ from __future__ import annotations
 
 import ast
 import json
+import hashlib
+import re
 
 import pandas as pd
+import imagehash
+from PIL import Image
 
 from src.config import (
     ABLATION_SUMMARY_JSON_PATH,
@@ -17,6 +21,7 @@ from src.config import (
     SPLITS_PATH,
     SUBMISSION_JSON_PATH,
     SUBMISSION_ROOT,
+    IMAGES_DIR,
 )
 
 
@@ -30,6 +35,10 @@ def test_no_leakage_in_selection_modules() -> None:
         assert not (names & forbidden), f"Forbidden GT reference in {rel}"
         for tok in forbidden:
             assert tok not in text, f"Forbidden token {tok} in {rel}"
+        # Also catch direct path literals even if a different variable is used.
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                assert "hidden_eval_gt.json" not in node.value.replace("\\", "/"), rel
 
 
 def test_submission_json_schema() -> None:
@@ -71,6 +80,7 @@ def test_data_manifest_csv_contract() -> None:
     assert df["sample_id"].nunique() == DEFAULT_CONFIG.total_images
     assert (df["rights_status"] == "allowed").all()
     assert df["checksum"].astype(str).str.startswith("sha256:").all()
+    assert all(re.fullmatch(r"sha256:[0-9a-f]{64}", value) for value in df["checksum"])
     assert set(df["share_allowed"]).issubset({"yes", "no", "review"})
 
     dev_ids = set(df[df["role"] == "dev"]["sample_id"])
@@ -83,6 +93,27 @@ def test_data_manifest_csv_contract() -> None:
     hidden_gt = json.loads(HIDDEN_EVAL_GT_PATH.read_text(encoding="utf-8"))
     assert set(dev_gt.keys()) == dev_ids
     assert set(hidden_gt.keys()) == pool_ids
+    splits = json.loads(SPLITS_PATH.read_text(encoding="utf-8"))
+    assert set(splits["dev_sample_ids"]) == dev_ids
+    assert set(splits["pool_sample_ids"]) == pool_ids
+    meta = splits["images_meta"]
+    assert set(meta) == dev_ids | pool_ids
+    # Recompute rather than trusting the saved empty near-duplicate list.
+    for dev_id in dev_ids:
+        for pool_id in pool_ids:
+            distance = imagehash.hex_to_hash(meta[dev_id]["phash"]) - imagehash.hex_to_hash(meta[pool_id]["phash"])
+            assert int(distance) > 4, (dev_id, pool_id, int(distance))
+    # Source images are intentionally absent from Git. When restored locally,
+    # verify every file rather than accepting a checksum-shaped string.
+    if IMAGES_DIR.exists():
+        for row in df.to_dict("records"):
+            info = meta[row["sample_id"]]
+            path = IMAGES_DIR / info["file_name"]
+            assert path.is_file(), str(path)
+            assert "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest() == row["checksum"]
+            with Image.open(path) as im:
+                assert im.size == (info["width"], info["height"])
+                assert str(imagehash.phash(im.convert("RGB"))) == info["phash"]
 
 
 def test_selected_csv_contract() -> None:
@@ -92,6 +123,8 @@ def test_selected_csv_contract() -> None:
 
     df_sel = pd.read_csv(SELECTED_CSV_PATH, dtype=str)
     assert list(df_sel.columns) == ["method", "rank", "sample_id", "verified", "reference"]
+    assert len(df_sel) == 2 * DEFAULT_CONFIG.budget_k
+    assert set(df_sel["method"]) == {"baseline", "proposed"}
     for m in ["baseline", "proposed"]:
         sub = df_sel[df_sel["method"] == m]
         assert len(sub) == DEFAULT_CONFIG.budget_k
@@ -109,3 +142,5 @@ def test_ablation_illustrative_licenses() -> None:
     assert len(summary["illustrative_examples"]) >= 3
     for ex in summary["illustrative_examples"]:
         assert meta[ex["sample_id"]]["license_id"] not in {3, 6}
+        assert meta[ex["sample_id"]]["license_url"].startswith("http")
+        assert meta[ex["sample_id"]]["share_allowed"] in {"yes", "review"}

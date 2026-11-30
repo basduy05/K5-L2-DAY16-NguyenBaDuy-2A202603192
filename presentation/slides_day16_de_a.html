@@ -4,42 +4,53 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Day 16 · Đề A · Khai thác lỗi bỏ sót người nhỏ — Nhóm A-005</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #070b14;
-      --bg-slide: #0b1120;
-      --bg-card: #111a2e;
-      --bg-card-alt: #16223b;
-      --border: #243352;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-soft: #cbd5e1;
-      --primary: #f59e0b;
-      --accent-blue: #38bdf8;
-      --accent-green: #10b981;
-      --accent-red: #ef4444;
-      --accent-purple: #a78bfa;
-      --font-head: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      --font-body: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      --font-mono: 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+      --bg-canvas: #eef2f6;
+      --bg-paper: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #64748b;
+      --cobalt: #2563eb;
+      --cobalt-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px -8px rgba(15, 23, 42, 0.08);
+      --shadow-deck: 0 24px 64px -16px rgba(15, 23, 42, 0.16);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
+
     body {
-      background: var(--bg-page);
-      color: var(--text-main);
-      font-family: var(--font-body);
+      background: var(--bg-canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
       overflow: hidden;
       height: 100vh;
       width: 100vw;
+      -webkit-font-smoothing: antialiased;
     }
 
     .progress-bar {
       position: fixed;
       top: 0; left: 0;
       height: 4px;
-      background: linear-gradient(90deg, var(--accent-blue), var(--primary), var(--accent-green));
-      transition: width 0.3s ease;
+      background: linear-gradient(90deg, var(--cobalt), var(--emerald), var(--amber));
+      transition: width 300ms var(--ease-out);
       z-index: 1000;
     }
 
@@ -48,6 +59,7 @@
       width: 100vw;
       height: 100vh;
       overflow: hidden;
+      background: var(--bg-paper);
     }
 
     @media (min-width: 769px) {
@@ -57,44 +69,48 @@
         margin: auto;
         position: absolute;
         inset: 0;
-        border: 1px solid #1e293b;
-        box-shadow: 0 24px 80px rgba(0,0,0,0.65);
+        border: 1px solid var(--border-strong);
+        box-shadow: var(--shadow-deck);
       }
     }
 
     .slide {
       position: absolute;
       inset: 0;
-      padding: 36px 52px 66px;
+      padding: clamp(16px, 2.6vh, 26px) clamp(18px, 3vw, 42px) 66px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      background: radial-gradient(circle at 88% 12%, rgba(56,189,248,0.08), transparent 38%),
-                  radial-gradient(circle at 12% 88%, rgba(245,158,11,0.07), transparent 38%),
-                  var(--bg-slide);
+      justify-content: flex-start;
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 22px 22px;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.3s ease;
-      overflow: hidden;
+      transition: opacity 280ms var(--ease-out);
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
     }
+
     .slide.active { opacity: 1; visibility: visible; }
 
     .slide-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 14px;
       flex-shrink: 0;
+      background: linear-gradient(to bottom, rgba(248,250,252,0.95), rgba(248,250,252,0.75));
     }
 
     .kicker {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 1.4px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
-      color: var(--accent-blue);
+      color: var(--cobalt);
     }
 
     .speaker-pill {
@@ -102,199 +118,376 @@
       font-weight: 700;
       padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fbbf24;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-secondary);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
 
     h1 {
-      font-family: var(--font-head);
-      font-size: clamp(28px, 3.6vw, 50px);
-      line-height: 1.15;
+      font-size: clamp(28px, 3.5vw, 48px);
+      line-height: 1.12;
       font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
     }
 
     h2 {
-      font-family: var(--font-head);
-      font-size: clamp(22px, 2.3vw, 32px);
-      line-height: 1.2;
-      font-weight: 700;
-      margin-bottom: 10px;
+      font-size: clamp(20px, 2.05vw, 28px);
+      line-height: 1.22;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 4px;
     }
 
     h3 {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--text-main);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 6px;
     }
 
     p, li {
-      font-size: clamp(13px, 1.15vw, 16px);
+      font-size: clamp(12.5px, 1.05vw, 15px);
       line-height: 1.5;
-      color: var(--text-soft);
+      color: var(--ink-secondary);
     }
 
-    ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    ul { padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+
     code {
       font-family: var(--font-mono);
-      background: rgba(148, 163, 184, 0.14);
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-size: 0.9em;
-      color: #fde68a;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+      color: #0f172a;
+      font-weight: 600;
     }
 
     .slide-body {
-      flex: 1;
+      flex: 1 0 auto;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 16px;
+      justify-content: flex-start;
+      gap: clamp(10px, 1.5vh, 14px);
       min-height: 0;
-      overflow: hidden;
+    }
+    .slide-body.top-aligned {
+      flex: 1;
+      justify-content: flex-start;
     }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: stretch; }
+    /* Editorial layout helpers */
+    .split-60-40 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px; align-items: stretch; }
+    .split-45-55 { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 20px; align-items: stretch; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: stretch; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: stretch; }
 
-    .card {
-      background: var(--bg-card);
+    .surface {
+      background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 20px;
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-    .card-accent { border-left: 4px solid var(--primary); }
-    .card-blue { border-left: 4px solid var(--accent-blue); }
-    .card-green { border-left: 4px solid var(--accent-green); }
-    .card-red { border-left: 4px solid var(--accent-red); }
 
-    .metric-hero {
-      font-size: clamp(28px, 3vw, 44px);
-      font-weight: 800;
-      line-height: 1.05;
+    .surface-soft {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
     }
-    .amber { color: var(--primary); }
-    .blue { color: var(--accent-blue); }
-    .green { color: var(--accent-green); }
-    .red { color: #f87171; }
 
+    .stripe-cobalt { border-top: 3px solid var(--cobalt); }
+    .stripe-emerald { border-top: 3px solid var(--emerald); }
+    .stripe-amber { border-top: 3px solid var(--amber); }
+    .stripe-rose { border-top: 3px solid var(--rose); }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tag-cobalt { background: var(--cobalt-soft); color: var(--cobalt); border-color: #bfdbfe; }
+    .tag-emerald { background: var(--emerald-soft); color: var(--emerald); border-color: #a7f3d0; }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+    .tag-rose { background: var(--rose-soft); color: var(--rose); border-color: #fecdd3; }
+
+    .kpi-num {
+      font-size: clamp(26px, 2.8vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+    .c-cobalt { color: var(--cobalt); }
+    .c-emerald { color: var(--emerald); }
+    .c-amber { color: var(--amber); }
+    .c-rose { color: var(--rose); }
+
+    /* Interactive buttons (better-ui: 0.96 press scale, explicit transitions) */
+    .sim-btn {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition-property: transform, background-color, border-color, color;
+      transition-duration: 150ms;
+      transition-timing-function: var(--ease-out);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .sim-btn:active:not(:disabled) { transform: scale(0.96); }
+    .sim-btn.active {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #fff;
+    }
+    @media (hover: hover) {
+      .sim-btn:hover:not(.active) { background: var(--bg-subtle); border-color: var(--cobalt); color: var(--ink); }
+    }
+
+    /* Tables */
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: clamp(12px, 1.05vw, 14.5px);
-      background: var(--bg-card);
-      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
       overflow: hidden;
+      box-shadow: var(--shadow-card);
+      font-size: clamp(12px, 1vw, 14px);
     }
-    th, td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
+    th, td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--bg-subtle); color: var(--ink); font-weight: 800; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.4px; }
+    tr:last-child td { border-bottom: none; }
+    tr.win-row td { background: var(--emerald-soft); color: var(--ink); font-weight: 700; }
+
+    /* Charts & Images */
+    .chart-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-card);
+      height: clamp(200px, 34vh, 290px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    th {
-      background: #172540;
-      color: var(--accent-blue);
-      font-weight: 700;
-    }
-    tr.highlight-row td {
-      background: rgba(245, 158, 11, 0.12);
-      color: #fff;
-      font-weight: 700;
+    .chart-card img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
     }
 
-    .img-frame {
-      background: #0f172a;
+    .img-wrap {
+      position: relative;
+      background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px;
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: var(--shadow-card);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       height: 100%;
     }
-    .img-frame img {
+    .img-wrap img {
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
-      border-radius: 6px;
+      border-radius: 8px;
+      outline: 1px solid oklch(0 0 0 / 0.1);
+      outline-offset: -1px;
     }
 
-    .chart-box {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 290px;
-      background: var(--bg-card);
+    /* === ANIMATION 1: Resolution Downsampling & Feature Grid Simulator (Slide 02) === */
+    .sim-stage {
+      background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px;
-    }
-    .chart-box img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      border-radius: 6px;
-    }
-
-    .cover-center {
-      text-align: center;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-    }
-    .badge-row {
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--shadow-card);
       display: flex;
+      flex-direction: column;
       gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
     }
-    .badge {
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      background: var(--bg-card-alt);
+    .sim-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .sim-viewport {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #e2e8f0;
+      height: clamp(165px, 26vh, 220px);
+    }
+    .sim-svg { width: 100%; height: 100%; display: block; }
+    .scan-beam {
+      fill: rgba(37, 99, 235, 0.14);
+      stroke: #2563eb;
+      stroke-width: 2;
+      animation: scanSweep 2.6s ease-in-out infinite;
+    }
+    .pulse-miss {
+      animation: pulseMiss 1.4s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .grid-overlay {
+      transition: opacity 320ms var(--ease-out);
+    }
+    .sim-caption-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
       border: 1px solid var(--border);
-      color: var(--text-soft);
     }
 
+    /* === ANIMATION 2: Zero-Leakage Pool Mining Flow (Slide 04) === */
+    .pipe-stage {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .flow-dash {
+      stroke-dasharray: 8 6;
+      animation: dashFlow 1.2s linear infinite;
+    }
+    .packet-dot {
+      animation: packetPulse 1.6s ease-in-out infinite;
+    }
+
+    /* === ANIMATION 3: Interactive Error Quadrant Focus (Slide 08) === */
+    .quadrant-reticle {
+      position: absolute;
+      border: 3px solid var(--cobalt);
+      background: rgba(37, 99, 235, 0.08);
+      border-radius: 8px;
+      pointer-events: none;
+      transition-property: top, left, width, height, border-color, background-color, opacity;
+      transition-duration: 300ms;
+      transition-timing-function: var(--ease-out);
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.85);
+    }
+    .case-btn {
+      text-align: left;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      cursor: pointer;
+      transition-property: transform, border-color, background-color;
+      transition-duration: 150ms;
+      transition-timing-function: var(--ease-out);
+    }
+    .case-btn:active { transform: scale(0.96); }
+    .case-btn.active { border-color: var(--cobalt); background: var(--cobalt-soft); }
+
+    /* === ANIMATION 4: Data-Centric Loop (Slide 09) === */
+    .loop-step {
+      position: relative;
+      transition-property: transform, border-color, box-shadow;
+      transition-duration: 240ms;
+      transition-timing-function: var(--ease-out);
+    }
+    .loop-step.lit {
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    @keyframes scanSweep {
+      0% { transform: translateX(-20px); opacity: 0.35; }
+      50% { transform: translateX(340px); opacity: 0.75; }
+      100% { transform: translateX(-20px); opacity: 0.35; }
+    }
+    @keyframes pulseMiss {
+      0%, 100% { stroke-width: 2; opacity: 1; }
+      50% { stroke-width: 4; opacity: 0.55; }
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -28; }
+    }
+    @keyframes packetPulse {
+      0%, 100% { r: 5; opacity: 0.95; }
+      50% { r: 7.5; opacity: 0.55; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scan-beam, .pulse-miss, .flow-dash, .packet-dot { animation: none !important; }
+      .slide, .sim-btn, .case-btn, .quadrant-reticle, .progress-bar { transition-duration: 1ms !important; }
+    }
+
+    /* Bottom Navigation */
     .nav-controls {
       position: fixed;
-      bottom: 16px;
+      bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
       align-items: center;
-      gap: 14px;
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid var(--border);
-      padding: 6px 14px;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border-strong);
+      padding: 5px 14px;
       border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
       z-index: 1000;
       backdrop-filter: blur(8px);
     }
     .nav-btn {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.14);
-      color: #fff;
-      width: 32px; height: 32px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      width: 30px; height: 30px;
       border-radius: 50%;
       cursor: pointer;
-      font-size: 15px;
+      font-size: 14px;
+      font-weight: 700;
+      transition-property: transform, background-color;
+      transition-duration: 150ms;
     }
-    .nav-btn:hover { background: rgba(56,189,248,0.25); }
-    .slide-counter { font-size: 13px; color: var(--text-muted); font-weight: 600; min-width: 58px; text-align: center; }
+    .nav-btn:active:not(:disabled) { transform: scale(0.96); }
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    @media (hover: hover) {
+      .nav-btn:hover:not(:disabled) { background: var(--cobalt-soft); border-color: var(--cobalt); color: var(--cobalt); }
+    }
+    .slide-counter { font-size: 12.5px; color: var(--ink-muted); font-weight: 700; min-width: 54px; text-align: center; font-variant-numeric: tabular-nums; }
 
     @media (max-width: 768px) {
-      .slide { padding: 20px 18px 64px; }
-      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .slide { padding: 18px 16px 64px; }
+      .split-60-40, .split-45-55, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -303,316 +496,497 @@
 
   <div class="slide-deck" id="deck">
 
-    <!-- SLIDE 1: COVER -->
+    <!-- SLIDE 01: EDITORIAL ASYMMETRIC COVER -->
     <section class="slide active">
       <div class="slide-header">
         <span class="kicker">AI20K · L2–L3 · DAY 16 · THU THẬP DỮ LIỆU NÂNG CAO</span>
-        <span class="speaker-pill">Nhóm A-005 · Track A</span>
-      </div>
-      <div class="slide-body cover-center">
-        <div class="badge-row">
-          <span class="badge">Schema: day16-codex-v1</span>
-          <span class="badge">Dataset: COCO 2017 Val (N=150, Seed=16)</span>
-          <span class="badge">Ngân sách: K = 20 ảnh</span>
-        </div>
-        <h1>Khai Thác Lỗi Bỏ Sót Người Nhỏ<br><span class="amber">Trong Kho Ảnh Chưa Gán Nhãn</span></h1>
-        <p style="max-width: 780px; font-size: 18px;">
-          So sánh đối chứng giữa <strong>Random Sampling</strong>, <strong>Embedding MaxSim (CLIP &amp; DINOv2)</strong>,
-          <strong>Small-Box Disagreement</strong> và <strong>Hybrid Fusion + pHash Deduplication</strong>.
-        </p>
-        <div class="grid-4" style="width: 100%; margin-top: 10px; text-align: left;">
-          <div class="card card-blue">
-            <strong class="blue">Nguyễn Bá Duy</strong>
-            <p><code>2A202603192</code> · Research Lead<br><small style="color:var(--text-muted)">Giả thuyết, tài liệu [Rxx], định nghĩa lỗi</small></p>
-          </div>
-          <div class="card card-green">
-            <strong class="green">Hoàng Nhật Anh</strong>
-            <p><code>2A202603183</code> · Data &amp; License<br><small style="color:var(--text-muted)">150 ảnh COCO, manifest, zero-leakage</small></p>
-          </div>
-          <div class="card card-accent">
-            <strong class="amber">Nguyễn Đức Cường</strong>
-            <p><code>2A202603040</code> · PoC Engineer<br><small style="color:var(--text-muted)">SSDlite320, YOLO11m, 5 nhánh chọn mẫu</small></p>
-          </div>
-          <div class="card card-red">
-            <strong class="red">Phạm Mạnh Hùng</strong>
-            <p><code>2A202603240</code> · Eval &amp; Demo<br><small style="color:var(--text-muted)">Kiểm chứng độc lập, phân tích lỗi &amp; Demo</small></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 2: PROBLEM & HYPOTHESIS -->
-    <section class="slide">
-      <div class="slide-header">
-        <span class="kicker">01 / VẤN ĐỀ &amp; GIẢ THUYẾT (SLIDE 42, 51)</span>
-        <span class="speaker-pill">Người trình bày: Nguyễn Bá Duy (2A202603192)</span>
+        <span class="speaker-pill">Nhóm A-005 · Track A · day16-codex-v1</span>
       </div>
       <div class="slide-body">
-        <h2>Target Model nhẹ thường bỏ sót người ở xa — làm sao tìm đúng ảnh lỗi khi kho chưa có nhãn?</h2>
-        <div class="grid-2">
-          <div class="card card-red">
-            <h3>Bài toán &amp; Định nghĩa lỗi (Chốt trước khi đo)</h3>
-            <ul>
-              <li><strong>Target Model:</strong> <code>torchvision</code> <strong>SSDlite320 MobileNetV3</strong> (<code>[R26]</code>), resize đầu vào về <code>320×320</code> nên mất chi tiết đối tượng nhỏ.</li>
-              <li><strong>Người nhỏ (Small Person GT):</strong> Bbox <code>person</code> (<code>iscrowd=0</code>) có diện tích <code>w × h &lt; 32×32 = 1024 px²</code>.</li>
-              <li><strong>Ảnh chứa lỗi mục tiêu:</strong> Có ít nhất <code>1</code> người nhỏ bị SSDlite320 (<code>conf ≥ 0.30</code>) bỏ sót (không có pred nào đạt <code>IoU ≥ 0.50</code>).</li>
-              <li><strong>Thách thức thực tế:</strong> Trong kho ứng viên <code>pool</code> (120 ảnh), tỷ lệ nền chứa lỗi mục tiêu chỉ là <strong>18/120 (15.0%)</strong>.</li>
-            </ul>
+        <div class="split-60-40" style="align-items: center;">
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <span class="tag tag-cobalt">COCO 2017 Val · N = 150</span>
+              <span class="tag tag-emerald">Ngân sách K = 20 ảnh</span>
+              <span class="tag tag-amber">Seed = 16 · Zero-Leakage</span>
+            </div>
+            <h1>Khai Thác Lỗi Bỏ Sót<br><span class="c-cobalt">Người Nhỏ</span> Trong Kho Ảnh<br>Chưa Gán Nhãn</h1>
+            <p style="font-size: 16px; max-width: 560px;">
+              Giải bài toán <strong>Small-Person False Negative</strong> của detector nhẹ <code>SSDlite320</code> bằng
+              đối chứng công bằng giữa <em>Random</em>, <em>CLIP/DINOv2 MaxSim</em>, <em>Small-Box Disagreement</em> và <em>Hybrid + pHash</em>.
+            </p>
+            <div class="grid-3" style="margin-top: 4px;">
+              <div class="surface stripe-cobalt" style="padding: 12px 14px;">
+                <span style="font-size:11.5px;font-weight:700;color:var(--ink-muted);">RANDOM BASELINE</span>
+                <div class="kpi-num" style="font-size:26px;">14.0%</div>
+                <small style="color:var(--ink-muted);">Mean 5 seeds (2.8/20)</small>
+              </div>
+              <div class="surface stripe-emerald" style="padding: 12px 14px;">
+                <span style="font-size:11.5px;font-weight:700;color:var(--ink-muted);">PROPOSED METHOD</span>
+                <div class="kpi-num c-emerald" style="font-size:26px;">85.0%</div>
+                <small style="color:var(--ink-muted);">17/20 ảnh (+71.0 pp)</small>
+              </div>
+              <div class="surface stripe-amber" style="padding: 12px 14px;">
+                <span style="font-size:11.5px;font-weight:700;color:var(--ink-muted);">NGƯỜI NHỎ THU HỒI</span>
+                <div class="kpi-num c-amber" style="font-size:26px;">88 ca</div>
+                <small style="color:var(--ink-muted);">Gấp 8× seed=16 (11 ca)</small>
+              </div>
+            </div>
           </div>
-          <div class="card card-accent">
-            <h3>Câu hỏi nghiên cứu &amp; Giả thuyết H₁</h3>
-            <ul>
-              <li><strong>Câu hỏi:</strong> Với ngân sách gán nhãn cố định <code>K = 20</code> ảnh từ kho chưa nhãn, phương pháp nào tìm được nhiều ảnh chứa lỗi mục tiêu nhất?</li>
-              <li><strong>Giả thuyết H₁:</strong> Sử dụng tín hiệu <em>Embedding MaxSim</em> (<code>[R10]</code>, Slide 58) và <em>Small-Box Disagreement</em> (bất đồng giữa Target <code>SSDlite320</code> và Auxiliary <code>YOLO11m</code>) sẽ đạt <code>Hit Rate @ 20</code> vượt trội so với chọn ngẫu nhiên <code>Random@20</code>.</li>
-              <li><strong>Quy tắc liêm chính:</strong> Tách cứng nhãn GT của <code>pool</code> vào <code>hidden_eval_gt.json</code>; chỉ mở sau khi khóa danh sách Top 20.</li>
-            </ul>
+
+          <div class="surface" style="gap: 10px; padding: 18px 20px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:8px;">
+              <h3>Nhóm 4 Thành Viên · A-005</h3>
+              <span class="tag tag-cobalt">4 Vai trò song song</span>
+            </div>
+            <div class="surface-soft" style="display:flex;justify-content:space-between;align-items:center;">
+              <div><strong>Nguyễn Bá Duy</strong><br><small style="color:var(--ink-muted)">Research &amp; Architecture Lead</small></div>
+              <code>2A202603192</code>
+            </div>
+            <div class="surface-soft" style="display:flex;justify-content:space-between;align-items:center;">
+              <div><strong>Hoàng Nhật Anh</strong><br><small style="color:var(--ink-muted)">Data, License &amp; Zero-Leakage</small></div>
+              <code>2A202603183</code>
+            </div>
+            <div class="surface-soft" style="display:flex;justify-content:space-between;align-items:center;">
+              <div><strong>Nguyễn Đức Cường</strong><br><small style="color:var(--ink-muted)">PoC &amp; Baseline Engineer</small></div>
+              <code>2A202603040</code>
+            </div>
+            <div class="surface-soft" style="display:flex;justify-content:space-between;align-items:center;">
+              <div><strong>Phạm Mạnh Hùng</strong><br><small style="color:var(--ink-muted)">Eval, Error Analysis &amp; Slides</small></div>
+              <code>2A202603240</code>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 3: RESEARCH FOUNDATION -->
+    <!-- SLIDE 02: INTERACTIVE PROBLEM SIMULATION (ANIMATION #1) -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="kicker">01 / MÔ PHỎNG VẤN ĐỀ &amp; ĐỊNH NGHĨA LỖI (SLIDE 42, 51)</span>
+        <span class="speaker-pill">Nguyễn Bá Duy (2A202603192)</span>
+      </div>
+      <div class="slide-body">
+        <h2>Vì sao detector nhẹ <code>SSDlite320</code> bỏ sót người ở xa trong kho dữ liệu?</h2>
+        <div class="split-45-55">
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="surface stripe-rose">
+              <h3>Định nghĩa lỗi mục tiêu (Chốt trước khi đo)</h3>
+              <ul>
+                <li><strong>Người nhỏ:</strong> GT <code>person</code> (<code>iscrowd=0</code>) có <code>w × h &lt; 32×32 = 1024 px²</code>.</li>
+                <li><strong>Bỏ sót (False Negative):</strong> Không có dự đoán <code>SSDlite320</code> (<code>conf ≥ 0.30</code>) đạt <code>IoU ≥ 0.50</code>.</li>
+                <li><strong>Tỷ lệ nền thực tế:</strong> Kho <code>pool</code> (120 ảnh) chỉ có <strong>18/120 (15.0%)</strong> ảnh lỗi → lấy ngẫu nhiên cực kỳ lãng phí ngân sách gán nhãn <code>K=20</code>.</li>
+              </ul>
+            </div>
+            <div class="surface stripe-cobalt">
+              <h3>Giả thuyết H₁</h3>
+              <p>Khai thác bằng <strong>Embedding MaxSim</strong> và <strong>Small-Box Disagreement</strong> (<code>SSDlite320</code> vs <code>YOLO11m</code>) trên kho chưa nhãn sẽ tăng mạnh <code>Hit Rate @ 20</code> so với <code>Random@20</code>.</p>
+            </div>
+          </div>
+
+          <!-- Interactive Simulation #1 -->
+          <div class="sim-stage">
+            <div class="sim-controls">
+              <span style="font-size:11.5px;font-weight:800;color:var(--ink-muted);">MÔ PHỎNG:</span>
+              <button class="sim-btn" data-sim1="orig">1. Ảnh gốc</button>
+              <button class="sim-btn active" data-sim1="ssd">2. SSDlite320 (320)</button>
+              <button class="sim-btn" data-sim1="yolo">3. YOLO11m (640)</button>
+            </div>
+            <div class="sim-viewport">
+              <svg viewBox="0 0 520 240" class="sim-svg" aria-label="Mô phỏng phát hiện người lớn và người nhỏ">
+                <defs>
+                  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#dbeafe" />
+                    <stop offset="100%" stop-color="#f1f5f9" />
+                  </linearGradient>
+                  <pattern id="grid10" width="52" height="24" patternUnits="userSpaceOnUse">
+                    <path d="M 52 0 L 0 0 0 24" fill="none" stroke="rgba(37,99,235,0.28)" stroke-width="1" />
+                  </pattern>
+                  <pattern id="grid20" width="26" height="12" patternUnits="userSpaceOnUse">
+                    <path d="M 26 0 L 0 0 0 12" fill="none" stroke="rgba(5,150,105,0.28)" stroke-width="0.9" />
+                  </pattern>
+                </defs>
+                <!-- Scene background -->
+                <rect width="520" height="145" fill="url(#skyGrad)" />
+                <rect y="145" width="520" height="95" fill="#cbd5e1" />
+                <line x1="0" y1="145" x2="520" y2="145" stroke="#94a3b8" stroke-width="1.5" />
+                <!-- Distant trees/buildings -->
+                <rect x="20" y="95" width="60" height="50" rx="4" fill="#94a3b8" opacity="0.45" />
+                <rect x="340" y="88" width="90" height="57" rx="4" fill="#94a3b8" opacity="0.35" />
+
+                <!-- Feature Grid Overlays -->
+                <rect id="sim1Grid10" width="520" height="240" fill="url(#grid10)" class="grid-overlay" style="opacity:1" />
+                <rect id="sim1Grid20" width="520" height="240" fill="url(#grid20)" class="grid-overlay" style="opacity:0" />
+
+                <!-- Scanning beam -->
+                <rect x="0" y="0" width="44" height="240" class="scan-beam" />
+
+                <!-- Foreground Large Person -->
+                <circle cx="130" cy="108" r="14" fill="#1e293b" />
+                <rect x="112" y="124" width="36" height="62" rx="8" fill="#334155" />
+                <rect x="114" y="186" width="13" height="36" rx="4" fill="#1e293b" />
+                <rect x="133" y="186" width="13" height="36" rx="4" fill="#1e293b" />
+                <!-- Large person bbox -->
+                <rect x="104" y="88" width="52" height="140" fill="none" stroke="#059669" stroke-width="2.5" rx="4" />
+                <rect x="104" y="68" width="142" height="20" rx="4" fill="#059669" />
+                <text x="110" y="82" fill="#fff" font-size="11" font-weight="700">Người gần · conf 0.91 ✓</text>
+
+                <!-- Distant Small Person (<32x32 px) -->
+                <circle cx="408" cy="133" r="4" fill="#1e293b" />
+                <rect x="403" y="138" width="10" height="16" rx="2" fill="#334155" />
+                <!-- GT box (green dashed) -->
+                <rect x="398" y="126" width="20" height="32" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="4 2" />
+                <!-- SSD miss highlight (rose pulsing) -->
+                <g id="sim1MissGroup">
+                  <rect x="392" y="120" width="32" height="44" rx="4" fill="rgba(225,29,72,0.12)" stroke="#e11d48" class="pulse-miss" />
+                  <rect x="305" y="88" width="198" height="24" rx="5" fill="#e11d48" />
+                  <text x="313" y="104" fill="#fff" font-size="11" font-weight="700">BỎ SÓT (&lt;1024 px²) · conf 0.11</text>
+                </g>
+                <!-- Aux YOLO hit highlight -->
+                <g id="sim1AuxGroup" style="opacity:0">
+                  <rect x="394" y="122" width="28" height="40" rx="4" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2.5" />
+                  <rect x="292" y="88" width="212" height="24" rx="5" fill="#2563eb" />
+                  <text x="300" y="104" fill="#fff" font-size="11" font-weight="700">YOLO11m thấy (0.74) → BẤT ĐỒNG!</text>
+                </g>
+              </svg>
+            </div>
+            <div class="sim-caption-bar" id="sim1Caption" style="flex-direction:column; align-items:stretch; gap:6px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <span id="sim1Headline"><strong>SSDlite320 (320×320):</strong> Lưới thô <code>10×10</code> làm người xa tụt còn <code>0.11 &lt; 0.30</code></span>
+                <span class="tag tag-rose" id="sim1Badge">Bỏ sót</span>
+              </div>
+              <p id="sim1Detail" style="font-size:12px; color:var(--ink-secondary); line-height:1.45;">
+                <strong>Giải thích vấn đề:</strong> Khi ảnh gốc bị nén xuống <code>320×320</code>, người ở xa (<code>18×28 px</code>) chỉ chiếm chưa tới 1 ô trên bản đồ đặc trưng (feature map). Tín hiệu hình dáng bị mờ nhòe khiến điểm tin cậy rơi xuống dưới ngưỡng <code>0.30</code> → mô hình <strong>bỏ sót hoàn toàn</strong> trong khi vẫn bắt tốt người gần (<code>0.91</code>).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 03: RESEARCH FOUNDATION -->
     <section class="slide">
       <div class="slide-header">
         <span class="kicker">02 / CƠ SỞ NGHIÊN CỨU KỸ THUẬT ([R03]–[R26])</span>
-        <span class="speaker-pill">Người trình bày: Nguyễn Bá Duy (2A202603192)</span>
+        <span class="speaker-pill">Nguyễn Bá Duy (2A202603192)</span>
       </div>
       <div class="slide-body">
-        <h2>Bốn tài liệu nền tảng dẫn dắt thiết kế PoC &amp; Ablation</h2>
-        <div class="grid-2">
-          <div class="card card-blue">
-            <h3>[R26] Torchvision SSDlite320 &amp; [R10] FiftyOne Similarity</h3>
-            <ul>
-              <li><code>SSDlite320</code> nén ảnh về <code>320×320</code> → vùng người <code>&lt; 32×32 px</code> bị co còn vài pixel trên feature map.</li>
-              <li><strong>Slide 58 (`Embedding-MaxSim`):</strong> Chuẩn hóa L2 đặc trưng kho (<code>E_pool</code>) và ảnh lỗi mẫu (<code>E_seed</code>), xếp hạng theo <code>(E_pool @ E_seed.T).max(axis=1)</code> để gom ảnh có ngữ cảnh tương đồng.</li>
-            </ul>
+        <h2>Bốn trụ cột tài liệu tham khảo dẫn dắt thiết kế PoC &amp; Ablation</h2>
+        <div class="grid-4">
+          <div class="surface stripe-rose">
+            <span class="tag tag-rose">[R26] · Target Model</span>
+            <h3>SSDlite320 MobileNetV3</h3>
+            <p>Detector tối ưu tốc độ trên biên, resize ảnh về <code>320×320</code> khiến đối tượng nhỏ mất chi tiết không gian.</p>
           </div>
-          <div class="card card-green">
-            <h3>[R06] CLIP vs [R04] DINOv2 &amp; [R03] Wang &amp; Zhao (CVPR 2025)</h3>
-            <ul>
-              <li><strong>CLIP (<code>vit-base-patch32</code>):</strong> Mạnh ngữ nghĩa toàn cảnh (ảnh công viên, bãi biển) nhưng dễ mờ chi tiết vật thể nhỏ.</li>
-              <li><strong>DINOv2 (<code>dinov2-small</code>):</strong> Học tự giám sát bảo toàn cấu trúc không gian tốt hơn cho cảnh có đối tượng xa.</li>
-              <li><strong>[R03] Uncertainty + Diversity:</strong> Dùng bất đồng giữa Target và Aux detector nhắm thẳng vùng <code>&lt; 1024 px²</code> + lọc trùng <code>pHash</code>.</li>
-            </ul>
+          <div class="surface stripe-cobalt">
+            <span class="tag tag-cobalt">[R10] · Slide 58</span>
+            <h3>Embedding MaxSim</h3>
+            <p>Chuẩn hóa L2 và xếp hạng kho ảnh theo <code>(E_pool @ E_seed.T).max(axis=1)</code> để tìm cảnh gần với ảnh lỗi mẫu.</p>
+          </div>
+          <div class="surface stripe-emerald">
+            <span class="tag tag-emerald">[R06] vs [R04]</span>
+            <h3>CLIP vs DINOv2</h3>
+            <p><code>CLIP</code> mạnh ngữ nghĩa toàn cảnh; <code>DINOv2</code> tự giám sát giữ cấu trúc không gian cục bộ tốt hơn cho người ở xa.</p>
+          </div>
+          <div class="surface stripe-amber">
+            <span class="tag tag-amber">[R03] · CVPR 2025</span>
+            <h3>Uncertainty + Diversity</h3>
+            <p>Kết hợp bất đồng giữa <code>SSDlite320</code> &amp; <code>YOLO11m</code> trên box <code>&lt;1024 px²</code> và khử trùng <code>pHash</code>.</p>
           </div>
         </div>
-        <div class="card" style="padding: 12px 18px; background: #0f172a;">
-          <p><strong>Dự đoán trước thực nghiệm:</strong> Nếu chỉ có ít ảnh lỗi mẫu (<code>4</code> ảnh ở <code>dev</code>), Embedding MaxSim dễ bị thiên lệch theo chủ đề cảnh; tín hiệu bất đồng trên khung bao nhỏ sẽ đánh trúng điểm mù của Target Model hơn.</p>
+        <div class="surface" style="background: var(--cobalt-soft); border-color: #bfdbfe; flex-direction: row; justify-content: space-between; align-items: center;">
+          <p style="color: var(--ink);"><strong>Nhận định nghiên cứu trước khi chạy:</strong> Với chỉ <code>4</code> ảnh mẫu ở <code>dev</code>, Embedding thuần dễ kéo vào ảnh giống bối cảnh nhưng không có người nhỏ; <strong>Small-Box Disagreement</strong> đánh trực diện vào điểm mù kích thước nhỏ.</p>
+          <span class="tag tag-cobalt" style="flex-shrink:0;">Không dùng GPU</span>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 4: DATA, LICENSES & ZERO LEAKAGE -->
+    <!-- SLIDE 04: DATA, ZERO-LEAKAGE & ANIMATED MINING SIMULATION (ANIMATION #2) -->
     <section class="slide">
       <div class="slide-header">
-        <span class="kicker">03 / DỮ LIỆU, BẢN QUYỀN &amp; ZERO-LEAKAGE (SLIDE 30–31, 49)</span>
-        <span class="speaker-pill">Người trình bày: Hoàng Nhật Anh (2A202603183)</span>
+        <span class="kicker">03 / DỮ LIỆU, BẢN QUYỀN &amp; MÔ PHỎNG SÀNG LỌC ZERO-LEAKAGE</span>
+        <span class="speaker-pill">Hoàng Nhật Anh (2A202603183)</span>
       </div>
       <div class="slide-body">
-        <h2>150 ảnh COCO 2017 Val có truy vết SHA-256, giấy phép từng mẫu &amp; tách nhãn tuyệt đối</h2>
+        <h2>150 ảnh COCO 2017 Val: Tách nhãn pool &amp; chọn lọc Top K = 20</h2>
         <div class="grid-3">
-          <div class="card card-blue">
-            <div class="metric-hero blue">30 / 120</div>
-            <h3>Chia tập dev / pool</h3>
-            <p>Lấy ngẫu nhiên cố định <code>seed=16</code> từ 5.000 ảnh hợp lệ. <strong>30 ảnh dev</strong> (<code>4</code> ảnh lỗi mẫu: <code>136633, 207306, 282037, 424551</code>); <strong>120 ảnh pool</strong> khóa GT.</p>
+          <div class="surface stripe-cobalt" style="padding:10px 14px; flex-direction:row; align-items:center; justify-content:space-between;">
+            <div><strong style="font-size:13px;">Tách tập cố định</strong><br><small style="color:var(--ink-muted)"><code>dev=30</code> (4 mẫu) · <code>pool=120</code></small></div>
+            <div class="kpi-num c-cobalt" style="font-size:22px;">30 / 120</div>
           </div>
-          <div class="card card-green">
-            <div class="metric-hero green">0</div>
-            <h3>Cặp trùng xuyên tập</h3>
-            <p>Kiểm tra pHash cho thấy <strong>0 cặp</strong> có khoảng cách Hamming <code>&le; 4</code> giữa <code>dev</code> và <code>pool</code>; gán cụm cảnh <code>scene-001..</code> vào <code>group_id</code>.</p>
+          <div class="surface stripe-emerald" style="padding:10px 14px; flex-direction:row; align-items:center; justify-content:space-between;">
+            <div><strong style="font-size:13px;">Kiểm trùng xuyên tập</strong><br><small style="color:var(--ink-muted)">3.600 cặp · pHash <code>&le; 4</code> (ước lượng)</small></div>
+            <div class="kpi-num c-emerald" style="font-size:22px;">0 cặp</div>
           </div>
-          <div class="card card-accent">
-            <div class="metric-hero amber">150 / 150</div>
-            <h3>Đầy đủ License &amp; SHA-256</h3>
-            <p><code>data_manifest.csv</code> đủ 16 cột chuẩn <code>day16-codex-v1</code>: <code>yes</code> (39 ảnh CC BY/BY-SA), <code>review</code> (70 ảnh NC), <code>no</code> (41 ảnh NoDerivs).</p>
+          <div class="surface stripe-amber" style="padding:10px 14px; flex-direction:row; align-items:center; justify-content:space-between;">
+            <div><strong style="font-size:13px;">Manifest 16 cột</strong><br><small style="color:var(--ink-muted)">SHA-256 · 39 yes / 70 review / 41 no</small></div>
+            <div class="kpi-num c-amber" style="font-size:22px;">150/150</div>
           </div>
         </div>
-        <div class="card" style="padding: 12px 18px;">
-          <p><strong>Kiểm chứng tự động (<code>tests/test_submission_contract.py</code>):</strong> AST test xác nhận <code>src/target_model.py</code> và <code>src/methods.py</code> không tham chiếu <code>hidden_eval_gt.json</code>; ảnh minh họa trong báo cáo tuyệt đối không dùng ảnh <code>NoDerivs</code>.</p>
+
+        <!-- Interactive Simulation #2 -->
+        <div class="pipe-stage">
+          <div class="sim-controls">
+            <span style="font-size:12px;font-weight:800;color:var(--ink-muted);">MÔ PHỎNG LUỒNG CHỌN K=20:</span>
+            <button class="sim-btn" data-sim2="random">Baseline Random (14%)</button>
+            <button class="sim-btn" data-sim2="dino">DINOv2 MaxSim (35%)</button>
+            <button class="sim-btn active" data-sim2="disagr">Proposed Disagreement (85%)</button>
+          </div>
+          <svg viewBox="0 0 880 175" style="width:100%; height:clamp(130px, 21vh, 168px); display:block;">
+            <!-- Left: Pool & Locked GT -->
+            <rect x="8" y="14" width="234" height="146" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="22" y="38" fill="#0f172a" font-size="13" font-weight="800">candidate_pool (120 ảnh)</text>
+            <text x="22" y="56" fill="#64748b" font-size="11">Chỉ đọc ảnh thô · 18 ảnh lỗi (15%)</text>
+            <rect x="20" y="72" width="210" height="36" rx="8" fill="#fff1f2" stroke="#fecdd3" />
+            <text x="29" y="94" fill="#be123c" font-size="10.8" font-weight="700">hidden_eval_gt.json (TÁCH RIÊNG)</text>
+            <rect x="20" y="116" width="210" height="32" rx="8" fill="#eff6ff" stroke="#bfdbfe" />
+            <text x="29" y="136" fill="#1d4ed8" font-size="11" font-weight="700">seed_dev: 4 ảnh lỗi mẫu</text>
+
+            <!-- Flow arrow 1 -->
+            <path d="M 246 86 L 312 86" stroke="#2563eb" stroke-width="2.5" class="flow-dash" fill="none" />
+            <circle cx="279" cy="86" r="5" fill="#2563eb" class="packet-dot" />
+
+            <!-- Middle: Method Filter -->
+            <rect id="sim2Box" x="316" y="18" width="250" height="138" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+            <text id="sim2Title" x="334" y="46" fill="#065f46" font-size="13.5" font-weight="800">Small-Box Disagreement</text>
+            <text id="sim2Line1" x="334" y="72" fill="#334155" font-size="11.5">1. SSDlite320 vs YOLO11m trên ảnh thô</text>
+            <text id="sim2Line2" x="334" y="94" fill="#334155" font-size="11.5">2. Lọc box &lt; 1024 px², IoU &lt; 0.50</text>
+            <text id="sim2Line3" x="334" y="116" fill="#059669" font-size="11.5" font-weight="700">3. Xếp hạng không nhìn nhãn GT!</text>
+            <text id="sim2Line4" x="334" y="138" fill="#64748b" font-size="11">AST test: 0 tham chiếu hidden_eval_gt</text>
+
+            <!-- Flow arrow 2 -->
+            <path d="M 570 86 L 656 86" stroke="#059669" stroke-width="2.5" class="flow-dash" fill="none" />
+            <circle cx="613" cy="86" r="5" fill="#059669" class="packet-dot" />
+
+            <!-- Right: K=20 Shortlist & Verification -->
+            <rect x="660" y="14" width="212" height="146" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" />
+            <text x="676" y="38" fill="#0f172a" font-size="13" font-weight="800">Top K = 20 ảnh đã chốt</text>
+            <text id="sim2Result" x="676" y="76" fill="#059669" font-size="24" font-weight="800">17 / 20 trúng</text>
+            <text id="sim2Sub" x="676" y="98" fill="#334155" font-size="11.5" font-weight="600">85.0% (+71.0 pp vs Random)</text>
+            <rect x="676" y="114" width="180" height="32" rx="8" fill="#f1f5f9" stroke="#cbd5e1" />
+            <text x="686" y="134" fill="#0f172a" font-size="11" font-weight="700">GT chỉ dùng khi kiểm chứng</text>
+          </svg>
+          <div class="sim-caption-bar" id="sim2Explain" style="justify-content:flex-start; gap:10px;">
+            <span class="tag tag-emerald" id="sim2ExplainTag">Cơ chế Proposed</span>
+            <span id="sim2ExplainText" style="font-size:12.5px; color:var(--ink-secondary);">
+              <strong>Giải thích:</strong> Vì <code>YOLO11m</code> chạy ở độ phân giải cao hơn trên ảnh thô, nó phát hiện được những người nhỏ <code>&lt;1024 px²</code> mà <code>SSDlite320</code> bỏ sót. Hai mô hình <strong>bất đồng với nhau</strong> chính là dấu hiệu vàng chỉ ra ảnh chứa lỗi mà không cần đọc nhãn GT.
+            </span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 5: ARCHITECTURE & 5 METHODS -->
+    <!-- SLIDE 05: ARCHITECTURE & 5 METHODS -->
     <section class="slide">
       <div class="slide-header">
-        <span class="kicker">04 / KIẾN TRÚC POC &amp; ĐỐI CHỨNG CÙNG NGÂN SÁCH K=20</span>
-        <span class="speaker-pill">Người trình bày: Nguyễn Đức Cường (2A202603040)</span>
+        <span class="kicker">04 / KIẾN TRÚC POC &amp; ĐỐI CHỨNG CÔNG BẰNG (K = 20)</span>
+        <span class="speaker-pill">Nguyễn Đức Cường (2A202603040)</span>
       </div>
       <div class="slide-body">
-        <h2>So sánh công bằng 5 chiến lược chọn mẫu trên cùng 120 ảnh pool &amp; K = 20</h2>
+        <h2>Năm nhánh thí nghiệm chạy trên cùng kho <code>pool=120</code>, cùng ngân sách <code>K=20</code></h2>
         <table>
           <thead>
             <tr>
               <th>Nhánh thí nghiệm</th>
-              <th>Tín hiệu sử dụng (Không đọc GT pool)</th>
-              <th>Vai trò trong bài</th>
+              <th>Cơ chế tính điểm (Mù với GT của pool)</th>
+              <th>Vai trò nộp bài</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>1. Baseline Random</strong></td>
-              <td>Lấy mẫu đồng đều ngẫu nhiên (<code>seed=16</code> + đối chứng 5 seeds <code>16..20</code>)</td>
-              <td>Đối chứng bắt buộc (Baseline)</td>
+              <td>Lấy mẫu ngẫu nhiên <code>seed=16</code> và đối chứng 5 seeds (<code>16..20</code>)</td>
+              <td><code>method=baseline</code></td>
             </tr>
             <tr>
               <td><strong>2. CLIP Embedding MaxSim</strong></td>
-              <td><code>(E_pool @ E_seed.T).max(axis=1)</code> với <code>clip-vit-base-patch32</code></td>
-              <td>Ablation 1 (Ngữ nghĩa toàn cảnh)</td>
+              <td><code>(E_pool @ E_seed.T).max(axis=1)</code> bằng <code>clip-vit-base-patch32</code></td>
+              <td>Ablation 1 (Ngữ nghĩa)</td>
             </tr>
             <tr>
               <td><strong>3. DINOv2 Embedding MaxSim</strong></td>
-              <td><code>(E_pool @ E_seed.T).max(axis=1)</code> với <code>dinov2-small</code></td>
-              <td>Ablation 2 (Đặc trưng tự giám sát)</td>
+              <td><code>(E_pool @ E_seed.T).max(axis=1)</code> bằng <code>dinov2-small</code></td>
+              <td>Ablation 2 (Không gian)</td>
             </tr>
             <tr>
               <td><strong>4. Hybrid Fusion + pHash Dedup</strong></td>
-              <td><code>0.5 · norm(CLIP) + 0.5 · norm(Disagr)</code> + lọc trùng <code>pHash &le; 6</code></td>
-              <td>Ablation 3 (Kiểm chứng ghép tín hiệu)</td>
+              <td><code>0.5 · norm(CLIP) + 0.5 · norm(Disagreement)</code> + khử trùng <code>pHash &le; 6</code></td>
+              <td>Ablation 3 (Ghép tín hiệu)</td>
             </tr>
-            <tr class="highlight-row">
+            <tr class="win-row">
               <td><strong>5. Proposed: Small-Box Disagreement</strong></td>
-              <td>Tổng điểm tin cậy các box <code>person</code> nhỏ (<code>&lt;1024 px²</code>) mà <code>YOLO11m</code> (<code>&ge;0.35</code>) thấy nhưng <code>SSDlite320</code> (<code>&ge;0.30</code>) bỏ sót (<code>IoU &lt; 0.50</code>)</td>
-              <td>Phương pháp đề xuất chính (<code>evidence/selected.csv</code>)</td>
+              <td>Tổng <code>conf</code> các box <code>person</code> nhỏ (<code>&lt;1024 px²</code>) mà <code>YOLO11m</code> (<code>&ge;0.35</code>) thấy nhưng <code>SSDlite320</code> (<code>&ge;0.30</code>) bỏ sót (<code>IoU &lt; 0.50</code>)</td>
+              <td><code>method=proposed</code> (Chính)</td>
             </tr>
           </tbody>
         </table>
+        <div class="grid-3">
+          <div class="surface-soft"><strong>Tuân thủ bản quyền ảnh gốc:</strong><br><small>39 ảnh <code>CC BY/BY-SA</code> (<code>yes</code>), 70 ảnh <code>NC</code> (<code>review</code>), 41 ảnh <code>NoDerivs</code> (<code>no</code>).</small></div>
+          <div class="surface-soft"><strong>Đảm bảo không rò rỉ nhãn:</strong><br><small>Toàn bộ 41 mẫu <code>selected.csv</code> chỉ lấy từ tập <code>pool</code>, 0 trùng lặp.</small></div>
+          <div class="surface-soft"><strong>Chạy lại trên CPU thường:</strong><br><small>Không cần GPU, không retrain; toàn bộ cấu hình khóa trong <code>src/config.py</code>.</small></div>
+        </div>
       </div>
     </section>
 
-    <!-- SLIDE 6: QUANTITATIVE RESULTS -->
+    <!-- SLIDE 06: QUANTITATIVE RESULTS -->
     <section class="slide">
       <div class="slide-header">
         <span class="kicker">05 / KẾT QUẢ ĐỊNH LƯỢNG (SLIDE 52, 54)</span>
-        <span class="speaker-pill">Người trình bày: Phạm Mạnh Hùng (2A202603240)</span>
+        <span class="speaker-pill">Phạm Mạnh Hùng (2A202603240)</span>
       </div>
       <div class="slide-body">
-        <h2>Small-Box Disagreement tìm được 17 ảnh lỗi trong 20 ảnh đã chọn</h2>
-        <div class="grid-2" style="align-items: center;">
-          <a class="chart-box" href="../evidence/figures/comparison_bar.png" target="_blank" rel="noopener">
+        <h2>Small-Box Disagreement đạt 17/20 (85.0%), thu hồi 17/18 ảnh lỗi của toàn kho</h2>
+        <div class="split-60-40" style="align-items: center;">
+          <a class="chart-card" href="../evidence/figures/comparison_bar.png" target="_blank" rel="noopener">
             <img src="../evidence/figures/comparison_bar.png" alt="Tỷ lệ tìm đúng của 5 phương pháp. Ngẫu nhiên trung bình 14%, CLIP 25%, DINOv2 35%, Hybrid 70%, Disagreement 85%." />
           </a>
           <div style="display: flex; flex-direction: column; gap: 12px;">
-            <div class="card card-accent">
-              <div class="metric-hero amber">85.0% (17/20)</div>
-              <p>Cao hơn trung bình ngẫu nhiên 5 seed (14%) <strong>71 điểm phần trăm</strong>. Tìm được <strong>17/18</strong> ảnh lỗi của toàn kho, chứa <strong>88 người nhỏ bị bỏ sót</strong>.</p>
+            <div class="surface stripe-emerald">
+              <span class="tag tag-emerald">Phương pháp đề xuất</span>
+              <div class="kpi-num c-emerald">85.0% (17/20)</div>
+              <p>Cao hơn trung bình ngẫu nhiên 5 seed (14%) <strong>71 điểm phần trăm</strong> và cao hơn seed 16 (10%) <strong>75 điểm phần trăm</strong>. Các ảnh được chọn chứa <strong>88 người nhỏ bị bỏ sót</strong>.</p>
             </div>
-            <div class="card card-blue">
-              <div class="metric-hero blue">35.0% vs 25.0%</div>
-              <p>DINOv2 (<code>7/20</code>, +21.0 pp) vượt CLIP (<code>5/20</code>, +11.0 pp) khi chỉ có 4 ảnh lỗi mẫu <code>seed_errors</code>.</p>
+            <div class="surface stripe-cobalt">
+              <span class="tag tag-cobalt">So sánh Embedding thuần</span>
+              <div class="kpi-num c-cobalt">35.0% vs 25.0%</div>
+              <p><code>DINOv2</code> (<code>7/20</code>, +21.0 pp) vượt <code>CLIP</code> (<code>5/20</code>, +11.0 pp) khi số ảnh mẫu chỉ có 4 ảnh.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 7: ABLATION INSIGHTS (+15 BONUS) -->
+    <!-- SLIDE 07: ABLATION & SEED STABILITY (+15 BONUS) -->
     <section class="slide">
       <div class="slide-header">
-        <span class="kicker">06 / THỬ THÁCH BỔ SUNG (+15Đ): ABLATION &amp; ĐỘ ỔN ĐỊNH SEED</span>
-        <span class="speaker-pill">Người trình bày: Nguyễn Đức Cường &amp; Phạm Mạnh Hùng</span>
+        <span class="kicker">06 / THỬ THÁCH BỔ SUNG (+15Đ): ABLATION &amp; ĐỘ ỔN ĐỊNH</span>
+        <span class="speaker-pill">Nguyễn Đức Cường &amp; Phạm Mạnh Hùng</span>
       </div>
       <div class="slide-body">
         <h2>Ngẫu nhiên dao động từ 5% đến 25%, Hybrid đạt 14/20</h2>
-        <div class="grid-2" style="align-items: center;">
-          <a class="chart-box" href="../evidence/figures/ablation_seed_stability.png" target="_blank" rel="noopener">
-            <img src="../evidence/figures/ablation_seed_stability.png" alt="Kết quả theo từng seed ngẫu nhiên và số người nhỏ được xác minh trong 20 ảnh của mỗi phương pháp." />
+        <div class="split-60-40" style="align-items: center;">
+          <a class="chart-card" href="../evidence/figures/ablation_seed_stability.png" target="_blank" rel="noopener">
+            <img src="../evidence/figures/ablation_seed_stability.png" alt="Tỷ lệ tìm đúng theo từng seed và số người nhỏ bị bỏ sót trong danh sách của mỗi phương pháp." />
           </a>
-          <div class="card">
+          <div class="surface stripe-amber">
             <h3>Đối chiếu các danh sách 20 ảnh</h3>
             <ul>
-              <li>Chọn ngẫu nhiên qua 5 seed đạt <strong>14%</strong> trung bình, độ lệch chuẩn <strong>7,35 điểm phần trăm</strong>.</li>
-              <li>Hai danh sách Hybrid và Disagreement có <strong>15 ảnh chung</strong>. Hybrid thêm <strong>5 ảnh không có lỗi</strong> và loại <strong>3 ảnh có lỗi</strong> trong 5 ảnh bị thay.</li>
-              <li>Trong 20 ảnh mỗi cách chọn, có <strong>88</strong> người nhỏ bị bỏ sót với Disagreement và <strong>11</strong> với ngẫu nhiên ở seed 16.</li>
+              <li>Chọn ngẫu nhiên qua 5 seed đạt trung bình <strong>14%</strong>, độ lệch chuẩn <strong>7,35 điểm phần trăm</strong>.</li>
+              <li>Trong 20 ảnh mỗi phương pháp chọn, Disagreement tìm được <strong>88</strong> người nhỏ bị bỏ sót và ngẫu nhiên ở seed 16 tìm được <strong>11</strong>.</li>
+              <li>Hybrid và Disagreement có <strong>15 ảnh chung</strong>. Hybrid thêm <strong>5 ảnh không có lỗi</strong>. Trong 5 ảnh bị thay, <strong>3 ảnh có lỗi</strong>.</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 8: VISUAL EVIDENCE (TRUE HITS & FALSE ALARM) -->
+    <!-- SLIDE 08: INTERACTIVE ERROR INSPECTOR (ANIMATION #3) -->
     <section class="slide">
       <div class="slide-header">
-        <span class="kicker">07 / BẰNG CHỨNG TRỰC QUAN &amp; PHÂN TÍCH LỖI (SLIDE 42, 53)</span>
-        <span class="speaker-pill">Người trình bày: Phạm Mạnh Hùng (2A202603240)</span>
+        <span class="kicker">07 / SOI LỖI TRỰC QUAN: TRUE HITS, FALSE ALARM &amp; MISSED CASE</span>
+        <span class="speaker-pill">Phạm Mạnh Hùng (2A202603240)</span>
+      </div>
+      <div class="slide-body top-aligned">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+          <h2 style="margin-bottom:0;">Bấm chọn từng ca để phóng to vùng lỗi (Xanh lá: GT bỏ sót · Đỏ: SSDlite320)</h2>
+          <button class="sim-btn" id="toggleAllCasesBtn" data-case="all">Xem lưới cả 4 ca</button>
+        </div>
+        <div class="split-60-40" style="flex:1; min-height:0; align-items:stretch;">
+          <div class="img-wrap" style="min-height:240px; max-height:60vh;">
+            <img id="errorCaseImg" src="../evidence/figures/case_1.png" alt="Minh họa ca phân tích lỗi" style="transition: opacity 180ms ease-out;" />
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 7px; justify-content: flex-start;">
+            <button class="case-btn active" data-case="0">
+              <strong class="c-emerald">1. True Hit · coco-val-374545 (CC BY 2.0)</strong>
+              <p style="font-size:12px;">Hạng 1. Có <strong>13</strong> người nhỏ bị bỏ sót trong tổng số 13 người.</p>
+            </button>
+            <button class="case-btn" data-case="1">
+              <strong class="c-emerald">2. True Hit · coco-val-411754 (CC BY-NC 2.0)</strong>
+              <p style="font-size:12px;">Hạng 2. Có <strong>3</strong> người nhỏ bị bỏ sót trong tổng số 5 người.</p>
+            </button>
+            <button class="case-btn" data-case="2">
+              <strong class="c-rose">3. False Alarm · coco-val-225670 (CC BY-NC-SA 2.0)</strong>
+              <p style="font-size:12px;">Hạng 18. Nhãn COCO ghi <strong>0 người</strong>. Ảnh được chọn do điểm dự phòng từ SSDlite320.</p>
+            </button>
+            <button class="case-btn" data-case="3">
+              <strong class="c-amber">4. Missed Case · coco-val-252716 (CC BY-NC-SA 2.0)</strong>
+              <p style="font-size:12px;">Ngoài Top 20. Có <strong>2 người nhỏ</strong> bị bỏ sót và điểm xếp hạng bằng 0.</p>
+            </button>
+            <div class="surface-soft" id="errorExplainBox" style="margin-top:2px; border-left: 3px solid var(--emerald);">
+              <strong style="font-size:12px; color:var(--ink);">Chi tiết ca đang chọn</strong>
+              <p id="errorExplainText" style="font-size:12px; margin-top:3px; line-height:1.42;">
+                SSDlite320 bỏ sót 13 người nhỏ theo nhãn thật. Điểm xếp hạng đến từ 8 khung nhỏ của YOLO11m đủ ngưỡng và không có dự đoán SSDlite320 tương ứng.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 09: LIMITATIONS & ANIMATED DATA-CENTRIC LOOP -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="kicker">08 / GIỚI HẠN TRUNG THỰC &amp; LỘ TRÌNH KHÉP KÍN VÒNG LẶP</span>
+        <span class="speaker-pill">Nguyễn Bá Duy &amp; Phạm Mạnh Hùng</span>
       </div>
       <div class="slide-body">
-        <h2>Bốn ca kiểm chứng trong kho ứng viên</h2>
-        <div class="grid-2" style="height: 360px;">
-          <a class="img-frame" href="../evidence/figures/error_analysis_examples.png" target="_blank" rel="noopener">
-            <img src="../evidence/figures/error_analysis_examples.png" alt="Bốn ảnh kiểm chứng. Khung xanh lá đánh dấu người nhỏ bị bỏ sót, khung đỏ là dự đoán SSDlite320 đạt ngưỡng." />
-          </a>
-          <div style="display: flex; flex-direction: column; gap: 10px; justify-content: center;">
-            <div class="card card-green" style="padding: 12px 16px;">
-              <h3>True Hits: <code>coco-val-374545</code> (CC BY 2.0) &amp; <code>411754</code> (CC BY-NC 2.0)</h3>
-              <p>Hạng 1 có 13 người nhỏ bị bỏ sót trong tổng số 13 người. Hạng 2 có 3 người nhỏ bị bỏ sót trong tổng số 5 người.</p>
-            </div>
-            <div class="card card-red" style="padding: 12px 16px;">
-              <h3>False Alarm: <code>coco-val-225670</code> (CC BY-NC-SA 2.0, Rank 18)</h3>
-              <p>Nhãn COCO ghi 0 người. Điểm dự phòng 0,4652 từ các khung nhỏ có độ tin cậy thấp của SSDlite320 đưa ảnh vào Top 20.</p>
-            </div>
-            <div class="card card-accent" style="padding: 12px 16px;">
-              <h3>Missed by Proposed: <code>coco-val-252716</code> (CC BY-NC-SA 2.0)</h3>
-              <p>Hai khung nhỏ từ YOLO11m có điểm 0,31 và 0,16, dưới ngưỡng 0,35. Ảnh có điểm xếp hạng 0 dù có 2 người nhỏ bị bỏ sót.</p>
-            </div>
+        <h2>Không tuyên bố tăng recall trước khi retrain — Chuỗi hành động vòng lặp tiếp theo</h2>
+        <div class="grid-4" id="loopCards">
+          <div class="surface loop-step lit" data-step="0">
+            <span class="tag tag-cobalt">Bước 1 · Lọc 2 tầng</span>
+            <h3>Disagreement → DINOv2</h3>
+            <p>Ưu tiên ảnh có khung nhỏ từ YOLO11m mà SSDlite320 bỏ qua. Dùng <code>DINOv2 MaxSim</code> nếu còn thiếu ảnh trong ngân sách 20.</p>
           </div>
+          <div class="surface loop-step" data-step="1">
+            <span class="tag tag-emerald">Bước 2 · CVAT / AutoCVAT</span>
+            <h3>Gán nhãn 17 ảnh lỗi</h3>
+            <p>Nhập 17 ảnh đúng vào CVAT kiểm tra bbox người nhỏ theo Data Contract dự án.</p>
+          </div>
+          <div class="surface loop-step" data-step="2">
+            <span class="tag tag-amber">Bước 3 · Fine-tune</span>
+            <h3>Huấn luyện lại Target</h3>
+            <p>Trộn dữ liệu mới với tập train cân bằng để tránh quên tri thức trên người lớn.</p>
+          </div>
+          <div class="surface loop-step" data-step="3">
+            <span class="tag tag-rose">Bước 4 · Đo độc lập</span>
+            <h3>Test trên tập tách rời</h3>
+            <p>Đo lại recall <code>&lt;1024 px²</code> trên tập test độc lập (khắc phục domain gap COCO tĩnh).</p>
+          </div>
+        </div>
+        <div class="surface stripe-rose" style="padding: 12px 18px;">
+          <p><strong>Giới hạn trung thực (Slide 51):</strong> PoC này chứng minh <em>năng lực khai thác ảnh lỗi chưa gán nhãn</em> (<code>85%</code> vs <code>14%</code>), chưa retrain mô hình. Ngoài ra <code>Small-Box Disagreement</code> cần một Auxiliary detector mạnh hơn và vẫn sót <code>1/18</code> ca cực nhỏ.</p>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 9: LIMITATIONS & NEXT STEPS -->
+    <!-- SLIDE 10: TEAM CONTRIBUTIONS & LIVE DEMO -->
     <section class="slide">
       <div class="slide-header">
-        <span class="kicker">08 / GIỚI HẠN &amp; BƯỚC TIẾP THEO (SLIDE 37, 51)</span>
-        <span class="speaker-pill">Người trình bày: Nguyễn Bá Duy &amp; Phạm Mạnh Hùng</span>
-      </div>
-      <div class="slide-body">
-        <h2>Trung thực về phạm vi PoC &amp; lộ trình khép kín vòng lặp Data-Centric</h2>
-        <div class="grid-2">
-          <div class="card card-red">
-            <h3>Giới hạn hiện tại (Không phóng đại kết quả)</h3>
-            <ul>
-              <li>PoC chứng minh <strong>hiệu quả chọn lọc dữ liệu lỗi</strong> (<code>85%</code> vs <code>14%</code>), <strong>chưa huấn luyện lại</strong> <code>SSDlite320</code> nên chưa tuyên bố tăng recall sau train (tuân thủ Slide 51).</li>
-              <li><code>Small-Box Disagreement</code> phụ thuộc việc có mô hình phụ mạnh hơn (<code>YOLO11m</code>) và vẫn sót <code>1/18</code> ca cực nhỏ (<code>coco-val-252716</code>).</li>
-              <li><code>COCO 2017 Val</code> là ảnh tĩnh đa chủ đề, có <strong>domain gap</strong> so với camera hành trình xe tự hành / cabin.</li>
-            </ul>
-          </div>
-          <div class="card card-green">
-            <h3>Kế hoạch tiếp theo (Actionable Next Steps)</h3>
-            <ul>
-              <li><strong>Bước 1 — Lọc hai tầng (Two-stage Mining):</strong> Ưu tiên <code>Disagreement &gt; 0</code> trước, dùng <code>DINOv2 MaxSim</code> để lấp phần ngân sách còn thiếu thay vì trộn <code>alpha=0.5</code> với CLIP.</li>
-              <li><strong>Bước 2 — Gán nhãn &amp; kiểm tra chéo trên CVAT/AutoCVAT:</strong> Đưa 17 ảnh trúng lỗi vào gán nhãn chuẩn hóa theo Data Contract.</li>
-              <li><strong>Bước 3 — Fine-tune &amp; Đo độc lập:</strong> Huấn luyện lại <code>SSDlite320</code> và đánh giá trên một <strong>tập test độc lập</strong> tách biệt hoàn toàn với 120 ảnh <code>pool</code>.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 10: TEAM RUBRIC, REPRODUCIBILITY & LIVE DEMO -->
-    <section class="slide">
-      <div class="slide-header">
-        <span class="kicker">09 / ĐÓNG GÓP 4 THÀNH VIÊN &amp; DEMO TRỰC TIẾP (SLIDE 54–55)</span>
-        <span class="speaker-pill">Người trình bày: Cả nhóm A-005</span>
+        <span class="kicker">09 / ĐÓNG GÓP 4 THÀNH VIÊN &amp; DEMO TRỰC TIẾP (RUBRIC 100+15Đ)</span>
+        <span class="speaker-pill">Cả nhóm A-005</span>
       </div>
       <div class="slide-body">
         <h2>Chạy lại phần chấm và kiểm thử bài nộp</h2>
         <div class="grid-2">
-          <div class="card card-blue">
-            <h3>Checklist nghiệm thu &amp; đóng góp nhóm</h3>
+          <div class="surface stripe-cobalt">
+            <h3>Phân công &amp; Đối chiếu Rubric (Slide 54)</h3>
             <ul>
-              <li><strong>20đ Nghiên cứu — Nguyễn Bá Duy (<code>2A202603192</code>):</strong> 4 tài liệu <code>[R03,R04,R06,R10,R26]</code>, định nghĩa lỗi &amp; giả thuyết.</li>
-              <li><strong>20đ Dữ liệu &amp; Quyền — Hoàng Nhật Anh (<code>2A202603183</code>):</strong> <code>data_manifest.csv</code> 150 dòng, SHA-256, <code>share_allowed</code>, <code>0</code> leakage.</li>
-              <li><strong>25đ PoC &amp; Đối chứng — Nguyễn Đức Cường (<code>2A202603040</code>):</strong> Chạy cùng <code>pool=120</code>, <code>K=20</code>, 5-seed baseline.</li>
-              <li><strong>25đ + 15đ Kiểm chứng &amp; Slide — Phạm Mạnh Hùng (<code>2A202603240</code>):</strong> <code>17/20 (85%)</code>, 4 ca phân tích lỗi, 5 nhánh Ablation.</li>
+              <li><strong>Nguyễn Bá Duy (<code>2A202603192</code>) — 20đ Nghiên cứu:</strong> Tài liệu <code>[R03,R04,R06,R10,R26]</code>, chốt lỗi, <code>TEAM_PLAN.md</code>, <code>README.md</code>, GitHub.</li>
+              <li><strong>Hoàng Nhật Anh (<code>2A202603183</code>) — 20đ Dữ liệu:</strong> <code>prepare_data.py</code>, 150 dòng <code>data_manifest.csv</code>, SHA-256, <code>test_submission_contract.py</code>.</li>
+              <li><strong>Nguyễn Đức Cường (<code>2A202603040</code>) — 25đ PoC:</strong> <code>target_model.py</code>, <code>methods.py</code> (5 nhánh trên cùng <code>pool=120, K=20</code>).</li>
+              <li><strong>Phạm Mạnh Hùng (<code>2A202603240</code>) — 25đ + 15đ Kiểm chứng:</strong> <code>evaluate.py</code>, <code>selected.csv</code>, Ablation, 3 hình PNG, Slide &amp; Script.</li>
             </ul>
           </div>
-          <div class="card card-accent">
-            <h3>Lệnh Live Demo &amp; Kiểm thử tự động</h3>
-            <p>Chạy từ thư mục gốc repo để chấm lại bằng dữ liệu đã lưu.</p>
-            <pre style="background:#070b14; padding:12px; border-radius:8px; border:1px solid var(--border); font-family:var(--font-mono); font-size:13px; color:#a7f3d0; overflow-x:auto;">python -m src.evaluate --k 20 --metrics-only
+          <div class="surface stripe-emerald">
+            <h3>Lệnh demo ở thư mục gốc repo</h3>
+            <pre style="background:var(--bg-subtle); padding:12px 14px; border-radius:10px; border:1px solid var(--border-strong); font-family:var(--font-mono); font-size:13px; color:var(--ink); overflow-x:auto;">python -m src.evaluate --k 20 --metrics-only
 python -m pytest -q tests/test_submission_contract.py</pre>
-            <p style="margin-top:6px;">Kết quả kiểm chứng: <strong><code>5 passed</code></strong> (kiểm AST chống rò rỉ GT, schema <code>day16-codex-v1</code>, 150 dòng manifest, ngân sách <code>K=20</code>, license ảnh minh họa).</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+              <span class="tag tag-emerald">5 kiểm thử đạt</span>
+              <span class="tag tag-cobalt">Chấm từ dữ liệu đã lưu</span>
+              <span class="tag tag-amber">GitHub: basduy05/K5-L2-DAY16...</span>
+            </div>
+            <p style="margin-top:4px;">Mời giảng viên đặt câu hỏi phản biện hoặc yêu cầu nhóm chạy lại trực tiếp bất kỳ bước nào trong pipeline.</p>
           </div>
         </div>
       </div>
@@ -631,31 +1005,224 @@ python -m pytest -q tests/test_submission_contract.py</pre>
     const slides = Array.from(document.querySelectorAll('.slide'));
     const counter = document.getElementById('slideCounter');
     const progress = document.getElementById('progressBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
     let idx = 0;
 
     function showSlide(n) {
-      idx = (n + slides.length) % slides.length;
-      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => {
+        s.classList.toggle('active', i === idx);
+        if (i === idx) s.scrollTop = 0;
+      });
       counter.textContent = `${idx + 1} / ${slides.length}`;
       progress.style.width = `${((idx + 1) / slides.length) * 100}%`;
+      prevBtn.disabled = (idx === 0);
+      nextBtn.disabled = (idx === slides.length - 1);
     }
 
-    document.getElementById('prevBtn').addEventListener('click', () => showSlide(idx - 1));
-    document.getElementById('nextBtn').addEventListener('click', () => showSlide(idx + 1));
+    prevBtn.addEventListener('click', () => { if (idx > 0) showSlide(idx - 1); });
+    nextBtn.addEventListener('click', () => { if (idx < slides.length - 1) showSlide(idx + 1); });
     document.getElementById('fsBtn').addEventListener('click', () => {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
       else document.exitFullscreen().catch(() => {});
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); showSlide(idx + 1); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); showSlide(idx - 1); }
-      else if (e.key.toLowerCase() === 'f') { document.getElementById('fsBtn').click(); }
-      else if (/^[1-9]$/.test(e.key)) { showSlide(Number(e.key) - 1); }
-      else if (e.key === '0') { showSlide(9); }
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        if (idx < slides.length - 1) showSlide(idx + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        if (idx > 0) showSlide(idx - 1);
+      } else if (e.key.toLowerCase() === 'f') {
+        document.getElementById('fsBtn').click();
+      } else if (/^[1-9]$/.test(e.key)) {
+        showSlide(Number(e.key) - 1);
+      } else if (e.key === '0') {
+        showSlide(9);
+      }
     });
 
     showSlide(0);
+
+    // === Interactive Simulation #1 (Slide 02) ===
+    const sim1Btns = document.querySelectorAll('[data-sim1]');
+    const g10 = document.getElementById('sim1Grid10');
+    const g20 = document.getElementById('sim1Grid20');
+    const missGrp = document.getElementById('sim1MissGroup');
+    const auxGrp = document.getElementById('sim1AuxGroup');
+    const sim1Headline = document.getElementById('sim1Headline');
+    const sim1Badge = document.getElementById('sim1Badge');
+    const sim1Detail = document.getElementById('sim1Detail');
+
+    const sim1States = {
+      orig: {
+        g10: '0', g20: '0', miss: '0', aux: '0',
+        headline: '<strong>Ảnh gốc:</strong> Thấy rõ cả người gần (<code>120×220 px</code>) và người xa (<code>18×28 px</code>).',
+        badge: 'Nhãn GT: 2 người',
+        badgeClass: 'tag tag-emerald',
+        detail: '<strong>Giải thích vấn đề:</strong> Trên ảnh gốc độ phân giải đầy đủ, mắt người và nhãn chuẩn (GT) nhìn thấy rõ cả 2 người. Tuy nhiên, người ở xa có diện tích khung bao <code>504 px² &lt; 1024 px²</code> (thuộc nhóm đối tượng nhỏ dễ gặp rủi ro mất nét).'
+      },
+      ssd: {
+        g10: '1', g20: '0', miss: '1', aux: '0',
+        headline: '<strong>SSDlite320 (320×320):</strong> Lưới thô <code>10×10</code> làm người xa tụt còn <code>0.11 &lt; 0.30</code>.',
+        badge: 'Bỏ sót',
+        badgeClass: 'tag tag-rose',
+        detail: '<strong>Giải thích vấn đề:</strong> Khi ảnh bị nén xuống <code>320×320</code>, người ở xa chỉ chiếm chưa tới 1 ô trên bản đồ đặc trưng (feature map). Tín hiệu hình dáng bị mờ nhòe khiến điểm tin cậy tụt dưới ngưỡng <code>0.30</code> → mô hình <strong>bỏ sót hoàn toàn</strong> trong khi vẫn bắt tốt người gần (<code>0.91</code>).'
+      },
+      yolo: {
+        g10: '0', g20: '1', miss: '0', aux: '1',
+        headline: '<strong>YOLO11m (640×640):</strong> Lưới mịn phát hiện người xa (<code>0.74 &ge; 0.35</code>).',
+        badge: 'Bắt được lỗi',
+        badgeClass: 'tag tag-cobalt',
+        detail: '<strong>Giải thích giải pháp:</strong> Khi chạy mô hình phụ <code>YOLO11m</code> ở độ phân giải <code>640×640</code> trên cùng ảnh thô (không nhìn GT), nó phát hiện được người nhỏ mà <code>SSDlite320</code> bỏ sót → chênh lệch dự đoán tạo thành <strong>tín hiệu bất đồng (Disagreement)</strong> để nhặt đúng ảnh lỗi đi gán nhãn.'
+      }
+    };
+
+    sim1Btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        sim1Btns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const st = sim1States[btn.dataset.sim1];
+        g10.style.opacity = st.g10;
+        g20.style.opacity = st.g20;
+        missGrp.style.opacity = st.miss;
+        auxGrp.style.opacity = st.aux;
+        sim1Headline.innerHTML = st.headline;
+        sim1Badge.textContent = st.badge;
+        sim1Badge.className = st.badgeClass;
+        sim1Detail.innerHTML = st.detail;
+      });
+    });
+
+    // === Interactive Simulation #2 (Slide 04) ===
+    const sim2Btns = document.querySelectorAll('[data-sim2]');
+    const sim2Box = document.getElementById('sim2Box');
+    const sim2Title = document.getElementById('sim2Title');
+    const sim2L1 = document.getElementById('sim2Line1');
+    const sim2L2 = document.getElementById('sim2Line2');
+    const sim2L3 = document.getElementById('sim2Line3');
+    const sim2Res = document.getElementById('sim2Result');
+    const sim2Sub = document.getElementById('sim2Sub');
+    const sim2ExplainTag = document.getElementById('sim2ExplainTag');
+    const sim2ExplainText = document.getElementById('sim2ExplainText');
+
+    const sim2States = {
+      random: {
+        fill: '#f1f5f9', stroke: '#64748b', titleColor: '#334155', resColor: '#64748b',
+        title: 'Baseline: Random@20 (5 seeds)',
+        l1: '1. Bốc ngẫu nhiên 20/120 ảnh từ pool',
+        l2: '2. Không dùng tín hiệu ảnh hay mô hình',
+        l3: '3. Phần lớn rơi vào ảnh không có lỗi (85%)',
+        res: '2.8 / 20 trúng', sub: '14.0% ± 7.35% (seed16: 2/20)',
+        exTag: 'Vấn đề Baseline', exTagClass: 'tag tag-amber',
+        exText: '<strong>Giải thích:</strong> Vì kho <code>pool</code> chỉ có <code>18/120 (15%)</code> ảnh chứa người nhỏ bị bỏ sót, nếu bốc ngẫu nhiên 20 ảnh thì trung bình chỉ trúng <code>2.8 ảnh</code> (dao động hên xui từ <code>5%</code> đến <code>25%</code>) — gần 85% công sức gán nhãn bị lãng phí.'
+      },
+      dino: {
+        fill: '#eff6ff', stroke: '#2563eb', titleColor: '#1d4ed8', resColor: '#2563eb',
+        title: 'Ablation: DINOv2 MaxSim (Slide 58)',
+        l1: '1. Trích vector L2 bằng dinov2-small',
+        l2: '2. Xếp hạng theo max cosine với 4 seed_errors',
+        l3: '3. Gom ảnh có cấu trúc không gian tương tự',
+        res: '7 / 20 trúng', sub: '35.0% (+21.0 pp vs Random mean)',
+        exTag: 'Cơ chế Embedding', exTagClass: 'tag tag-cobalt',
+        exText: '<strong>Giải thích:</strong> Không cần detector phụ, <code>DINOv2</code> so sánh độ giống nhau về bố cục cảnh với <code>4</code> ảnh lỗi mẫu ở tập <code>dev</code> (công thức Slide 58), tăng tỷ lệ trúng lên <code>7/20 (35%)</code>. Tuy nhiên vẫn bị nhiễu bởi những ảnh có cảnh tương tự nhưng không chứa người nhỏ.'
+      },
+      disagr: {
+        fill: '#ecfdf5', stroke: '#059669', titleColor: '#065f46', resColor: '#059669',
+        title: 'Proposed: Small-Box Disagreement',
+        l1: '1. SSDlite320 vs YOLO11m trên ảnh thô',
+        l2: '2. Lọc box < 1024 px², IoU < 0.50',
+        l3: '3. Xếp hạng không nhìn nhãn GT!',
+        res: '17 / 20 trúng', sub: '85.0% (+71.0 pp vs Random mean)',
+        exTag: 'Cơ chế Proposed', exTagClass: 'tag tag-emerald',
+        exText: '<strong>Giải thích:</strong> Vì <code>YOLO11m</code> chạy ở độ phân giải cao hơn trên ảnh thô, nó phát hiện được những người nhỏ <code>&lt;1024 px²</code> mà <code>SSDlite320</code> bỏ sót. Hai mô hình <strong>bất đồng với nhau</strong> chính là dấu hiệu vàng chỉ ra ảnh chứa lỗi mà hoàn toàn không đụng <code>hidden_eval_gt.json</code>.'
+      }
+    };
+
+    sim2Btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        sim2Btns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const st = sim2States[btn.dataset.sim2];
+        sim2Box.setAttribute('fill', st.fill);
+        sim2Box.setAttribute('stroke', st.stroke);
+        sim2Title.setAttribute('fill', st.titleColor);
+        sim2Title.textContent = st.title;
+        sim2L1.textContent = st.l1;
+        sim2L2.textContent = st.l2;
+        sim2L3.textContent = st.l3;
+        sim2Res.setAttribute('fill', st.resColor);
+        sim2Res.textContent = st.res;
+        sim2Sub.textContent = st.sub;
+        sim2ExplainTag.textContent = st.exTag;
+        sim2ExplainTag.className = st.exTagClass;
+        sim2ExplainText.innerHTML = st.exText;
+      });
+    });
+
+    // === Interactive Error Case Switcher (Slide 08) ===
+    const errorCaseImg = document.getElementById('errorCaseImg');
+    const caseBtns = document.querySelectorAll('.case-btn');
+    const allCasesBtn = document.getElementById('toggleAllCasesBtn');
+    const errorExplainBox = document.getElementById('errorExplainBox');
+    const errorExplainText = document.getElementById('errorExplainText');
+    const caseSources = {
+      '0': '../evidence/figures/case_1.png',
+      '1': '../evidence/figures/case_2.png',
+      '2': '../evidence/figures/case_3.png',
+      '3': '../evidence/figures/case_4.png',
+      'all': '../evidence/figures/error_analysis_examples.png'
+    };
+    const caseDetails = {
+      '0': {
+        border: 'var(--emerald)',
+        text: 'SSDlite320 bỏ sót 13 người nhỏ theo nhãn thật. Điểm xếp hạng đến từ 8 khung nhỏ của YOLO11m đủ ngưỡng và không có dự đoán SSDlite320 tương ứng.'
+      },
+      '1': {
+        border: 'var(--emerald)',
+        text: 'SSDlite320 bỏ sót cả 3 người nhỏ trong 5 người được gán nhãn. Có 5 khung nhỏ của YOLO11m đủ ngưỡng và không có dự đoán SSDlite320 tương ứng.'
+      },
+      '2': {
+        border: 'var(--rose)',
+        text: 'Nhãn COCO ghi 0 người. YOLO11m không trả về khung người. Điểm dự phòng 0,4652 từ các khung nhỏ có độ tin cậy thấp của SSDlite320 đưa ảnh lên hạng 18.'
+      },
+      '3': {
+        border: 'var(--amber)',
+        text: 'SSDlite320 bỏ sót 2 người nhỏ. Hai khung nhỏ từ YOLO11m có điểm khoảng 0,31 và 0,16, đều dưới ngưỡng 0,35. Điểm xếp hạng của ảnh bằng 0.'
+      },
+      'all': {
+        border: 'var(--cobalt)',
+        text: 'Bốn ca gồm hai ảnh tìm đúng, một ảnh được chọn nhầm do điểm dự phòng và một ảnh có lỗi nằm ngoài Top 20.'
+      }
+    };
+
+    function selectErrorCase(key) {
+      caseBtns.forEach(b => b.classList.toggle('active', b.dataset.case === key));
+      allCasesBtn.classList.toggle('active', key === 'all');
+      errorExplainBox.style.borderLeftColor = caseDetails[key].border;
+      errorExplainText.innerHTML = caseDetails[key].text;
+      errorCaseImg.style.opacity = '0.25';
+      setTimeout(() => {
+        errorCaseImg.src = caseSources[key];
+        errorCaseImg.style.opacity = '1';
+      }, 90);
+    }
+
+    caseBtns.forEach(btn => btn.addEventListener('click', () => selectErrorCase(btn.dataset.case)));
+    allCasesBtn.addEventListener('click', () => selectErrorCase('all'));
+
+    // === Data-Centric Loop Highlight Cycle (Slide 09) ===
+    const loopSteps = Array.from(document.querySelectorAll('.loop-step'));
+    let loopIdx = 0;
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => {
+        if (!slides[8].classList.contains('active')) return;
+        loopIdx = (loopIdx + 1) % loopSteps.length;
+        loopSteps.forEach((el, i) => el.classList.toggle('lit', i === loopIdx));
+      }, 1800);
+    }
 
   </script>
 </body>
