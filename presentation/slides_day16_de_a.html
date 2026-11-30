@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Day 16 · Đề A · Khai thác lỗi bỏ sót người nhỏ — Nhóm A-005</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
       --bg-page: #070b14;
@@ -227,13 +226,21 @@
     }
 
     .chart-box {
-      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       width: 100%;
       height: 290px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 8px;
+    }
+    .chart-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
     }
 
     .cover-center {
@@ -473,22 +480,22 @@
       </div>
     </section>
 
-    <!-- SLIDE 6: QUANTITATIVE RESULTS (CHART.JS) -->
+    <!-- SLIDE 6: QUANTITATIVE RESULTS -->
     <section class="slide">
       <div class="slide-header">
         <span class="kicker">05 / KẾT QUẢ ĐỊNH LƯỢNG (SLIDE 52, 54)</span>
         <span class="speaker-pill">Người trình bày: Phạm Mạnh Hùng (2A202603240)</span>
       </div>
       <div class="slide-body">
-        <h2>Small-Box Disagreement đạt 17/20 (85.0%), vượt +71.0 pp so với Random 5-seed mean</h2>
+        <h2>Small-Box Disagreement tìm được 17 ảnh lỗi trong 20 ảnh đã chọn</h2>
         <div class="grid-2" style="align-items: center;">
-          <div class="chart-box">
-            <canvas id="hitRateChart"></canvas>
-          </div>
+          <a class="chart-box" href="../evidence/figures/comparison_bar.png" target="_blank" rel="noopener">
+            <img src="../evidence/figures/comparison_bar.png" alt="Tỷ lệ tìm đúng của 5 phương pháp. Ngẫu nhiên trung bình 14%, CLIP 25%, DINOv2 35%, Hybrid 70%, Disagreement 85%." />
+          </a>
           <div style="display: flex; flex-direction: column; gap: 12px;">
             <div class="card card-accent">
               <div class="metric-hero amber">85.0% (17/20)</div>
-              <p>Thu hồi <strong>17/18</strong> ảnh lỗi của toàn kho 120 ảnh và <strong>88 đối tượng người nhỏ bị bỏ sót</strong> (gấp <strong>6.07×</strong> Random 5-seed mean, giữ nguyên <code>20/20</code> cụm cảnh pHash).</p>
+              <p>Cao hơn trung bình ngẫu nhiên 5 seed (14%) <strong>71 điểm phần trăm</strong>. Tìm được <strong>17/18</strong> ảnh lỗi của toàn kho, chứa <strong>88 người nhỏ bị bỏ sót</strong>.</p>
             </div>
             <div class="card card-blue">
               <div class="metric-hero blue">35.0% vs 25.0%</div>
@@ -506,17 +513,17 @@
         <span class="speaker-pill">Người trình bày: Nguyễn Đức Cường &amp; Phạm Mạnh Hùng</span>
       </div>
       <div class="slide-body">
-        <h2>Vì sao Random dao động mạnh (5%–25%) và vì sao Hybrid (70%) thấp hơn Disagreement thuần (85%)?</h2>
+        <h2>Ngẫu nhiên dao động từ 5% đến 25%, Hybrid đạt 14/20</h2>
         <div class="grid-2" style="align-items: center;">
-          <div class="chart-box">
-            <canvas id="instancesChart"></canvas>
-          </div>
+          <a class="chart-box" href="../evidence/figures/ablation_seed_stability.png" target="_blank" rel="noopener">
+            <img src="../evidence/figures/ablation_seed_stability.png" alt="Kết quả theo từng seed ngẫu nhiên và số người nhỏ được xác minh trong 20 ảnh của mỗi phương pháp." />
+          </a>
           <div class="card">
-            <h3>3 phát hiện rút ra từ Ablation Study</h3>
+            <h3>Đối chiếu các danh sách 20 ảnh</h3>
             <ul>
-              <li><strong>1. Độ bất ổn của Baseline:</strong> Qua 5 seeds (<code>16..20</code>), Random chỉ đạt <code>10%, 20%, 25%, 5%, 10%</code> (trung bình <code>14.0% ± 7.35%</code>) — cực kỳ rủi ro khi ngân sách hẹp.</li>
-              <li><strong>2. DINOv2 bảo toàn cấu trúc cảnh tốt hơn CLIP:</strong> CLIP thiên về nhãn ngữ nghĩa tổng quát, dễ kéo vào ảnh có chủ đề giống nhưng người đứng gần.</li>
-              <li><strong>3. Hạn chế khi trộn tuyến tính <code>alpha=0.5</code>:</strong> Điểm CLIP cao ở các cảnh thể thao/ngoài trời đã đẩy 3 ảnh không lỗi vào Top 20, làm Hybrid tụt từ <code>17/20 (85%)</code> xuống <code>14/20 (70%)</code>.</li>
+              <li>Chọn ngẫu nhiên qua 5 seed đạt <strong>14%</strong> trung bình, độ lệch chuẩn <strong>7,35 điểm phần trăm</strong>.</li>
+              <li>Hai danh sách Hybrid và Disagreement có <strong>15 ảnh chung</strong>. Hybrid thêm <strong>5 ảnh không có lỗi</strong> và loại <strong>3 ảnh có lỗi</strong> trong 5 ảnh bị thay.</li>
+              <li>Trong 20 ảnh mỗi cách chọn, có <strong>88</strong> người nhỏ bị bỏ sót với Disagreement và <strong>11</strong> với ngẫu nhiên ở seed 16.</li>
             </ul>
           </div>
         </div>
@@ -530,23 +537,23 @@
         <span class="speaker-pill">Người trình bày: Phạm Mạnh Hùng (2A202603240)</span>
       </div>
       <div class="slide-body">
-        <h2>Đối chiếu GT người nhỏ bị bỏ sót (xanh lá) vs Dự đoán SSDlite320 (đỏ) trên 4 ca thực tế</h2>
+        <h2>Bốn ca kiểm chứng trong kho ứng viên</h2>
         <div class="grid-2" style="height: 360px;">
-          <div class="img-frame">
-            <img src="../evidence/figures/error_analysis_examples.png" alt="4 annotated error analysis examples" />
-          </div>
+          <a class="img-frame" href="../evidence/figures/error_analysis_examples.png" target="_blank" rel="noopener">
+            <img src="../evidence/figures/error_analysis_examples.png" alt="Bốn ảnh kiểm chứng. Khung xanh lá đánh dấu người nhỏ bị bỏ sót, khung đỏ là dự đoán SSDlite320 đạt ngưỡng." />
+          </a>
           <div style="display: flex; flex-direction: column; gap: 10px; justify-content: center;">
             <div class="card card-green" style="padding: 12px 16px;">
               <h3>True Hits: <code>coco-val-374545</code> (CC BY 2.0) &amp; <code>411754</code> (CC BY-NC 2.0)</h3>
-              <p>Rank 1 &amp; 2 của Proposed: bỏ sót <code>13/13</code> người ở xa trong công viên và <code>3/5</code> người nhỏ cuối hành lang (khung xanh lá).</p>
+              <p>Hạng 1 có 13 người nhỏ bị bỏ sót trong tổng số 13 người. Hạng 2 có 3 người nhỏ bị bỏ sót trong tổng số 5 người.</p>
             </div>
             <div class="card card-red" style="padding: 12px 16px;">
               <h3>False Alarm: <code>coco-val-225670</code> (CC BY-NC-SA 2.0, Rank 18)</h3>
-              <p>Ảnh chú chó nhảy qua hồ bơi (<code>0</code> người trong GT), nhưng khán đài/biển chữ nhỏ khiến <code>YOLO11m</code> báo nhầm <code>person</code> nhỏ, còn <code>SSDlite320</code> nhận nhầm chú chó.</p>
+              <p>Nhãn COCO ghi 0 người. Điểm dự phòng 0,4652 từ các khung nhỏ có độ tin cậy thấp của SSDlite320 đưa ảnh vào Top 20.</p>
             </div>
             <div class="card card-accent" style="padding: 12px 16px;">
               <h3>Missed by Proposed: <code>coco-val-252716</code> (CC BY-NC-SA 2.0)</h3>
-              <p>2 người cực nhỏ sát đường chân trời bị cả <code>SSDlite320</code> lẫn <code>YOLO11m</code> bỏ sót → tín hiệu bất đồng bằng 0.</p>
+              <p>Hai khung nhỏ từ YOLO11m có điểm 0,31 và 0,16, dưới ngưỡng 0,35. Ảnh có điểm xếp hạng 0 dù có 2 người nhỏ bị bỏ sót.</p>
             </div>
           </div>
         </div>
@@ -589,7 +596,7 @@
         <span class="speaker-pill">Người trình bày: Cả nhóm A-005</span>
       </div>
       <div class="slide-body">
-        <h2>Sẵn sàng chạy lại 1 lệnh &amp; đối chiếu toàn bộ Rubric 100 + 15 điểm</h2>
+        <h2>Chạy lại phần chấm và kiểm thử bài nộp</h2>
         <div class="grid-2">
           <div class="card card-blue">
             <h3>Checklist nghiệm thu &amp; đóng góp nhóm</h3>
@@ -602,9 +609,9 @@
           </div>
           <div class="card card-accent">
             <h3>Lệnh Live Demo &amp; Kiểm thử tự động</h3>
-            <p>Chạy trực tiếp tại thư mục nộp bài <code>A/</code>:</p>
-            <pre style="background:#070b14; padding:12px; border-radius:8px; border:1px solid var(--border); font-family:var(--font-mono); font-size:13px; color:#a7f3d0; overflow-x:auto;">python -m src.evaluate --k 20
-pytest -q tests/test_submission_contract.py</pre>
+            <p>Chạy từ thư mục gốc repo để chấm lại bằng dữ liệu đã lưu.</p>
+            <pre style="background:#070b14; padding:12px; border-radius:8px; border:1px solid var(--border); font-family:var(--font-mono); font-size:13px; color:#a7f3d0; overflow-x:auto;">python -m src.evaluate --k 20 --metrics-only
+python -m pytest -q tests/test_submission_contract.py</pre>
             <p style="margin-top:6px;">Kết quả kiểm chứng: <strong><code>5 passed</code></strong> (kiểm AST chống rò rỉ GT, schema <code>day16-codex-v1</code>, 150 dòng manifest, ngân sách <code>K=20</code>, license ảnh minh họa).</p>
           </div>
         </div>
@@ -650,61 +657,6 @@ pytest -q tests/test_submission_contract.py</pre>
 
     showSlide(0);
 
-    // Chart.js charts backed by observed metrics in evidence/ablation_summary.json
-    if (window.Chart) {
-      Chart.defaults.color = '#cbd5e1';
-      Chart.defaults.font.family = "'Segoe UI', system-ui, sans-serif";
-
-      new Chart(document.getElementById('hitRateChart'), {
-        type: 'bar',
-        data: {
-          labels: ['Random\n(5-seed)', 'CLIP\nMaxSim', 'DINOv2\nMaxSim', 'Hybrid\n+Dedup', 'Proposed\nDisagr.'],
-          datasets: [{
-            label: 'Hit Rate @ 20 (%)',
-            data: [14.0, 25.0, 35.0, 70.0, 85.0],
-            backgroundColor: ['#94a3b8', '#3b82f6', '#0ea5e9', '#10b981', '#f59e0b'],
-            borderRadius: 6
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-            title: { display: true, text: 'Target-Error Hit Rate @ 20 (%) — Pool N=120', color: '#f8fafc', font: { size: 13 } }
-          },
-          scales: {
-            y: { beginAtZero: true, max: 100, grid: { color: 'rgba(148,163,184,0.15)' } },
-            x: { grid: { display: false } }
-          }
-        }
-      });
-
-      new Chart(document.getElementById('instancesChart'), {
-        type: 'bar',
-        data: {
-          labels: ['Random (s16)', 'CLIP MaxSim', 'DINOv2 MaxSim', 'Hybrid Fusion', 'Proposed Disagr.'],
-          datasets: [{
-            label: 'Số người nhỏ bị bỏ sót thu hồi (instances)',
-            data: [11, 34, 36, 83, 88],
-            backgroundColor: ['#94a3b8', '#3b82f6', '#0ea5e9', '#10b981', '#f59e0b'],
-            borderRadius: 6
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-            title: { display: true, text: 'Tổng số đối tượng người nhỏ bị bỏ sót thu hồi được trong K=20 ảnh', color: '#f8fafc', font: { size: 13 } }
-          },
-          scales: {
-            y: { beginAtZero: true, max: 100, grid: { color: 'rgba(148,163,184,0.15)' } },
-            x: { grid: { display: false } }
-          }
-        }
-      });
-    }
   </script>
 </body>
 </html>

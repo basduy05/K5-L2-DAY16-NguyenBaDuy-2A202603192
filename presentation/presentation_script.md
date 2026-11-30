@@ -56,39 +56,36 @@
 > Mời **Phạm Mạnh Hùng** trình bày kết quả thực đo."
 
 ### SLIDE 06: Kết Quả Định Lượng (Phạm Mạnh Hùng — `2A202603240`)
-> "Khi mở khóa `hidden_eval_gt.json` để kiểm chứng độc lập, tỷ lệ nền chứa lỗi trong 120 ảnh `pool` là `18/120`, tức `15.0%`.
-> - **Random Baseline** với `seed=16` chỉ trúng **2/20 ảnh (`10.0%`)**; trung bình trên 5 seeds đạt **2.8/20 (`14.0% ± 7.35%`)**.
-> - **CLIP MaxSim** nâng lên **5/20 (`25.0%`)**, tăng `+11.0` điểm phần trăm.
-> - **DINOv2 MaxSim** đạt **7/20 (`35.0%`)**, tăng `+21.0` điểm phần trăm.
-> - Đặc biệt, phương pháp đề xuất **Small-Box Disagreement** trúng **17/20 ảnh (`85.0%`)** — thu hồi gần như trọn vẹn `17/18` ảnh lỗi có trong toàn kho, vượt **+71.0 điểm phần trăm** (gấp `6.07×`) so với trung bình Random 5-seed, đồng thời giữ `20/20` cụm cảnh pHash độc lập."
+> "Trong 120 ảnh ứng viên có 18 ảnh chứa ít nhất một người nhỏ mà SSDlite320 bỏ sót. Với ngân sách xem 20 ảnh, chọn ngẫu nhiên ở seed 16 tìm được 2 ảnh. Trung bình 5 seed là 14%.
+> Small-Box Disagreement tìm được 17 trong 20 ảnh đã chọn, tức 85%, cao hơn trung bình ngẫu nhiên 71 điểm phần trăm. Nhìn trên toàn kho, danh sách tìm được 17 trong 18 ảnh có lỗi. Tổng số người nhỏ bị bỏ sót trong các ảnh đã chọn là 88."
 
 ### SLIDE 07: Phát Hiện Quan Trọng Từ Ablation Study (Nguyễn Đức Cường & Phạm Mạnh Hùng)
 > *(Đức Cường):* "Nhìn vào biểu đồ số lượng đối tượng người nhỏ thu hồi được và độ dao động 5-seed, ta thấy Random dao động rất mạnh từ `5%` đến `25%`. Trong khi đó `Proposed Disagreement` thu hồi tới **88 đối tượng người nhỏ bị bỏ sót**, so với chỉ **11** ở Random (`seed=16`)."
-> *(Mạnh Hùng):* "Một phát hiện rất giá trị của nhánh Ablation là: khi trộn đều `50% CLIP + 50% Disagreement` (`Hybrid`), kết quả lại tụt từ `85%` xuống `70% (14/20)`. Lý do là vì CLIP dựa vào 4 ảnh mẫu ngoài trời nên đã kéo vào 3 ảnh có cảnh tương tự nhưng không chứa người nhỏ, đẩy 3 ca bất đồng thực sự ra khỏi Top 20."
+> *(Mạnh Hùng):* "Hybrid đạt 14/20, còn Disagreement đạt 17/20. Đối chiếu hai danh sách cho thấy Hybrid thay 5 ảnh. Cả 5 ảnh được thêm đều không có lỗi mục tiêu, trong khi 3 trong 5 ảnh bị loại có lỗi. Kết quả này mô tả nhánh trộn điểm kết hợp pHash trong chính thử nghiệm của nhóm."
 
 ### SLIDE 08: Minh Chứng Trực Quan & Phân Tích Ca Sai (Phạm Mạnh Hùng — `2A202603240`)
-> "Trên màn hình là 4 ca thực tế được trích từ `evidence/figures/error_analysis_examples.png`, với khung **xanh lá** là người nhỏ bị bỏ sót và khung **đỏ** là dự đoán của `SSDlite320`:
-> - Hai ảnh trên là **True Hit** ở rank 1 và rank 2 của Proposed: ảnh công viên `coco-val-374545` có tới `13/13` người nhỏ bị `SSDlite320` bỏ sót hoàn toàn; ảnh `coco-val-411754` bỏ sót `3` người nhỏ cuối hành lang.
-> - Ảnh dưới bên trái là **ca sai False Alarm** (`coco-val-225670`, rank 18): chú chó đen nhảy qua hồ bơi không có người nào trong GT, nhưng chi tiết khán đài và biển chữ nhỏ làm `YOLO11m` sinh false positive kích thước nhỏ, trong khi `SSDlite320` cũng nhận nhầm chú chó thành người.
-> - Ảnh dưới bên phải là **ca bị bỏ sót** (`coco-val-252716`): có `2` người cực nhỏ sát đường chân trời bị cả `SSDlite320` lẫn `YOLO11m` bỏ sót nên tín hiệu bất đồng bằng 0."
+> "Khung xanh lá đánh dấu người nhỏ bị bỏ sót. Khung đỏ là dự đoán SSDlite320 đạt ngưỡng 0,30.
+> - Hai ảnh ở hạng 1 và 2 có lần lượt 13 và 3 người nhỏ bị bỏ sót. Nhãn COCO ghi tổng cộng 13 và 5 người trong hai ảnh.
+> - Ảnh chú chó ở hạng 18 có 0 người theo nhãn COCO. YOLO11m không trả về khung người. Ảnh được đưa vào danh sách do điểm dự phòng 0,4652 từ các khung nhỏ có độ tin cậy thấp của SSDlite320.
+> - Ảnh cuối có 2 người nhỏ bị SSDlite320 bỏ sót. Hai khung nhỏ của YOLO11m có điểm khoảng 0,31 và 0,16, đều dưới ngưỡng 0,35. Ảnh có điểm xếp hạng 0 và nằm ngoài Top 20."
 
 ### SLIDE 09: Giới Hạn & Bước Tiếp Theo (Nguyễn Bá Duy & Phạm Mạnh Hùng)
 > *(Bá Duy):* "Nhóm xin giữ nguyên tắc trung thực theo Slide 51: PoC này mới chứng minh khả năng **chọn đúng ảnh lỗi từ kho chưa gán nhãn**, **chưa huấn luyện lại** `SSDlite320` nên chưa kết luận về mức tăng recall sau retrain. Ngoài ra, tập COCO là ảnh tĩnh tổng quát, vẫn có domain gap so với ảnh camera xe thực tế."
-> *(Mạnh Hùng):* "Trong bước tiếp theo, nhóm đề xuất: (1) chuyển từ trộn tuyến tính sang lọc 2 tầng — ưu tiên `Disagreement > 0` trước rồi mới bổ sung bằng `DINOv2`; (2) đưa 17 ảnh lỗi vừa khai thác vào CVAT/AutoCVAT để gán nhãn và đo lại recall trên một tập kiểm tra độc lập sau fine-tune."
+> *(Mạnh Hùng):* "Ở lượt tiếp theo, nhóm sẽ thử ưu tiên ảnh có khung YOLO nhỏ bị SSDlite320 bỏ qua và dùng DINOv2 để bổ sung nếu còn thiếu ảnh trong ngân sách 20. Sau khi rà lại nhãn của 17 ảnh đã tìm được, nhóm có thể huấn luyện lại và đo recall trên một tập kiểm tra độc lập."
 
 ### SLIDE 10: Kết Luận & Live Demo (Cả nhóm A-005)
-> "Toàn bộ sản phẩm nộp đã được đóng gói đúng chuẩn `day16-codex-v1` trong thư mục `A/` gồm `submission.json`, `data_manifest.csv`, `evidence/selected.csv`, bảng Ablation và bộ test tự động đạt `5/5 passed`. Bây giờ nhóm xin chạy lại trực tiếp lệnh đánh giá và kiểm thử hợp đồng dữ liệu trước lớp, và sẵn sàng trả lời câu hỏi phản biện ạ!"
-- *Action Cue:* Mở terminal tại thư mục `A/` và chạy `python -m src.evaluate --k 20; pytest -q tests/test_submission_contract.py`.
+> "Trong repo nhóm có `submission.json`, `data_manifest.csv`, `evidence/selected.csv` và bảng so sánh các phương pháp. Nhóm sẽ chấm lại danh sách đã lưu và chạy 5 kiểm thử của bài nộp."
+- *Thao tác:* Mở terminal tại thư mục gốc repo. Chạy `python -m src.evaluate --k 20 --metrics-only`, sau đó chạy `python -m pytest -q tests/test_submission_contract.py`.
 
 ---
 
 ## Bộ Câu Hỏi Phản Biện Dự Phòng (Q&A — Slide 55)
 
 1. **Hỏi: Vì sao dùng `YOLO11m` làm Auxiliary mà không tính đây là rò rỉ nhãn?**
-   - *Đáp (Hoàng Nhật Anh / Nguyễn Đức Cường):* Vì `YOLO11m` chỉ suy luận trên **ảnh thô** (không hề đọc tệp nhãn `hidden_eval_gt.json`), tương tự kỹ thuật *teacher-student disagreement* hoặc *ensemble disagreement* trên kho chưa gán nhãn ngoài thực tế. Tuy nhiên, như đã phân tích ở ca `coco-val-225670`, bất đồng cũng có thể sinh False Alarm nếu chính Auxiliary detector nhận nhầm.
+   - *Đáp (Hoàng Nhật Anh / Nguyễn Đức Cường):* YOLO11m tạo dự đoán từ ảnh. Bước xếp hạng dùng dự đoán đó và chỉ dùng nhãn ở tập phát triển cho các nhánh embedding. Nhãn của kho ứng viên được đọc ở bước chấm danh sách đã lưu.
 2. **Hỏi: Nếu trong thực tế chưa có sẵn một detector mạnh hơn thì nhóm làm thế nào?**
    - *Đáp (Nguyễn Bá Duy):* Khi không có Auxiliary detector, nhóm vẫn có nhánh **DINOv2 Embedding MaxSim** (chỉ cần 4 ảnh lỗi mẫu từ `seed_dev`), đạt `7/20 = 35.0%` (`+21.0 pp`, gấp `2.5×` trung bình Random 5-seed).
 3. **Hỏi: Làm sao đảm bảo các bạn không chỉnh ngưỡng `conf` / `IoU` hay `alpha` sau khi xem kết quả tập `pool`?**
-   - *Đáp (Nguyễn Đức Cường / Phạm Mạnh Hùng):* Toàn bộ tham số (`seed=16`, `small_area_px2=1024.0`, `target_conf=0.30`, `iou_match=0.50`, `k=20`, `alpha=0.50`) được khóa trong `src/config.py` trước khi mở `hidden_eval_gt.json`; minh chứng rõ nhất là `Hybrid (alpha=0.50)` cho kết quả `70%` thấp hơn `85%` nhưng nhóm vẫn giữ nguyên và giải thích trung thực trong phần Ablation.
+   - *Đáp (Nguyễn Đức Cường / Phạm Mạnh Hùng):* Các ngưỡng được ghi trong `src/config.py`. Demo đọc danh sách đã lưu và chấm một lần với nhãn thật. Nếu cần chứng minh thứ tự của lần chạy mới, nhóm sẽ lưu dấu thời gian và mã băm của cấu hình cùng danh sách trước khi mở nhãn.
 4. **Hỏi: Chạy lại một bước ngay tại chỗ để chứng minh không bịa số liệu?**
-   - *Đáp (Nguyễn Đức Cường):* Chạy `python -m src.evaluate --k 20; pytest -q tests/test_submission_contract.py` — in ra đúng `18/120 (15.00%)`, `Baseline 2/20 (10.00%)`, `5-seed mean 2.8/20 (14.00% ± 7.35%)`, `Proposed 17/20 (85.00%)`, và `5 passed`.
+   - *Đáp (Nguyễn Đức Cường):* Chạy `python -m src.evaluate --k 20 --metrics-only` để chấm lại từ danh sách, dự đoán và nhãn đã lưu. Kết quả là `18/120 (15.00%)` trên toàn kho, `2/20 (10.00%)` ở seed 16 và `17/20 (85.00%)` ở Proposed. Sau đó chạy `python -m pytest -q tests/test_submission_contract.py`.
