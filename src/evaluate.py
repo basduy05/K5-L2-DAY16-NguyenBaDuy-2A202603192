@@ -253,6 +253,55 @@ def _draw_error_examples(
     fig.savefig(out_path)
     plt.close(fig)
 
+    # Also save individual high-res annotated case images for crisp slide inspection
+    for idx_ex, (tag, sid) in enumerate(examples, start=1):
+        rec = meta[sid]
+        fig_s, ax_s = plt.subplots(figsize=(7.6, 5.2), dpi=150)
+        with Image.open(IMAGES_DIR / rec["file_name"]) as im:
+            ax_s.imshow(im.convert("RGB"))
+        gt_boxes = pool_gt.get(sid, [])
+        preds = [p for p in pool_preds.get(sid, []) if p["score"] >= DEFAULT_CONFIG.target_conf]
+        missed = find_missed_small_persons(
+            gt_boxes, preds, DEFAULT_CONFIG.target_conf, DEFAULT_CONFIG.iou_match
+        )
+        missed_coords = {tuple(m["bbox_xyxy"]) for m in missed}
+        for g in gt_boxes:
+            x1, y1, x2, y2 = g["bbox_xyxy"]
+            is_ms = tuple(g["bbox_xyxy"]) in missed_coords
+            ax_s.add_patch(
+                patches.Rectangle(
+                    (x1, y1),
+                    x2 - x1,
+                    y2 - y1,
+                    fill=False,
+                    edgecolor="#22c55e" if is_ms else "#eab308",
+                    linestyle="-" if is_ms else "--",
+                    linewidth=2.6 if is_ms else 1.3,
+                )
+            )
+        for p in preds:
+            x1, y1, x2, y2 = p["bbox_xyxy"]
+            ax_s.add_patch(
+                patches.Rectangle((x1, y1), x2 - x1, y2 - y1, fill=False, edgecolor="#ef4444", linewidth=1.8)
+            )
+        info = pool_eval[sid]
+        lic_short_map = {
+            "Attribution License": "CC BY 2.0",
+            "Attribution-ShareAlike License": "CC BY-SA 2.0",
+            "Attribution-NonCommercial License": "CC BY-NC 2.0",
+            "Attribution-NonCommercial-ShareAlike License": "CC BY-NC-SA 2.0",
+        }
+        short_lic = lic_short_map.get(rec["license_name"], rec["license_name"].replace(" License", ""))
+        ax_s.set_title(
+            f"{tag} | {sid} | missed_small={info['num_missed_small']}/{info['num_gt_person']} | {short_lic}",
+            fontsize=10.5,
+            fontweight="bold",
+        )
+        ax_s.axis("off")
+        fig_s.tight_layout()
+        fig_s.savefig(out_path.parent / f"case_{idx_ex}.png")
+        plt.close(fig_s)
+
 
 def write_submission_json(k: int) -> None:
     """Populate day16-codex-v1 submission.json."""

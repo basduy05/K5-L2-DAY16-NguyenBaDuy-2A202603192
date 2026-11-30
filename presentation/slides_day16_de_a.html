@@ -78,10 +78,10 @@
     .slide {
       position: absolute;
       inset: 0;
-      padding: 30px 46px 64px;
+      padding: 28px 44px 66px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
       background-color: var(--bg-paper);
       background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
       background-size: 22px 22px;
@@ -175,6 +175,9 @@
       min-height: 0;
       overflow: hidden;
     }
+    .slide-body.top-aligned {
+      justify-content: flex-start;
+    }
 
     /* Editorial layout helpers */
     .split-60-40 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px; align-items: stretch; }
@@ -215,6 +218,8 @@
       padding: 4px 10px;
       border-radius: 999px;
       border: 1px solid transparent;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .tag-cobalt { background: var(--cobalt-soft); color: var(--cobalt); border-color: #bfdbfe; }
     .tag-emerald { background: var(--emerald-soft); color: var(--emerald); border-color: #a7f3d0; }
@@ -570,10 +575,10 @@
           <!-- Interactive Simulation #1 -->
           <div class="sim-stage">
             <div class="sim-controls">
-              <span style="font-size:12px;font-weight:800;color:var(--ink-muted);">MÔ PHỎNG ĐỘ PHÂN GIẢI:</span>
+              <span style="font-size:11.5px;font-weight:800;color:var(--ink-muted);">MÔ PHỎNG:</span>
               <button class="sim-btn" data-sim1="orig">1. Ảnh gốc</button>
-              <button class="sim-btn active" data-sim1="ssd">2. SSDlite320 (320×320)</button>
-              <button class="sim-btn" data-sim1="yolo">3. Auxiliary YOLO11m (640)</button>
+              <button class="sim-btn active" data-sim1="ssd">2. SSDlite320 (320)</button>
+              <button class="sim-btn" data-sim1="yolo">3. YOLO11m (640)</button>
             </div>
             <div class="sim-viewport">
               <svg viewBox="0 0 520 240" class="sim-svg" aria-label="Mô phỏng phát hiện người lớn và người nhỏ">
@@ -712,17 +717,17 @@
           </div>
           <svg viewBox="0 0 880 175" style="width:100%; height:172px; display:block;">
             <!-- Left: Pool & Locked GT -->
-            <rect x="8" y="14" width="210" height="146" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-            <text x="24" y="38" fill="#0f172a" font-size="13" font-weight="800">candidate_pool (120 ảnh)</text>
-            <text x="24" y="56" fill="#64748b" font-size="11">Chỉ đọc ảnh thô · 18 ảnh lỗi (15%)</text>
-            <rect x="22" y="72" width="182" height="36" rx="8" fill="#fff1f2" stroke="#fecdd3" />
-            <text x="32" y="94" fill="#be123c" font-size="11.5" font-weight="700">🔒 hidden_eval_gt.json (KHÓA)</text>
-            <rect x="22" y="116" width="182" height="32" rx="8" fill="#eff6ff" stroke="#bfdbfe" />
-            <text x="32" y="136" fill="#1d4ed8" font-size="11" font-weight="700">seed_dev: 4 ảnh lỗi mẫu</text>
+            <rect x="8" y="14" width="234" height="146" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="22" y="38" fill="#0f172a" font-size="13" font-weight="800">candidate_pool (120 ảnh)</text>
+            <text x="22" y="56" fill="#64748b" font-size="11">Chỉ đọc ảnh thô · 18 ảnh lỗi (15%)</text>
+            <rect x="20" y="72" width="210" height="36" rx="8" fill="#fff1f2" stroke="#fecdd3" />
+            <text x="29" y="94" fill="#be123c" font-size="10.8" font-weight="700">🔒 hidden_eval_gt.json (KHÓA)</text>
+            <rect x="20" y="116" width="210" height="32" rx="8" fill="#eff6ff" stroke="#bfdbfe" />
+            <text x="29" y="136" fill="#1d4ed8" font-size="11" font-weight="700">seed_dev: 4 ảnh lỗi mẫu</text>
 
             <!-- Flow arrow 1 -->
-            <path d="M 222 86 L 312 86" stroke="#2563eb" stroke-width="2.5" class="flow-dash" fill="none" />
-            <circle cx="267" cy="86" r="5" fill="#2563eb" class="packet-dot" />
+            <path d="M 246 86 L 312 86" stroke="#2563eb" stroke-width="2.5" class="flow-dash" fill="none" />
+            <circle cx="279" cy="86" r="5" fill="#2563eb" class="packet-dot" />
 
             <!-- Middle: Method Filter -->
             <rect id="sim2Box" x="316" y="18" width="250" height="138" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
@@ -858,14 +863,16 @@
         <span class="kicker">07 / SOI LỖI TRỰC QUAN: TRUE HITS, FALSE ALARM &amp; MISSED CASE</span>
         <span class="speaker-pill">Phạm Mạnh Hùng (2A202603240)</span>
       </div>
-      <div class="slide-body">
-        <h2>Bấm chọn từng ca để phóng chiếu vùng lỗi trên 4 ảnh minh họa hợp lệ bản quyền</h2>
-        <div class="split-60-40" style="height: 365px;">
-          <div class="img-wrap">
-            <img src="../evidence/figures/error_analysis_examples.png" alt="4 ca phân tích lỗi có chú thích box" />
-            <div class="quadrant-reticle" id="errorReticle" style="top:7%; left:4%; width:44%; height:44%;"></div>
+      <div class="slide-body top-aligned">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+          <h2 style="margin-bottom:0;">Bấm chọn từng ca để phóng to vùng lỗi (Xanh lá: GT bỏ sót · Đỏ: SSDlite320)</h2>
+          <button class="sim-btn" id="toggleAllCasesBtn" data-case="all">Xem lưới cả 4 ca</button>
+        </div>
+        <div class="split-60-40" style="flex:1; min-height:0; align-items:stretch;">
+          <div class="img-wrap" style="min-height:0;">
+            <img id="errorCaseImg" src="../evidence/figures/case_1.png" alt="Minh họa ca phân tích lỗi" style="transition: opacity 180ms ease-out;" />
           </div>
-          <div style="display: flex; flex-direction: column; gap: 8px; justify-content: center;">
+          <div style="display: flex; flex-direction: column; gap: 9px; justify-content: center;">
             <button class="case-btn active" data-case="0">
               <strong class="c-emerald">1. True Hit · coco-val-374545 (CC BY 2.0)</strong>
               <p style="font-size:12.5px;">Rank 1 Proposed: Công viên rộng, <code>SSDlite320</code> bỏ sót toàn bộ <strong>13/13</strong> người ở xa (khung xanh lá).</p>
@@ -1086,28 +1093,30 @@ pytest -q tests/test_submission_contract.py</pre>
       });
     });
 
-    // === Interactive Error Quadrant Focus (Slide 08) ===
-    const reticle = document.getElementById('errorReticle');
+    // === Interactive Error Case Switcher (Slide 08) ===
+    const errorCaseImg = document.getElementById('errorCaseImg');
     const caseBtns = document.querySelectorAll('.case-btn');
-    const quadrants = [
-      { top: '6%', left: '8%', width: '40%', height: '46%', color: '#059669', bg: 'rgba(5, 150, 105, 0.08)' },
-      { top: '6%', left: '49%', width: '48%', height: '46%', color: '#059669', bg: 'rgba(5, 150, 105, 0.08)' },
-      { top: '53%', left: '2%', width: '50%', height: '44%', color: '#e11d48', bg: 'rgba(225, 29, 72, 0.08)' },
-      { top: '53%', left: '54%', width: '36%', height: '44%', color: '#d97706', bg: 'rgba(217, 119, 6, 0.08)' }
-    ];
-    caseBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        caseBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const q = quadrants[Number(btn.dataset.case)];
-        reticle.style.top = q.top;
-        reticle.style.left = q.left;
-        reticle.style.width = q.width;
-        reticle.style.height = q.height;
-        reticle.style.borderColor = q.color;
-        reticle.style.backgroundColor = q.bg;
-      });
-    });
+    const allCasesBtn = document.getElementById('toggleAllCasesBtn');
+    const caseSources = {
+      '0': '../evidence/figures/case_1.png',
+      '1': '../evidence/figures/case_2.png',
+      '2': '../evidence/figures/case_3.png',
+      '3': '../evidence/figures/case_4.png',
+      'all': '../evidence/figures/error_analysis_examples.png'
+    };
+
+    function selectErrorCase(key) {
+      caseBtns.forEach(b => b.classList.toggle('active', b.dataset.case === key));
+      allCasesBtn.classList.toggle('active', key === 'all');
+      errorCaseImg.style.opacity = '0.25';
+      setTimeout(() => {
+        errorCaseImg.src = caseSources[key];
+        errorCaseImg.style.opacity = '1';
+      }, 90);
+    }
+
+    caseBtns.forEach(btn => btn.addEventListener('click', () => selectErrorCase(btn.dataset.case)));
+    allCasesBtn.addEventListener('click', () => selectErrorCase('all'));
 
     // === Data-Centric Loop Highlight Cycle (Slide 09) ===
     const loopSteps = Array.from(document.querySelectorAll('.loop-step'));
