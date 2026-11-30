@@ -78,7 +78,7 @@
     .slide {
       position: absolute;
       inset: 0;
-      padding: 28px 44px 66px;
+      padding: clamp(16px, 2.6vh, 26px) clamp(18px, 3vw, 42px) 66px;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
@@ -88,7 +88,9 @@
       opacity: 0;
       visibility: hidden;
       transition: opacity 280ms var(--ease-out);
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
     }
 
     .slide.active { opacity: 1; visibility: visible; }
@@ -167,15 +169,15 @@
     }
 
     .slide-body {
-      flex: 1;
+      flex: 1 0 auto;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 14px;
+      justify-content: flex-start;
+      gap: clamp(10px, 1.5vh, 14px);
       min-height: 0;
-      overflow: hidden;
     }
     .slide-body.top-aligned {
+      flex: 1;
       justify-content: flex-start;
     }
 
@@ -285,9 +287,9 @@
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 12px 14px;
       box-shadow: var(--shadow-card);
-      height: 285px;
+      height: clamp(200px, 34vh, 290px);
       position: relative;
     }
 
@@ -331,7 +333,7 @@
       overflow: hidden;
       border: 1px solid var(--border-strong);
       background: #e2e8f0;
-      height: 235px;
+      height: clamp(165px, 26vh, 220px);
     }
     .sim-svg { width: 100%; height: 100%; display: block; }
     .scan-beam {
@@ -467,9 +469,13 @@
       transition-property: transform, background-color;
       transition-duration: 150ms;
     }
-    .nav-btn:active { transform: scale(0.96); }
+    .nav-btn:active:not(:disabled) { transform: scale(0.96); }
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
     @media (hover: hover) {
-      .nav-btn:hover { background: var(--cobalt-soft); border-color: var(--cobalt); color: var(--cobalt); }
+      .nav-btn:hover:not(:disabled) { background: var(--cobalt-soft); border-color: var(--cobalt); color: var(--cobalt); }
     }
     .slide-counter { font-size: 12.5px; color: var(--ink-muted); font-weight: 700; min-width: 54px; text-align: center; font-variant-numeric: tabular-nums; }
 
@@ -638,9 +644,14 @@
                 </g>
               </svg>
             </div>
-            <div class="sim-caption-bar" id="sim1Caption">
-              <span><strong>Chế độ SSDlite320:</strong> Lưới thô <code>10×10</code> nuốt mất đặc trưng người <code>18×28 px</code> → <strong>False Negative</strong>.</span>
-              <span class="tag tag-rose">Bỏ sót</span>
+            <div class="sim-caption-bar" id="sim1Caption" style="flex-direction:column; align-items:stretch; gap:6px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <span id="sim1Headline"><strong>SSDlite320 (320×320):</strong> Lưới thô <code>10×10</code> làm người xa tụt còn <code>0.11 &lt; 0.30</code></span>
+                <span class="tag tag-rose" id="sim1Badge">Bỏ sót</span>
+              </div>
+              <p id="sim1Detail" style="font-size:12px; color:var(--ink-secondary); line-height:1.45;">
+                <strong>Giải thích vấn đề:</strong> Khi ảnh gốc bị nén xuống <code>320×320</code>, người ở xa (<code>18×28 px</code>) chỉ chiếm chưa tới 1 ô trên bản đồ đặc trưng (feature map). Tín hiệu hình dáng bị mờ nhòe khiến điểm tin cậy rơi xuống dưới ngưỡng <code>0.30</code> → mô hình <strong>bỏ sót hoàn toàn</strong> trong khi vẫn bắt tốt người gần (<code>0.91</code>).
+              </p>
             </div>
           </div>
         </div>
@@ -715,7 +726,7 @@
             <button class="sim-btn" data-sim2="dino">DINOv2 MaxSim (35%)</button>
             <button class="sim-btn active" data-sim2="disagr">Proposed Disagreement (85%)</button>
           </div>
-          <svg viewBox="0 0 880 175" style="width:100%; height:172px; display:block;">
+          <svg viewBox="0 0 880 175" style="width:100%; height:clamp(130px, 21vh, 168px); display:block;">
             <!-- Left: Pool & Locked GT -->
             <rect x="8" y="14" width="234" height="146" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
             <text x="22" y="38" fill="#0f172a" font-size="13" font-weight="800">candidate_pool (120 ảnh)</text>
@@ -749,6 +760,12 @@
             <rect x="676" y="114" width="180" height="32" rx="8" fill="#f1f5f9" stroke="#cbd5e1" />
             <text x="686" y="134" fill="#0f172a" font-size="11" font-weight="700">🔓 Mở GT sau khi chốt K=20</text>
           </svg>
+          <div class="sim-caption-bar" id="sim2Explain" style="justify-content:flex-start; gap:10px;">
+            <span class="tag tag-emerald" id="sim2ExplainTag">Cơ chế Proposed</span>
+            <span id="sim2ExplainText" style="font-size:12.5px; color:var(--ink-secondary);">
+              <strong>Giải thích:</strong> Vì <code>YOLO11m</code> chạy ở độ phân giải cao hơn trên ảnh thô, nó phát hiện được những người nhỏ <code>&lt;1024 px²</code> mà <code>SSDlite320</code> bỏ sót. Hai mô hình <strong>bất đồng với nhau</strong> chính là dấu hiệu vàng chỉ ra ảnh chứa lỗi mà không cần đọc nhãn GT.
+            </span>
+          </div>
         </div>
       </div>
     </section>
@@ -869,26 +886,32 @@
           <button class="sim-btn" id="toggleAllCasesBtn" data-case="all">Xem lưới cả 4 ca</button>
         </div>
         <div class="split-60-40" style="flex:1; min-height:0; align-items:stretch;">
-          <div class="img-wrap" style="min-height:0;">
+          <div class="img-wrap" style="min-height:240px; max-height:60vh;">
             <img id="errorCaseImg" src="../evidence/figures/case_1.png" alt="Minh họa ca phân tích lỗi" style="transition: opacity 180ms ease-out;" />
           </div>
-          <div style="display: flex; flex-direction: column; gap: 9px; justify-content: center;">
+          <div style="display: flex; flex-direction: column; gap: 7px; justify-content: flex-start;">
             <button class="case-btn active" data-case="0">
               <strong class="c-emerald">1. True Hit · coco-val-374545 (CC BY 2.0)</strong>
-              <p style="font-size:12.5px;">Rank 1 Proposed: Công viên rộng, <code>SSDlite320</code> bỏ sót toàn bộ <strong>13/13</strong> người ở xa (khung xanh lá).</p>
+              <p style="font-size:12px;">Rank 1 Proposed: Công viên rộng, bỏ sót <strong>13/13</strong> người ở xa.</p>
             </button>
             <button class="case-btn" data-case="1">
               <strong class="c-emerald">2. True Hit · coco-val-411754 (CC BY-NC 2.0)</strong>
-              <p style="font-size:12.5px;">Rank 2 Proposed: Bắt được người đứng gần (đỏ) nhưng bỏ sót <strong>3</strong> người nhỏ cuối hành lang (xanh lá).</p>
+              <p style="font-size:12px;">Rank 2 Proposed: Bắt được người gần, sót <strong>3</strong> người cuối hành lang.</p>
             </button>
             <button class="case-btn" data-case="2">
               <strong class="c-rose">3. False Alarm · coco-val-225670 (CC BY-NC-SA 2.0)</strong>
-              <p style="font-size:12.5px;">Rank 18 Proposed (<code>0</code> GT person): Chú chó nhảy qua bể bơi — chi tiết khán đài gây báo nhầm nhỏ ở <code>YOLO11m</code>.</p>
+              <p style="font-size:12px;">Rank 18 Proposed (<code>0</code> người GT): Khán đài gây báo nhầm nhỏ.</p>
             </button>
             <button class="case-btn" data-case="3">
               <strong class="c-amber">4. Missed Case · coco-val-252716 (CC BY-NC-SA 2.0)</strong>
-              <p style="font-size:12.5px;">Bị bỏ sót (<code>2/3</code>): 2 người cực nhỏ sát đường chân trời bị cả <code>SSDlite320</code> lẫn <code>YOLO11m</code> bỏ sót.</p>
+              <p style="font-size:12px;">Bị sót (<code>2/3</code>): 2 người cực nhỏ sát chân trời.</p>
             </button>
+            <div class="surface-soft" id="errorExplainBox" style="margin-top:2px; border-left: 3px solid var(--emerald);">
+              <strong style="font-size:12px; color:var(--ink);">Giải thích chi tiết ca đang chọn:</strong>
+              <p id="errorExplainText" style="font-size:12px; margin-top:3px; line-height:1.42;">
+                <strong>Nguyên nhân:</strong> Toàn bộ 13 người trong công viên đều đứng xa, kích thước <code>&lt; 1024 px²</code> nên <code>SSDlite320</code> gần như mù hoàn toàn (khung xanh lá). <strong>Tác dụng:</strong> <code>YOLO11m</code> bắt được nhiều người nhỏ này → tín hiệu bất đồng vọt lên hạng #1.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -937,7 +960,7 @@
         <span class="speaker-pill">Cả nhóm A-005</span>
       </div>
       <div class="slide-body">
-        <h2>Đầy đủ minh chứng `day16-codex-v1`, 5/5 automated tests &amp; sẵn sàng chạy lại 1 lệnh</h2>
+        <h2>Đầy đủ minh chứng <code>day16-codex-v1</code>, 5/5 automated tests &amp; sẵn sàng chạy lại 1 lệnh</h2>
         <div class="grid-2">
           <div class="surface stripe-cobalt">
             <h3>Phân công &amp; Đối chiếu Rubric (Slide 54)</h3>
@@ -976,28 +999,43 @@ pytest -q tests/test_submission_contract.py</pre>
     const slides = Array.from(document.querySelectorAll('.slide'));
     const counter = document.getElementById('slideCounter');
     const progress = document.getElementById('progressBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
     let idx = 0;
 
     function showSlide(n) {
-      idx = (n + slides.length) % slides.length;
-      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => {
+        s.classList.toggle('active', i === idx);
+        if (i === idx) s.scrollTop = 0;
+      });
       counter.textContent = `${idx + 1} / ${slides.length}`;
       progress.style.width = `${((idx + 1) / slides.length) * 100}%`;
+      prevBtn.disabled = (idx === 0);
+      nextBtn.disabled = (idx === slides.length - 1);
     }
 
-    document.getElementById('prevBtn').addEventListener('click', () => showSlide(idx - 1));
-    document.getElementById('nextBtn').addEventListener('click', () => showSlide(idx + 1));
+    prevBtn.addEventListener('click', () => { if (idx > 0) showSlide(idx - 1); });
+    nextBtn.addEventListener('click', () => { if (idx < slides.length - 1) showSlide(idx + 1); });
     document.getElementById('fsBtn').addEventListener('click', () => {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
       else document.exitFullscreen().catch(() => {});
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); showSlide(idx + 1); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); showSlide(idx - 1); }
-      else if (e.key.toLowerCase() === 'f') { document.getElementById('fsBtn').click(); }
-      else if (/^[1-9]$/.test(e.key)) { showSlide(Number(e.key) - 1); }
-      else if (e.key === '0') { showSlide(9); }
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        if (idx < slides.length - 1) showSlide(idx + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        if (idx > 0) showSlide(idx - 1);
+      } else if (e.key.toLowerCase() === 'f') {
+        document.getElementById('fsBtn').click();
+      } else if (/^[1-9]$/.test(e.key)) {
+        showSlide(Number(e.key) - 1);
+      } else if (e.key === '0') {
+        showSlide(9);
+      }
     });
 
     showSlide(0);
@@ -1008,20 +1046,31 @@ pytest -q tests/test_submission_contract.py</pre>
     const g20 = document.getElementById('sim1Grid20');
     const missGrp = document.getElementById('sim1MissGroup');
     const auxGrp = document.getElementById('sim1AuxGroup');
-    const sim1Cap = document.getElementById('sim1Caption');
+    const sim1Headline = document.getElementById('sim1Headline');
+    const sim1Badge = document.getElementById('sim1Badge');
+    const sim1Detail = document.getElementById('sim1Detail');
 
     const sim1States = {
       orig: {
         g10: '0', g20: '0', miss: '0', aux: '0',
-        html: '<span><strong>Ảnh gốc:</strong> Thấy rõ cả người gần (<code>120×220 px</code>) và người xa (<code>18×28 px</code>).</span><span class="tag tag-emerald">Nhãn GT: 2 người</span>'
+        headline: '<strong>Ảnh gốc:</strong> Thấy rõ cả người gần (<code>120×220 px</code>) và người xa (<code>18×28 px</code>).',
+        badge: 'Nhãn GT: 2 người',
+        badgeClass: 'tag tag-emerald',
+        detail: '<strong>Giải thích vấn đề:</strong> Trên ảnh gốc độ phân giải đầy đủ, mắt người và nhãn chuẩn (GT) nhìn thấy rõ cả 2 người. Tuy nhiên, người ở xa có diện tích khung bao <code>504 px² &lt; 1024 px²</code> (thuộc nhóm đối tượng nhỏ dễ gặp rủi ro mất nét).'
       },
       ssd: {
         g10: '1', g20: '0', miss: '1', aux: '0',
-        html: '<span><strong>SSDlite320 (320×320):</strong> Lưới thô <code>10×10</code> làm người xa tụt còn <code>0.11 &lt; 0.30</code> → <strong>False Negative</strong>.</span><span class="tag tag-rose">Bỏ sót</span>'
+        headline: '<strong>SSDlite320 (320×320):</strong> Lưới thô <code>10×10</code> làm người xa tụt còn <code>0.11 &lt; 0.30</code>.',
+        badge: 'Bỏ sót',
+        badgeClass: 'tag tag-rose',
+        detail: '<strong>Giải thích vấn đề:</strong> Khi ảnh bị nén xuống <code>320×320</code>, người ở xa chỉ chiếm chưa tới 1 ô trên bản đồ đặc trưng (feature map). Tín hiệu hình dáng bị mờ nhòe khiến điểm tin cậy tụt dưới ngưỡng <code>0.30</code> → mô hình <strong>bỏ sót hoàn toàn</strong> trong khi vẫn bắt tốt người gần (<code>0.91</code>).'
       },
       yolo: {
         g10: '0', g20: '1', miss: '0', aux: '1',
-        html: '<span><strong>YOLO11m (640×640):</strong> Lưới mịn phát hiện người xa (<code>0.74 &ge; 0.35</code>) → Kích hoạt tín hiệu bất đồng!</span><span class="tag tag-cobalt">Bắt được lỗi</span>'
+        headline: '<strong>YOLO11m (640×640):</strong> Lưới mịn phát hiện người xa (<code>0.74 &ge; 0.35</code>).',
+        badge: 'Bắt được lỗi',
+        badgeClass: 'tag tag-cobalt',
+        detail: '<strong>Giải thích giải pháp:</strong> Khi chạy mô hình phụ <code>YOLO11m</code> ở độ phân giải <code>640×640</code> trên cùng ảnh thô (không nhìn GT), nó phát hiện được người nhỏ mà <code>SSDlite320</code> bỏ sót → chênh lệch dự đoán tạo thành <strong>tín hiệu bất đồng (Disagreement)</strong> để nhặt đúng ảnh lỗi đi gán nhãn.'
       }
     };
 
@@ -1034,7 +1083,10 @@ pytest -q tests/test_submission_contract.py</pre>
         g20.style.opacity = st.g20;
         missGrp.style.opacity = st.miss;
         auxGrp.style.opacity = st.aux;
-        sim1Cap.innerHTML = st.html;
+        sim1Headline.innerHTML = st.headline;
+        sim1Badge.textContent = st.badge;
+        sim1Badge.className = st.badgeClass;
+        sim1Detail.innerHTML = st.detail;
       });
     });
 
@@ -1047,6 +1099,8 @@ pytest -q tests/test_submission_contract.py</pre>
     const sim2L3 = document.getElementById('sim2Line3');
     const sim2Res = document.getElementById('sim2Result');
     const sim2Sub = document.getElementById('sim2Sub');
+    const sim2ExplainTag = document.getElementById('sim2ExplainTag');
+    const sim2ExplainText = document.getElementById('sim2ExplainText');
 
     const sim2States = {
       random: {
@@ -1055,7 +1109,9 @@ pytest -q tests/test_submission_contract.py</pre>
         l1: '1. Bốc ngẫu nhiên 20/120 ảnh từ pool',
         l2: '2. Không dùng tín hiệu ảnh hay mô hình',
         l3: '3. Phần lớn rơi vào ảnh không có lỗi (85%)',
-        res: '2.8 / 20 trúng', sub: '14.0% ± 7.35% (seed16: 2/20)'
+        res: '2.8 / 20 trúng', sub: '14.0% ± 7.35% (seed16: 2/20)',
+        exTag: 'Vấn đề Baseline', exTagClass: 'tag tag-amber',
+        exText: '<strong>Giải thích:</strong> Vì kho <code>pool</code> chỉ có <code>18/120 (15%)</code> ảnh chứa người nhỏ bị bỏ sót, nếu bốc ngẫu nhiên 20 ảnh thì trung bình chỉ trúng <code>2.8 ảnh</code> (dao động hên xui từ <code>5%</code> đến <code>25%</code>) — gần 85% công sức gán nhãn bị lãng phí.'
       },
       dino: {
         fill: '#eff6ff', stroke: '#2563eb', titleColor: '#1d4ed8', resColor: '#2563eb',
@@ -1063,7 +1119,9 @@ pytest -q tests/test_submission_contract.py</pre>
         l1: '1. Trích vector L2 bằng dinov2-small',
         l2: '2. Xếp hạng theo max cosine với 4 seed_errors',
         l3: '3. Gom ảnh có cấu trúc không gian tương tự',
-        res: '7 / 20 trúng', sub: '35.0% (+21.0 pp vs Random mean)'
+        res: '7 / 20 trúng', sub: '35.0% (+21.0 pp vs Random mean)',
+        exTag: 'Cơ chế Embedding', exTagClass: 'tag tag-cobalt',
+        exText: '<strong>Giải thích:</strong> Không cần detector phụ, <code>DINOv2</code> so sánh độ giống nhau về bố cục cảnh với <code>4</code> ảnh lỗi mẫu ở tập <code>dev</code> (công thức Slide 58), tăng tỷ lệ trúng lên <code>7/20 (35%)</code>. Tuy nhiên vẫn bị nhiễu bởi những ảnh có cảnh tương tự nhưng không chứa người nhỏ.'
       },
       disagr: {
         fill: '#ecfdf5', stroke: '#059669', titleColor: '#065f46', resColor: '#059669',
@@ -1071,7 +1129,9 @@ pytest -q tests/test_submission_contract.py</pre>
         l1: '1. SSDlite320 vs YOLO11m trên ảnh thô',
         l2: '2. Lọc box < 1024 px², IoU < 0.50',
         l3: '3. Xếp hạng không nhìn nhãn GT!',
-        res: '17 / 20 trúng', sub: '85.0% (+71.0 pp vs Random mean)'
+        res: '17 / 20 trúng', sub: '85.0% (+71.0 pp vs Random mean)',
+        exTag: 'Cơ chế Proposed', exTagClass: 'tag tag-emerald',
+        exText: '<strong>Giải thích:</strong> Vì <code>YOLO11m</code> chạy ở độ phân giải cao hơn trên ảnh thô, nó phát hiện được những người nhỏ <code>&lt;1024 px²</code> mà <code>SSDlite320</code> bỏ sót. Hai mô hình <strong>bất đồng với nhau</strong> chính là dấu hiệu vàng chỉ ra ảnh chứa lỗi mà hoàn toàn không đụng <code>hidden_eval_gt.json</code>.'
       }
     };
 
@@ -1090,6 +1150,9 @@ pytest -q tests/test_submission_contract.py</pre>
         sim2Res.setAttribute('fill', st.resColor);
         sim2Res.textContent = st.res;
         sim2Sub.textContent = st.sub;
+        sim2ExplainTag.textContent = st.exTag;
+        sim2ExplainTag.className = st.exTagClass;
+        sim2ExplainText.innerHTML = st.exText;
       });
     });
 
@@ -1097,6 +1160,8 @@ pytest -q tests/test_submission_contract.py</pre>
     const errorCaseImg = document.getElementById('errorCaseImg');
     const caseBtns = document.querySelectorAll('.case-btn');
     const allCasesBtn = document.getElementById('toggleAllCasesBtn');
+    const errorExplainBox = document.getElementById('errorExplainBox');
+    const errorExplainText = document.getElementById('errorExplainText');
     const caseSources = {
       '0': '../evidence/figures/case_1.png',
       '1': '../evidence/figures/case_2.png',
@@ -1104,10 +1169,34 @@ pytest -q tests/test_submission_contract.py</pre>
       '3': '../evidence/figures/case_4.png',
       'all': '../evidence/figures/error_analysis_examples.png'
     };
+    const caseDetails = {
+      '0': {
+        border: 'var(--emerald)',
+        text: '<strong>Nguyên nhân:</strong> Toàn bộ 13 người trong công viên đều đứng xa, kích thước <code>&lt; 1024 px²</code> nên <code>SSDlite320</code> bỏ sót (khung xanh lá). <strong>Tác dụng:</strong> <code>YOLO11m</code> bắt được nhiều người nhỏ này → tín hiệu bất đồng vọt lên hạng #1.'
+      },
+      '1': {
+        border: 'var(--emerald)',
+        text: '<strong>Nguyên nhân:</strong> <code>SSDlite320</code> chỉ bắt được người áo đỏ đứng gần (khung đỏ) và bỏ sót 3 người đi bộ ở cuối hành lang (khung xanh lá). <strong>Tác dụng:</strong> Bất đồng phát hiện đúng vùng hành lang xa → xếp hạng #2.'
+      },
+      '2': {
+        border: 'var(--rose)',
+        text: '<strong>Ca sai (False Alarm):</strong> Ảnh không có người nào trong GT (<code>0/0</code>). Khán đài và biển chữ nhỏ khiến <code>YOLO11m</code> sinh dự đoán nhầm kích thước nhỏ, đẩy ảnh vào hạng #18. (<code>SSDlite320</code> cũng nhận nhầm chú chó thành người).'
+      },
+      '3': {
+        border: 'var(--amber)',
+        text: '<strong>Ca bị bỏ sót:</strong> Ảnh có 2 người cực nhỏ sát đường chân trời bên thân cây (khung xanh lá). Vì quá mờ và nhỏ, <strong>cả</strong> <code>SSDlite320</code> lẫn <code>YOLO11m</code> đều bỏ sót → tín hiệu bất đồng bằng 0, không lọt Top 20.'
+      },
+      'all': {
+        border: 'var(--cobalt)',
+        text: '<strong>Tổng quan 4 ca kiểm chứng:</strong> Đặt cạnh nhau 2 ca trúng điển hình (công viên &amp; hành lang) cùng 2 giới hạn thực tế (báo nhầm từ mô hình phụ &amp; người cực nhỏ cả 2 mô hình đều mù) để làm bằng chứng minh bạch theo Rubric Slide 54.'
+      }
+    };
 
     function selectErrorCase(key) {
       caseBtns.forEach(b => b.classList.toggle('active', b.dataset.case === key));
       allCasesBtn.classList.toggle('active', key === 'all');
+      errorExplainBox.style.borderLeftColor = caseDetails[key].border;
+      errorExplainText.innerHTML = caseDetails[key].text;
       errorCaseImg.style.opacity = '0.25';
       setTimeout(() => {
         errorCaseImg.src = caseSources[key];
