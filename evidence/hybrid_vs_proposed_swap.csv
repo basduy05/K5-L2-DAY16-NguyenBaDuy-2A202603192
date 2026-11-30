@@ -1,0 +1,11 @@
+change,sample_id,rank_in_hybrid,rank_in_proposed,verified
+added_by_hybrid,coco-val-080273,5,,false
+added_by_hybrid,coco-val-008899,7,,false
+added_by_hybrid,coco-val-451879,15,,false
+added_by_hybrid,coco-val-239773,16,,false
+added_by_hybrid,coco-val-410510,20,,false
+dropped_by_hybrid,coco-val-135902,,14,true
+dropped_by_hybrid,coco-val-469192,,15,true
+dropped_by_hybrid,coco-val-157767,,17,true
+dropped_by_hybrid,coco-val-225670,,18,false
+dropped_by_hybrid,coco-val-268000,,19,false
