@@ -7,7 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
       --bg-canvas: #eef2f6;
@@ -290,7 +289,14 @@
       padding: 12px 14px;
       box-shadow: var(--shadow-card);
       height: clamp(200px, 34vh, 290px);
-      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .chart-card img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
     }
 
     .img-wrap {
@@ -851,7 +857,7 @@
       </div>
     </section>
 
-    <!-- SLIDE 06: QUANTITATIVE RESULTS (CHART.JS) -->
+    <!-- SLIDE 06: QUANTITATIVE RESULTS -->
     <section class="slide">
       <div class="slide-header">
         <span class="kicker">05 / KẾT QUẢ ĐỊNH LƯỢNG (SLIDE 52, 54)</span>
@@ -860,14 +866,14 @@
       <div class="slide-body">
         <h2>Small-Box Disagreement đạt 17/20 (85.0%), thu hồi 17/18 ảnh lỗi của toàn kho</h2>
         <div class="split-60-40" style="align-items: center;">
-          <div class="chart-card">
-            <canvas id="hitRateChart"></canvas>
-          </div>
+          <a class="chart-card" href="../evidence/figures/comparison_bar.png" target="_blank" rel="noopener">
+            <img src="../evidence/figures/comparison_bar.png" alt="Tỷ lệ tìm đúng của 5 phương pháp. Ngẫu nhiên trung bình 14%, CLIP 25%, DINOv2 35%, Hybrid 70%, Disagreement 85%." />
+          </a>
           <div style="display: flex; flex-direction: column; gap: 12px;">
             <div class="surface stripe-emerald">
               <span class="tag tag-emerald">Phương pháp đề xuất</span>
               <div class="kpi-num c-emerald">85.0% (17/20)</div>
-              <p>Vượt <strong>+71.0 pp</strong> so với Random 5-seed mean (<code>14.0%</code>) và <strong>+75.0 pp</strong> so với Random <code>seed=16</code> (<code>10.0%</code>), giữ nguyên <code>20/20</code> cụm cảnh pHash.</p>
+              <p>Cao hơn trung bình ngẫu nhiên 5 seed (14%) <strong>71 điểm phần trăm</strong> và cao hơn seed 16 (10%) <strong>75 điểm phần trăm</strong>. Các ảnh được chọn chứa <strong>88 người nhỏ bị bỏ sót</strong>.</p>
             </div>
             <div class="surface stripe-cobalt">
               <span class="tag tag-cobalt">So sánh Embedding thuần</span>
@@ -886,17 +892,17 @@
         <span class="speaker-pill">Nguyễn Đức Cường &amp; Phạm Mạnh Hùng</span>
       </div>
       <div class="slide-body">
-        <h2>Phân tích 5-seed variance &amp; lý do Hybrid (70%) thấp hơn Disagreement thuần (85%)</h2>
+        <h2>Ngẫu nhiên dao động từ 5% đến 25%, Hybrid đạt 14/20</h2>
         <div class="split-60-40" style="align-items: center;">
-          <div class="chart-card">
-            <canvas id="instancesChart"></canvas>
-          </div>
+          <a class="chart-card" href="../evidence/figures/ablation_seed_stability.png" target="_blank" rel="noopener">
+            <img src="../evidence/figures/ablation_seed_stability.png" alt="Tỷ lệ tìm đúng theo từng seed và số người nhỏ bị bỏ sót trong danh sách của mỗi phương pháp." />
+          </a>
           <div class="surface stripe-amber">
-            <h3>3 phát hiện từ Ablation Study</h3>
+            <h3>Đối chiếu các danh sách 20 ảnh</h3>
             <ul>
-              <li><strong>1. Random bất ổn cực độ:</strong> Trên 5 seeds <code>16..20</code>, tỷ lệ trúng nhảy từ <code>5%</code> đến <code>25%</code> (<code>14.0% ± 7.35%</code>).</li>
-              <li><strong>2. Thu hồi gấp 8× số đối tượng nhỏ:</strong> Proposed gom được <strong>88</strong> người nhỏ bị bỏ sót trong 20 ảnh, so với <code>11</code> (Random s16), <code>34</code> (CLIP), <code>36</code> (DINOv2).</li>
-              <li><strong>3. Bài học từ Hybrid (70%):</strong> Trộn tuyến tính <code>0.5 · CLIP</code> kéo vào 3 ảnh có cảnh tương tự tập mẫu nhưng không chứa người nhỏ → làm giảm 3 ảnh lỗi so với Disagreement thuần.</li>
+              <li>Chọn ngẫu nhiên qua 5 seed đạt trung bình <strong>14%</strong>, độ lệch chuẩn <strong>7,35 điểm phần trăm</strong>.</li>
+              <li>Trong 20 ảnh mỗi phương pháp chọn, Disagreement tìm được <strong>88</strong> người nhỏ bị bỏ sót và ngẫu nhiên ở seed 16 tìm được <strong>11</strong>.</li>
+              <li>Hybrid và Disagreement có <strong>15 ảnh chung</strong>. Hybrid thêm <strong>5 ảnh không có lỗi</strong>. Trong 5 ảnh bị thay, <strong>3 ảnh có lỗi</strong>.</li>
             </ul>
           </div>
         </div>
@@ -921,24 +927,24 @@
           <div style="display: flex; flex-direction: column; gap: 7px; justify-content: flex-start;">
             <button class="case-btn active" data-case="0">
               <strong class="c-emerald">1. True Hit · coco-val-374545 (CC BY 2.0)</strong>
-              <p style="font-size:12px;">Rank 1 Proposed: Công viên rộng, bỏ sót <strong>13/13</strong> người ở xa.</p>
+              <p style="font-size:12px;">Hạng 1. Có <strong>13</strong> người nhỏ bị bỏ sót trong tổng số 13 người.</p>
             </button>
             <button class="case-btn" data-case="1">
               <strong class="c-emerald">2. True Hit · coco-val-411754 (CC BY-NC 2.0)</strong>
-              <p style="font-size:12px;">Rank 2 Proposed: Bắt được người gần, sót <strong>3</strong> người cuối hành lang.</p>
+              <p style="font-size:12px;">Hạng 2. Có <strong>3</strong> người nhỏ bị bỏ sót trong tổng số 5 người.</p>
             </button>
             <button class="case-btn" data-case="2">
               <strong class="c-rose">3. False Alarm · coco-val-225670 (CC BY-NC-SA 2.0)</strong>
-              <p style="font-size:12px;">Rank 18 Proposed (<code>0</code> người GT): Khán đài gây báo nhầm nhỏ.</p>
+              <p style="font-size:12px;">Hạng 18. Nhãn COCO ghi <strong>0 người</strong>. Ảnh được chọn do điểm dự phòng từ SSDlite320.</p>
             </button>
             <button class="case-btn" data-case="3">
               <strong class="c-amber">4. Missed Case · coco-val-252716 (CC BY-NC-SA 2.0)</strong>
-              <p style="font-size:12px;">Bị sót (<code>2/3</code>): 2 người cực nhỏ sát chân trời.</p>
+              <p style="font-size:12px;">Ngoài Top 20. Có <strong>2 người nhỏ</strong> bị bỏ sót và điểm xếp hạng bằng 0.</p>
             </button>
             <div class="surface-soft" id="errorExplainBox" style="margin-top:2px; border-left: 3px solid var(--emerald);">
-              <strong style="font-size:12px; color:var(--ink);">Giải thích chi tiết ca đang chọn:</strong>
+              <strong style="font-size:12px; color:var(--ink);">Chi tiết ca đang chọn</strong>
               <p id="errorExplainText" style="font-size:12px; margin-top:3px; line-height:1.42;">
-                <strong>Nguyên nhân:</strong> Toàn bộ 13 người trong công viên đều đứng xa, kích thước <code>&lt; 1024 px²</code> nên <code>SSDlite320</code> gần như mù hoàn toàn (khung xanh lá). <strong>Tác dụng:</strong> <code>YOLO11m</code> bắt được nhiều người nhỏ này → tín hiệu bất đồng vọt lên hạng #1.
+                SSDlite320 bỏ sót 13 người nhỏ theo nhãn thật. Điểm xếp hạng đến từ 8 khung nhỏ của YOLO11m đủ ngưỡng và không có dự đoán SSDlite320 tương ứng.
               </p>
             </div>
           </div>
@@ -958,7 +964,7 @@
           <div class="surface loop-step lit" data-step="0">
             <span class="tag tag-cobalt">Bước 1 · Lọc 2 tầng</span>
             <h3>Disagreement → DINOv2</h3>
-            <p>Ưu tiên ảnh bất đồng trước; chỉ dùng <code>DINOv2 MaxSim</code> lấp phần ngân sách còn thiếu.</p>
+            <p>Ưu tiên ảnh có khung nhỏ từ YOLO11m mà SSDlite320 bỏ qua. Dùng <code>DINOv2 MaxSim</code> nếu còn thiếu ảnh trong ngân sách 20.</p>
           </div>
           <div class="surface loop-step" data-step="1">
             <span class="tag tag-emerald">Bước 2 · CVAT / AutoCVAT</span>
@@ -989,7 +995,7 @@
         <span class="speaker-pill">Cả nhóm A-005</span>
       </div>
       <div class="slide-body">
-        <h2>Đầy đủ minh chứng <code>day16-codex-v1</code>, 5/5 automated tests &amp; sẵn sàng chạy lại 1 lệnh</h2>
+        <h2>Chạy lại phần chấm và kiểm thử bài nộp</h2>
         <div class="grid-2">
           <div class="surface stripe-cobalt">
             <h3>Phân công &amp; Đối chiếu Rubric (Slide 54)</h3>
@@ -1001,12 +1007,12 @@
             </ul>
           </div>
           <div class="surface stripe-emerald">
-            <h3>Lệnh Live Demo &amp; Kiểm thử tại thư mục <code>A/</code></h3>
-            <pre style="background:var(--bg-subtle); padding:12px 14px; border-radius:10px; border:1px solid var(--border-strong); font-family:var(--font-mono); font-size:13px; color:var(--ink); overflow-x:auto;">python -m src.evaluate --k 20
-pytest -q tests/test_submission_contract.py</pre>
+            <h3>Lệnh demo ở thư mục gốc repo</h3>
+            <pre style="background:var(--bg-subtle); padding:12px 14px; border-radius:10px; border:1px solid var(--border-strong); font-family:var(--font-mono); font-size:13px; color:var(--ink); overflow-x:auto;">python -m src.evaluate --k 20 --metrics-only
+python -m pytest -q tests/test_submission_contract.py</pre>
             <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
-              <span class="tag tag-emerald">5 passed (0.75s)</span>
-              <span class="tag tag-cobalt">0 GT leakage</span>
+              <span class="tag tag-emerald">5 kiểm thử đạt</span>
+              <span class="tag tag-cobalt">Chấm từ dữ liệu đã lưu</span>
               <span class="tag tag-amber">GitHub: basduy05/K5-L2-DAY16...</span>
             </div>
             <p style="margin-top:4px;">Mời giảng viên đặt câu hỏi phản biện hoặc yêu cầu nhóm chạy lại trực tiếp bất kỳ bước nào trong pipeline.</p>
@@ -1201,23 +1207,23 @@ pytest -q tests/test_submission_contract.py</pre>
     const caseDetails = {
       '0': {
         border: 'var(--emerald)',
-        text: '<strong>Nguyên nhân:</strong> Toàn bộ 13 người trong công viên đều đứng xa, kích thước <code>&lt; 1024 px²</code> nên <code>SSDlite320</code> bỏ sót (khung xanh lá). <strong>Tác dụng:</strong> <code>YOLO11m</code> bắt được nhiều người nhỏ này → tín hiệu bất đồng vọt lên hạng #1.'
+        text: 'SSDlite320 bỏ sót 13 người nhỏ theo nhãn thật. Điểm xếp hạng đến từ 8 khung nhỏ của YOLO11m đủ ngưỡng và không có dự đoán SSDlite320 tương ứng.'
       },
       '1': {
         border: 'var(--emerald)',
-        text: '<strong>Nguyên nhân:</strong> <code>SSDlite320</code> chỉ bắt được người áo đỏ đứng gần (khung đỏ) và bỏ sót 3 người đi bộ ở cuối hành lang (khung xanh lá). <strong>Tác dụng:</strong> Bất đồng phát hiện đúng vùng hành lang xa → xếp hạng #2.'
+        text: 'SSDlite320 bỏ sót cả 3 người nhỏ trong 5 người được gán nhãn. Có 5 khung nhỏ của YOLO11m đủ ngưỡng và không có dự đoán SSDlite320 tương ứng.'
       },
       '2': {
         border: 'var(--rose)',
-        text: '<strong>Ca sai (False Alarm):</strong> Ảnh không có người nào trong GT (<code>0/0</code>). Khán đài và biển chữ nhỏ khiến <code>YOLO11m</code> sinh dự đoán nhầm kích thước nhỏ, đẩy ảnh vào hạng #18. (<code>SSDlite320</code> cũng nhận nhầm chú chó thành người).'
+        text: 'Nhãn COCO ghi 0 người. YOLO11m không trả về khung người. Điểm dự phòng 0,4652 từ các khung nhỏ có độ tin cậy thấp của SSDlite320 đưa ảnh lên hạng 18.'
       },
       '3': {
         border: 'var(--amber)',
-        text: '<strong>Ca bị bỏ sót:</strong> Ảnh có 2 người cực nhỏ sát đường chân trời bên thân cây (khung xanh lá). Vì quá mờ và nhỏ, <strong>cả</strong> <code>SSDlite320</code> lẫn <code>YOLO11m</code> đều bỏ sót → tín hiệu bất đồng bằng 0, không lọt Top 20.'
+        text: 'SSDlite320 bỏ sót 2 người nhỏ. Hai khung nhỏ từ YOLO11m có điểm khoảng 0,31 và 0,16, đều dưới ngưỡng 0,35. Điểm xếp hạng của ảnh bằng 0.'
       },
       'all': {
         border: 'var(--cobalt)',
-        text: '<strong>Tổng quan 4 ca kiểm chứng:</strong> Đặt cạnh nhau 2 ca trúng điển hình (công viên &amp; hành lang) cùng 2 giới hạn thực tế (báo nhầm từ mô hình phụ &amp; người cực nhỏ cả 2 mô hình đều mù) để làm bằng chứng minh bạch theo Rubric Slide 54.'
+        text: 'Bốn ca gồm hai ảnh tìm đúng, một ảnh được chọn nhầm do điểm dự phòng và một ảnh có lỗi nằm ngoài Top 20.'
       }
     };
 
@@ -1247,62 +1253,6 @@ pytest -q tests/test_submission_contract.py</pre>
       }, 1800);
     }
 
-    // === Chart.js Light Theme (Slides 06 & 07) ===
-    if (window.Chart) {
-      Chart.defaults.color = '#334155';
-      Chart.defaults.font.family = "'Manrope', sans-serif";
-      Chart.defaults.font.weight = '600';
-
-      new Chart(document.getElementById('hitRateChart'), {
-        type: 'bar',
-        data: {
-          labels: ['Random\n(5-seed)', 'CLIP\nMaxSim', 'DINOv2\nMaxSim', 'Hybrid\n+Dedup', 'Proposed\nDisagr.'],
-          datasets: [{
-            label: 'Hit Rate @ 20 (%)',
-            data: [14.0, 25.0, 35.0, 70.0, 85.0],
-            backgroundColor: ['#94a3b8', '#60a5fa', '#2563eb', '#f59e0b', '#059669'],
-            borderRadius: 8
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-            title: { display: true, text: 'Target-Error Hit Rate @ 20 (%) · Pool N=120', color: '#0f172a', font: { size: 13, weight: '800' } }
-          },
-          scales: {
-            y: { beginAtZero: true, max: 100, grid: { color: '#e2e8f0' } },
-            x: { grid: { display: false } }
-          }
-        }
-      });
-
-      new Chart(document.getElementById('instancesChart'), {
-        type: 'bar',
-        data: {
-          labels: ['Seed 16', 'Seed 17', 'Seed 18', 'Seed 19', 'Seed 20', 'Proposed'],
-          datasets: [{
-            label: 'Hit Rate @ 20 (%)',
-            data: [10, 20, 25, 5, 10, 85],
-            backgroundColor: ['#94a3b8', '#94a3b8', '#94a3b8', '#94a3b8', '#94a3b8', '#059669'],
-            borderRadius: 8
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-            title: { display: true, text: 'Độ dao động Random qua 5 seeds (5%–25%) vs Proposed (85%)', color: '#0f172a', font: { size: 13, weight: '800' } }
-          },
-          scales: {
-            y: { beginAtZero: true, max: 100, grid: { color: '#e2e8f0' } },
-            x: { grid: { display: false } }
-          }
-        }
-      });
-    }
   </script>
 </body>
 </html>

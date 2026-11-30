@@ -120,7 +120,7 @@ python -m src.evaluate --k 20
 pytest -q tests/test_submission_contract.py
 ```
 
-- **Bước chạy lại nhanh khi Demo (1 lệnh):** `python -m src.evaluate --k 20; pytest -q tests/test_submission_contract.py` (kiểm chứng lại toàn bộ số liệu, hình ảnh và `5 passed` trong ~5 giây).
+- **Chạy lại phần chấm khi demo:** Trong thư mục gốc repo, chạy `python -m src.evaluate --k 20 --metrics-only`, rồi chạy `python -m pytest -q tests/test_submission_contract.py`. Lệnh chấm dùng danh sách, dự đoán và nhãn đã lưu để tạo lại bảng kết quả và `submission.json`. Dùng `python -m src.evaluate --k 20` khi muốn dựng lại hình và đã có ảnh gốc trong `data/raw_subset/`.
 
 ### Đối chứng và kết quả
 
@@ -137,16 +137,16 @@ pytest -q tests/test_submission_contract.py
 | **Proposed: Small-Box Disagreement (`SSDlite320` vs `YOLO11m`)** | **`17 / 20`** | **`85.00%`** | **`88`** | **`20`** | **`+71.00 pp`** (`6.07×`) |
 
 - **Biểu đồ minh chứng:** [comparison_bar.png](evidence/figures/comparison_bar.png) và [ablation_seed_stability.png](evidence/figures/ablation_seed_stability.png).
-- **Diễn giải kết quả:** Phương pháp `Proposed` (`Small-Box Disagreement`) thu hồi được **17/18** ảnh chứa lỗi mục tiêu của toàn kho (`85.00%`, `88` đối tượng người nhỏ bị bỏ sót), giữ `20/20` cụm cảnh pHash độc lập. Ở nhánh embedding thuần (`[R10]` + Slide 58), `DINOv2` (`35.00%`) vượt `CLIP` (`25.00%`) nhờ bảo toàn tốt cấu trúc không gian cục bộ.
+- **Diễn giải kết quả:** `Small-Box Disagreement` có **17/20** ảnh được chọn chứa lỗi mục tiêu (`85.00%`). Số này tương ứng **17/18** ảnh có lỗi trong toàn kho. Trong 20 ảnh được chọn, có 88 người nhỏ bị bỏ sót và 20 nhóm theo ngưỡng pHash. Với 4 ảnh lỗi mẫu, `DINOv2 MaxSim` đạt `35.00%` và `CLIP MaxSim` đạt `25.00%`.
 
 ### Phân tích lỗi và bước tiếp theo
 
 ![Minh họa 4 ca phân tích lỗi](evidence/figures/error_analysis_examples.png)
 
-- **True Hit (`coco-val-374545` — `CC BY 2.0`, `13/13` người nhỏ bị bỏ sót; `coco-val-411754` — `CC BY-NC 2.0`, `3/5` người bị bỏ sót):** Trong cảnh công viên rộng và hành lang đông người, `SSDlite320` chỉ bắt được người đứng gần hoặc bỏ sót toàn bộ người ở xa (khung xanh lá), nhưng tín hiệu bất đồng `Small-Box Disagreement` xếp cả hai ảnh vào top 2 (`rank 1` và `rank 2`).
-- **Ca sai 1 — False Alarm (`coco-val-225670` — `CC BY-NC-SA 2.0`, `rank 18`, `missed_small=0/0`):** Ảnh chú chó đen nhảy qua bể bơi trước khán đài. Không có người nào trong GT, nhưng chi tiết khán đài/biển quảng cáo nhỏ khiến `YOLO11m` sinh false positive kích thước nhỏ (`conf >= 0.35`), kéo ảnh vào cuối danh sách Top 20 của `Proposed` (trong khi `SSDlite320` cũng nhận nhầm chú chó thành `person`).
-- **Ca sai 2 — Missed by Proposed (`coco-val-252716` — `CC BY-NC-SA 2.0`, `missed_small=2/3`):** Có `2` người cực nhỏ sát đường chân trời cạnh thân cây bị cả `SSDlite320` lẫn `YOLO11m` bỏ sót nên tín hiệu bất đồng không kích hoạt.
-- **Phát hiện giới hạn ở Hybrid (`70.00%` < `85.00%`):** Khi trộn tuyến tính `0.5 * CLIP + 0.5 * Disagreement`, đặc trưng ngữ nghĩa toàn cảnh từ `4` ảnh `seed_errors` kéo vào các ảnh có cảnh tương tự nhưng không có người nhỏ.
+- **Hai ảnh tìm đúng:** `coco-val-374545` (`CC BY 2.0`, hạng 1) có 13 người nhỏ bị bỏ sót trong tổng số 13 người. `coco-val-411754` (`CC BY-NC 2.0`, hạng 2) có 3 người nhỏ bị bỏ sót trong tổng số 5 người. Khung xanh lá đánh dấu các ca bỏ sót.
+- **Ca sai 1 — False Alarm (`coco-val-225670` — `CC BY-NC-SA 2.0`, hạng 18):** Ảnh chú chó có 0 người theo nhãn COCO. `YOLO11m` không trả về khung người. Nhánh dự phòng cộng điểm của 74 khung nhỏ từ `SSDlite320` trong khoảng `[0.10, 0.30)` rồi nhân 0,05, tạo điểm xếp hạng 0,4652.
+- **Ca sai 2 — Missed by Proposed (`coco-val-252716` — `CC BY-NC-SA 2.0`):** `SSDlite320` bỏ sót 2 người nhỏ trong tổng số 3 người. Hai khung nhỏ của `YOLO11m` có điểm 0,3129 và 0,1629, dưới ngưỡng 0,35. Điểm xếp hạng của ảnh là 0.
+- **Hybrid (`14/20`) và Disagreement (`17/20`):** Hai danh sách chung 15 ảnh. Cả 5 ảnh được Hybrid thêm vào đều không có lỗi mục tiêu. Ba trong 5 ảnh bị thay có lỗi mục tiêu.
 - **Bước tiếp theo:** (1) Lọc hai tầng (ưu tiên bất đồng `Disagreement`, chỉ dùng `DINOv2` khi thiếu ca bất đồng); (2) Đưa `17` ảnh đúng của `Proposed` vào CVAT/AutoCVAT để gán nhãn kiểm chứng và đo lại recall của `SSDlite320` trên một tập kiểm tra độc lập sau fine-tune (chưa tuyên bố tăng recall trước khi retrain).
 
 ### Demo và đóng góp
@@ -157,5 +157,5 @@ pytest -q tests/test_submission_contract.py
   - **Nguyễn Đức Cường (`2A202603040` — PoC & Baseline Engineering Lead):** Triển khai `src/target_model.py` (`SSDlite320`, `YOLO11m`) và `src/methods.py` (`Random` 5-seed, `CLIP`, `DINOv2`, `Small-Box Disagreement`, `Hybrid + pHash`), đảm bảo chạy lại 1 lệnh và trình bày Slide 05, 07.
   - **Phạm Mạnh Hùng (`2A202603240` — Evaluation, Error Analysis & Presentation Lead):** Xây dựng `src/evaluate.py`, xuất `evidence/selected.csv`, `ablation_*`, 3 biểu đồ/lưới ảnh minh họa (`374545`, `411754`, `225670`, `252716`), thiết kế slide [slides_day16_de_a.html](presentation/slides_day16_de_a.html), kịch bản [presentation_script.md](presentation/presentation_script.md) và trình bày Slide 06–09.
 - **Minh chứng thử thách bổ sung (+15đ Rubric):** So sánh `5` nhánh thí nghiệm (`Random 5-seed`, `CLIP MaxSim`, `DINOv2 MaxSim`, `Hybrid + Dedup`, `Small-Box Disagreement`) tại `evidence/ablation_table.csv` và `evidence/figures/ablation_seed_stability.png`.
-- **Kịch bản Demo trực tiếp:** Mở `presentation/slides_day16_de_a.html` trình bày theo `presentation/presentation_script.md` (7 phút hoặc 12 phút), sau đó chạy lại `python -m src.evaluate --k 20` và `pytest -q tests/test_submission_contract.py` ngay trước giảng viên.
+- **Kịch bản demo trực tiếp:** Mở `presentation/slides_day16_de_a.html`, trình bày theo `presentation/presentation_script.md`, rồi chạy lệnh chấm nhanh và bộ kiểm thử ở phần cài đặt.
 
