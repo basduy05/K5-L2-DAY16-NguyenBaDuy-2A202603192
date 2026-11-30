@@ -31,8 +31,8 @@ Gói cá nhân là bản bàn giao để ghép vào project đã có, không ph�
 ## Các điểm trưởng nhóm/người phụ trách liên quan cần xem
 
 1. Hai ảnh 225670 và 252716 có giấy phép BY-NC-SA trong metadata COCO, nhưng lần kiểm hiện tại chưa truy xuất được tác giả/trang Flickr. Chưa đánh dấu hoàn tất kiểm chia sẻ hai ảnh này. Cần bổ sung nguồn/ghi công hoặc thay tư liệu khi phân phối hình minh họa.
-2. Các chỗ gọi “cụm cảnh pHash độc lập” trong phần kết quả/slide khác nên đổi thành “cụm pHash ước lượng”. Phần cá nhân đã chỉnh README đoạn dữ liệu và slide 04; không tự sửa phần diễn giải của người phụ trách kết quả.
-3. `src/target_model.py` có nhánh dự phòng `yolo11n.pt` khi không tìm thấy trọng số `yolo11m.pt`. Người phụ trách mô hình cần bảo đảm bản chạy mới dùng đúng mô hình đã mô tả; audit dữ liệu này không xác minh trọng số của lượt chạy gốc.
+2. **Đã đồng bộ khi rà soát sau tích hợp:** README, kế hoạch và lời trình bày dùng “cụm pHash ước lượng”; không coi pHash là bằng chứng các cảnh độc lập.
+3. **Đã sửa ở commit `3acf9e7` của Cường:** `src/target_model.py` tải đúng `yolo11m.pt` khi thiếu trọng số cục bộ, không còn chuyển sang `yolo11n.pt`. Đây từng là cảnh báo trong bản bàn giao ban đầu; audit dữ liệu cá nhân không xác minh trọng số của lượt chạy gốc.
 4. Kiểm AST không chứng minh lịch sử chưa xem nhãn; tên tệp hidden không phải khóa ACL. Muốn tăng khả năng truy vết cho lần thử tiếp theo, ghi hash cấu hình/đầu vào/danh sách và thời điểm trước khi mở nhãn đánh giá.
 5. Chưa ghi nhận demo của người học. Phần bàn giao dùng nhánh `per/hoang-nhat-anh`; nhóm xem lại commit và xác nhận đóng góp thực tế trước khi nộp.
 

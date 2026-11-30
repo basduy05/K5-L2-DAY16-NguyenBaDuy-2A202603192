@@ -98,6 +98,6 @@ Môi trường tối thiểu ở trên phục vụ dữ liệu/test, không đ�
 
 - Đã chuẩn bị mã dữ liệu, manifest, splits, hai tệp GT, bộ test, audit và lời trình bày slide 04. Các file kết quả chọn ảnh và nhãn hiện có không bị thay đổi.
 - Ảnh gốc được giữ cục bộ tại `data/raw_subset/`, đã được `.gitignore` loại khỏi Git. Gói bàn giao cá nhân không chứa ảnh gốc hoặc trọng số.
-- Mục README/kịch bản/slide 04 đã chỉnh cách diễn đạt về pHash và kiểm soát nhãn. Các slide/phần kết quả khác vẫn có chỗ gọi cụm pHash là cảnh độc lập; đã ghi nhận để trưởng nhóm và người phụ trách trình bày đồng bộ.
+- Mục README/kịch bản/slide 04 đã chỉnh cách diễn đạt về pHash và kiểm soát nhãn. Sau tích hợp, phần kết quả và kế hoạch nhóm cũng đã đồng bộ thành “cụm pHash ước lượng”; cảnh báo fallback sai model đã được Cường xử lý ở commit `3acf9e7`. Các giới hạn kiểm AST và hai nguồn ảnh minh họa chưa xác minh vẫn được giữ rõ trong hồ sơ.
 - Chưa ghi nhận người học đã demo hoặc thuyết trình trước lớp. Nội dung kiểm chứng và hồ sơ này được chuẩn bị với sự hỗ trợ của Codex; nhóm tự xác nhận đóng góp và nội dung trình bày khi nộp.
 - Nhánh bàn giao cá nhân: `per/hoang-nhat-anh`. Nhóm kiểm tra commit và trạng thái đồng bộ trên nhánh này khi tích hợp.

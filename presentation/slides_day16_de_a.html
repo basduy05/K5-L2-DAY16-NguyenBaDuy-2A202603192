@@ -672,7 +672,7 @@
     <!-- SLIDE 03: RESEARCH FOUNDATION -->
     <section class="slide">
       <div class="slide-header">
-        <span class="kicker">02 / CƠ SỞ NGHIÊN CỨU KỸ THUẬT ([R03]–[R26])</span>
+        <span class="kicker">02 / CƠ SỞ NGHIÊN CỨU KỸ THUẬT</span>
         <span class="speaker-pill">Nguyễn Bá Duy (2A202603192)</span>
       </div>
       <div class="slide-body">
@@ -689,9 +689,9 @@
             <p>Chuẩn hóa L2 và xếp hạng kho ảnh theo <code>(E_pool @ E_seed.T).max(axis=1)</code> để tìm cảnh gần với ảnh lỗi mẫu.</p>
           </div>
           <div class="surface stripe-emerald">
-            <span class="tag tag-emerald">[R06] vs [R04]</span>
+            <span class="tag tag-emerald">[R06] vs <a href="https://huggingface.co/facebook/dinov2-small" target="_blank" rel="noopener noreferrer">[D2]</a></span>
             <h3>CLIP vs DINOv2</h3>
-            <p><code>CLIP</code> mạnh ngữ nghĩa toàn cảnh; <code>DINOv2</code> tự giám sát giữ cấu trúc không gian cục bộ tốt hơn cho người ở xa.</p>
+            <p>Hai nhánh dùng embedding toàn ảnh. <code>DINOv2-small</code> [D2] đạt 35%, <code>CLIP</code> đạt 25% trong thử nghiệm này. [R04] của giảng viên là DINOv3.</p>
           </div>
           <div class="surface stripe-amber">
             <span class="tag tag-amber">[R03] · CVPR 2025</span>
@@ -851,8 +851,8 @@
         </table>
         <div class="grid-3">
           <div class="surface-soft"><strong>Tuân thủ bản quyền ảnh gốc:</strong><br><small>39 ảnh <code>CC BY/BY-SA</code> (<code>yes</code>), 70 ảnh <code>NC</code> (<code>review</code>), 41 ảnh <code>NoDerivs</code> (<code>no</code>).</small></div>
-          <div class="surface-soft"><strong>Đảm bảo không rò rỉ nhãn:</strong><br><small>40 dòng lựa chọn: 20 baseline + 20 proposed, đều thuộc pool; không lặp trong từng danh sách, có thể trùng giữa hai cách.</small></div>
-          <div class="surface-soft"><strong>Chạy lại trên CPU thường:</strong><br><small>Không cần GPU, không retrain; toàn bộ cấu hình khóa trong <code>src/config.py</code>.</small></div>
+          <div class="surface-soft"><strong>Kiểm danh sách chọn:</strong><br><small>40 dòng lựa chọn: 20 baseline + 20 proposed, đều thuộc pool; không lặp trong từng danh sách, có thể trùng giữa hai cách.</small></div>
+          <div class="surface-soft"><strong>Chạy lại trên CPU thường:</strong><br><small>Không cần GPU, không retrain; tham số ghi trong <code>src/config.py</code>.</small></div>
         </div>
       </div>
     </section>
@@ -1000,7 +1000,7 @@
           <div class="surface stripe-cobalt">
             <h3>Phân công &amp; Đối chiếu Rubric (Slide 54)</h3>
             <ul>
-              <li><strong>Nguyễn Bá Duy (<code>2A202603192</code>) — 20đ Nghiên cứu:</strong> Tài liệu <code>[R03,R04,R06,R10,R26]</code>, chốt lỗi, <code>TEAM_PLAN.md</code>, <code>README.md</code>, GitHub.</li>
+              <li><strong>Nguyễn Bá Duy (<code>2A202603192</code>) — 20đ Nghiên cứu:</strong> Tài liệu <code>[R03,D2,R06,R10,R26]</code>, chốt lỗi, <code>TEAM_PLAN.md</code>, <code>README.md</code>, GitHub.</li>
               <li><strong>Hoàng Nhật Anh (<code>2A202603183</code>) — 20đ Dữ liệu:</strong> <code>prepare_data.py</code>, 150 dòng <code>data_manifest.csv</code>, SHA-256, <code>test_submission_contract.py</code>.</li>
               <li><strong>Nguyễn Đức Cường (<code>2A202603040</code>) — 25đ PoC:</strong> <code>target_model.py</code>, <code>methods.py</code> (5 nhánh trên cùng <code>pool=120, K=20</code>).</li>
               <li><strong>Phạm Mạnh Hùng (<code>2A202603240</code>) — 25đ + 15đ Kiểm chứng:</strong> <code>evaluate.py</code>, <code>selected.csv</code>, Ablation, 3 hình PNG, Slide &amp; Script.</li>
