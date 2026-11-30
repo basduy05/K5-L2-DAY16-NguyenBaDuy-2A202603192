@@ -30,6 +30,11 @@
 > Nhóm gồm 4 thành viên phụ trách 4 mảng song song: **Nguyễn Bá Duy (`2A202603192`)** nghiên cứu phương pháp và giả thuyết; **Hoàng Nhật Anh (`2A202603183`)** quản trị dữ liệu, giấy phép và chống rò rỉ nhãn; **Nguyễn Đức Cường (`2A202603040`)** triển khai PoC và các nhánh đối chứng; và **Phạm Mạnh Hùng (`2A202603240`)** phụ trách kiểm chứng độc lập, phân tích lỗi và trình bày. Sau đây em xin bắt đầu từ định nghĩa vấn đề."
 - *Action Cue:* Mở toàn màn hình (`F`), chuyển sang Slide 02.
 
+
+### Bổ sung mở đầu Slide 02 — Bản chất và việc cần thực hiện (30–45 giây)
+
+> "Bài lab này giải quyết câu hỏi: nếu chỉ có thời gian kiểm tra 20 ảnh, làm sao tìm được nhiều ảnh có người nhỏ bị detector bỏ sót hơn chọn ngẫu nhiên? Nhóm cần định nghĩa lỗi, chuẩn bị dữ liệu, chọn ảnh mà chưa dùng nhãn pool, chốt danh sách rồi xác minh bằng nhãn chuẩn. Repo đã có pipeline và kết quả nên thao tác chạy lại phục vụ kiểm chứng; phần báo cáo phải giải thích cách chọn ảnh, ý nghĩa số liệu và các ca đúng, sai. Bài hiện tại chưa huấn luyện lại detector. Con số 85% là tỷ lệ chọn trúng ảnh có lỗi, không phải độ chính xác của detector."
+
 ### SLIDE 02: Vấn Đề & Giả Thuyết (Nguyễn Bá Duy — `2A202603192`)
 > "Trên thực tế, các detector nhẹ chạy ở biên như **SSDlite320 MobileNetV3** resize ảnh đầu vào về `320×320`, nên rất dễ bỏ sót người đứng xa hoặc có kích thước nhỏ.
 > Như phần mô phỏng trực tiếp bên phải: ở **ảnh gốc**, cả người đứng gần và người ở xa (`18×28 px`) đều rõ ràng. Nhưng khi qua lưới thô `10×10` của **SSDlite320**, người ở xa bị nén gọn vào chưa tới một ô đặc trưng, khiến điểm tin cậy tụt xuống `0.11` và bị **bỏ sót hoàn toàn**; trong khi **YOLO11m** ở lưới mịn hơn vẫn phát hiện được với `0.74`, tạo ra tín hiệu bất đồng.
@@ -50,9 +55,20 @@
 > Manifest đủ 16 cột. Theo chính sách nhóm, **39 ảnh có cờ yes, 70 review, 41 no** khi chia sẻ. Bốn ảnh minh họa không có điều khoản ND theo metadata COCO; hiện em xác minh được tác giả và giấy phép của 2 ảnh trên Flickr, 2 ảnh còn lại cần kiểm tra thêm nguồn trước khi chia sẻ. Mời **Nguyễn Đức Cường** trình bày phần triển khai."
 - *Action Cue:* Nhấn chuyển giữa `Baseline Random (14%)` → `DINOv2 MaxSim (35%)` → `Proposed Disagreement (85%)` để minh họa cơ chế khóa GT trước khi mở kiểm chứng.
 
+
+### Bổ sung Slide 05 — Thuyết minh sơ đồ luồng (45–60 giây)
+
+> "Xin đọc sơ đồ từ trái sang phải. 150 ảnh được chia thành 30 ảnh dev và 120 ảnh pool. Trên dev, nhóm dùng SSDlite và nhãn dev tìm được bốn ảnh lỗi mẫu. Các ảnh mẫu này làm truy vấn cho CLIP và DINOv2. Trên pool, nhóm dùng ảnh thô để chạy năm cách chọn: Random, CLIP, DINOv2, Disagreement và Hybrid. Riêng Disagreement so sánh dự đoán SSDlite với YOLO; Hybrid kết hợp CLIP với Disagreement và lọc gần trùng bằng pHash. Mỗi cách chốt danh sách 20 ảnh, rồi bước đánh giá mới dùng nhãn pool để xác minh. Đầu ra là tỷ lệ trúng lỗi, chênh lệch với random và hình phân tích. Nhãn pool được tách khỏi bước chọn theo quy trình, không phải khóa quyền truy cập hệ điều hành."
+
+**Thao tác:** Chỉ nhánh dev phía trên → pool phía dưới → năm cách chọn → danh sách K=20 → mũi tên GT chỉ đi vào đánh giá. Slide có thể cuộn dọc để xem bảng chi tiết bên dưới.
+
+**Giải thích demo:** `python -m src.evaluate --k 20` tính lại số liệu từ dự đoán và danh sách đã lưu, đồng thời ghi lại minh chứng. `python -m pytest -q tests/test_submission_contract.py` kiểm ràng buộc. Hai lệnh này không chạy suy luận mới. Bước `src.methods` cũng có thể tái sử dụng cache; chỉ gọi là chạy mới mô hình khi thực sự trích xuất lại dự đoán/embedding.
+
+**Thời lượng bổ sung:** khoảng 75–105 giây cho hai đoạn mới. Nếu giữ mốc 7 phút, dùng mỗi đoạn 1–2 câu và rút ngắn phần liệt kê phương pháp. Số slide giữ nguyên 10.
+
 ### SLIDE 05: Kiến Trúc PoC & 5 Nhánh Đối Chứng (Nguyễn Đức Cường — `2A202603040`)
 > "Để chứng minh công bằng, cả 5 nhánh đều chạy trên **cùng 120 ảnh `pool`**, **cùng ngân sách `K = 20` ảnh** và không đọc nhãn `pool`:
-> - Nhánh 1 là **Baseline chọn ngẫu nhiên**: ngoài `seed=16`, nhóm chạy thêm 5 seeds (`16..20`) để đo độ dao động.
+> - Nhánh 1 là **Baseline chọn ngẫu nhiên**: nhóm chạy tổng cộng 5 seeds (`16..20`), bao gồm `seed=16` để đo độ dao động.
 > - Nhánh 2 và 3 là **Embedding MaxSim** theo Slide 58, lần lượt dùng **CLIP** và **DINOv2** so với 4 ảnh `seed_errors`.
 > - Nhánh 4 là **Hybrid Fusion + pHash Dedup**, trộn điểm CLIP và Disagreement với `alpha = 0.50` rồi lọc trùng.
 > - Nhánh 5 là **Proposed: Small-Box Disagreement** — tính tổng độ tin cậy các box `person` nhỏ `< 1024 px²` mà `YOLO11m` phát hiện (`conf >= 0.35`) nhưng `SSDlite320` bỏ sót (`IoU < 0.50`).
