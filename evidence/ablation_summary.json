@@ -1,0 +1,135 @@
+{
+  "group_id": "A-005",
+  "pool_size": 120,
+  "pool_target_error_images": 18,
+  "pool_base_rate_pct": 15.0,
+  "budget_k": 20,
+  "seed_error_ids": [
+    "coco-val-136633",
+    "coco-val-207306",
+    "coco-val-282037",
+    "coco-val-424551"
+  ],
+  "random_multi_seed_summary": {
+    "seeds": [
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "hits_per_seed": [
+      2,
+      4,
+      5,
+      1,
+      2
+    ],
+    "rates_pct_per_seed": [
+      10.0,
+      20.0,
+      25.0,
+      5.0,
+      10.0
+    ],
+    "mean_hits": 2.8,
+    "mean_hit_rate_pct": 14.0,
+    "std_hit_rate_pct": 7.35
+  },
+  "method_metrics": {
+    "baseline_random_seed16": {
+      "k": 20,
+      "hits": 2,
+      "hit_rate": 0.1,
+      "hit_rate_pct": 10.0,
+      "missed_small_persons_found": 11,
+      "unique_phash_clusters": 20,
+      "diff_vs_random16_pp": 0.0,
+      "diff_vs_random_mean_pp": -4.0,
+      "ratio_vs_random16": 1.0,
+      "ratio_vs_random_mean": 0.71
+    },
+    "embedding_maxsim_clip": {
+      "k": 20,
+      "hits": 5,
+      "hit_rate": 0.25,
+      "hit_rate_pct": 25.0,
+      "missed_small_persons_found": 34,
+      "unique_phash_clusters": 20,
+      "diff_vs_random16_pp": 15.0,
+      "diff_vs_random_mean_pp": 11.0,
+      "ratio_vs_random16": 2.5,
+      "ratio_vs_random_mean": 1.79
+    },
+    "embedding_maxsim_dino": {
+      "k": 20,
+      "hits": 7,
+      "hit_rate": 0.35,
+      "hit_rate_pct": 35.0,
+      "missed_small_persons_found": 36,
+      "unique_phash_clusters": 20,
+      "diff_vs_random16_pp": 25.0,
+      "diff_vs_random_mean_pp": 21.0,
+      "ratio_vs_random16": 3.5,
+      "ratio_vs_random_mean": 2.5
+    },
+    "proposed_small_box_disagreement": {
+      "k": 20,
+      "hits": 17,
+      "hit_rate": 0.85,
+      "hit_rate_pct": 85.0,
+      "missed_small_persons_found": 88,
+      "unique_phash_clusters": 20,
+      "diff_vs_random16_pp": 75.0,
+      "diff_vs_random_mean_pp": 71.0,
+      "ratio_vs_random16": 8.5,
+      "ratio_vs_random_mean": 6.07
+    },
+    "hybrid_fusion_dedup": {
+      "k": 20,
+      "hits": 14,
+      "hit_rate": 0.7,
+      "hit_rate_pct": 70.0,
+      "missed_small_persons_found": 83,
+      "unique_phash_clusters": 20,
+      "diff_vs_random16_pp": 60.0,
+      "diff_vs_random_mean_pp": 56.0,
+      "ratio_vs_random16": 7.0,
+      "ratio_vs_random_mean": 5.0
+    }
+  },
+  "illustrative_examples": [
+    {
+      "label": "True Hit (Proposed)",
+      "sample_id": "coco-val-374545",
+      "license_name": "Attribution License",
+      "license_url": "http://creativecommons.org/licenses/by/2.0/",
+      "num_missed_small": 13,
+      "num_gt_person": 13
+    },
+    {
+      "label": "True Hit (Proposed)",
+      "sample_id": "coco-val-411754",
+      "license_name": "Attribution-NonCommercial License",
+      "license_url": "http://creativecommons.org/licenses/by-nc/2.0/",
+      "num_missed_small": 3,
+      "num_gt_person": 5
+    },
+    {
+      "label": "False Alarm (Proposed)",
+      "sample_id": "coco-val-225670",
+      "license_name": "Attribution-NonCommercial-ShareAlike License",
+      "license_url": "http://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "num_missed_small": 0,
+      "num_gt_person": 0
+    },
+    {
+      "label": "Missed by Proposed",
+      "sample_id": "coco-val-252716",
+      "license_name": "Attribution-NonCommercial-ShareAlike License",
+      "license_url": "http://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "num_missed_small": 2,
+      "num_gt_person": 3
+    }
+  ]
+}

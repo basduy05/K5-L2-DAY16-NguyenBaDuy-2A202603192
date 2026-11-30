@@ -1,0 +1,834 @@
+{
+  "budget_k": 20,
+  "seed": 16,
+  "seed_error_ids": [
+    "coco-val-136633",
+    "coco-val-207306",
+    "coco-val-282037",
+    "coco-val-424551"
+  ],
+  "methods": {
+    "baseline_random_seed16": [
+      {
+        "sample_id": "coco-val-028993",
+        "score": null
+      },
+      {
+        "sample_id": "coco-val-118594",
+        "score": null
+      },
+      {
+        "sample_id": "coco-val-229111",
+        "score": null
+      },
+      {
+        "sample_id": "coco-val-451879",
+        "score": null
+      },
+      {
+        "sample_id": "coco-val-482978",
+        "score": null
+      },
+      {
+        "sample_id": "coco-val-061108",
+        "score": null
+      },
+      {
+        "sample_id": "coco-val-097230",
+        "score": null
+      },
+      {
+        "sample_id": "coco-val-281754",
+        "score": null
+      },
+      {
+        "sample_id": "coco-val-454067",
+        "score": null
+      },
+      {
+        "sample_id": "coco-val-122962",
+        "score": null
+      },
+      {
+        "sample_id": "coco-val-383337",
+        "score": null
+      },
+      {
+        "sample_id": "coco-val-025424",
+        "score": null
+      },
+      {
+        "sample_id": "coco-val-423123",
+        "score": null
+      },
+      {
+        "sample_id": "coco-val-157767",
+        "score": null
+      },
+      {
+        "sample_id": "coco-val-368038",
+        "score": null
+      },
+      {
+        "sample_id": "coco-val-430961",
+        "score": null
+      },
+      {
+        "sample_id": "coco-val-211042",
+        "score": null
+      },
+      {
+        "sample_id": "coco-val-119911",
+        "score": null
+      },
+      {
+        "sample_id": "coco-val-431727",
+        "score": null
+      },
+      {
+        "sample_id": "coco-val-433243",
+        "score": null
+      }
+    ],
+    "baseline_random_multi_seed": {
+      "16": [
+        {
+          "sample_id": "coco-val-028993",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-118594",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-229111",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-451879",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-482978",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-061108",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-097230",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-281754",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-454067",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-122962",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-383337",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-025424",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-423123",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-157767",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-368038",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-430961",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-211042",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-119911",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-431727",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-433243",
+          "score": null
+        }
+      ],
+      "17": [
+        {
+          "sample_id": "coco-val-044590",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-482978",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-112298",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-431727",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-028993",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-119911",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-463918",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-202445",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-054654",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-239843",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-383337",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-011699",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-551820",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-344100",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-343934",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-458325",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-377670",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-433243",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-475678",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-010995",
+          "score": null
+        }
+      ],
+      "18": [
+        {
+          "sample_id": "coco-val-149406",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-039670",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-383337",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-097230",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-138954",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-157767",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-289222",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-007511",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-252716",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-372577",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-229111",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-119911",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-089045",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-474452",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-423123",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-010995",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-374545",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-244496",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-018770",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-044590",
+          "score": null
+        }
+      ],
+      "19": [
+        {
+          "sample_id": "coco-val-444275",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-398652",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-394611",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-212072",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-044590",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-039670",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-109992",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-289222",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-575357",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-383921",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-370999",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-119911",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-225670",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-005193",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-229858",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-423123",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-278705",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-454067",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-018770",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-465180",
+          "score": null
+        }
+      ],
+      "20": [
+        {
+          "sample_id": "coco-val-374545",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-186296",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-438907",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-394611",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-202445",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-410510",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-495054",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-423123",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-444275",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-368038",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-224093",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-534639",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-381971",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-018770",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-008899",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-222094",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-343934",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-454067",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-402096",
+          "score": null
+        },
+        {
+          "sample_id": "coco-val-278705",
+          "score": null
+        }
+      ]
+    },
+    "embedding_maxsim_clip": [
+      {
+        "sample_id": "coco-val-080273",
+        "score": 0.8025
+      },
+      {
+        "sample_id": "coco-val-377588",
+        "score": 0.7813
+      },
+      {
+        "sample_id": "coco-val-008899",
+        "score": 0.7453
+      },
+      {
+        "sample_id": "coco-val-218997",
+        "score": 0.6867
+      },
+      {
+        "sample_id": "coco-val-451879",
+        "score": 0.6822
+      },
+      {
+        "sample_id": "coco-val-292908",
+        "score": 0.6793
+      },
+      {
+        "sample_id": "coco-val-239773",
+        "score": 0.6788
+      },
+      {
+        "sample_id": "coco-val-410510",
+        "score": 0.6521
+      },
+      {
+        "sample_id": "coco-val-109992",
+        "score": 0.651
+      },
+      {
+        "sample_id": "coco-val-438955",
+        "score": 0.638
+      },
+      {
+        "sample_id": "coco-val-174482",
+        "score": 0.6376
+      },
+      {
+        "sample_id": "coco-val-074646",
+        "score": 0.6326
+      },
+      {
+        "sample_id": "coco-val-402096",
+        "score": 0.6212
+      },
+      {
+        "sample_id": "coco-val-186296",
+        "score": 0.6194
+      },
+      {
+        "sample_id": "coco-val-430961",
+        "score": 0.6188
+      },
+      {
+        "sample_id": "coco-val-243148",
+        "score": 0.6173
+      },
+      {
+        "sample_id": "coco-val-405306",
+        "score": 0.614
+      },
+      {
+        "sample_id": "coco-val-169356",
+        "score": 0.6088
+      },
+      {
+        "sample_id": "coco-val-473118",
+        "score": 0.6085
+      },
+      {
+        "sample_id": "coco-val-458325",
+        "score": 0.6071
+      }
+    ],
+    "embedding_maxsim_dino": [
+      {
+        "sample_id": "coco-val-377588",
+        "score": 0.7712
+      },
+      {
+        "sample_id": "coco-val-430961",
+        "score": 0.7136
+      },
+      {
+        "sample_id": "coco-val-239773",
+        "score": 0.6883
+      },
+      {
+        "sample_id": "coco-val-218997",
+        "score": 0.6689
+      },
+      {
+        "sample_id": "coco-val-451879",
+        "score": 0.611
+      },
+      {
+        "sample_id": "coco-val-080273",
+        "score": 0.5846
+      },
+      {
+        "sample_id": "coco-val-243148",
+        "score": 0.538
+      },
+      {
+        "sample_id": "coco-val-410510",
+        "score": 0.4804
+      },
+      {
+        "sample_id": "coco-val-438955",
+        "score": 0.4069
+      },
+      {
+        "sample_id": "coco-val-292225",
+        "score": 0.3625
+      },
+      {
+        "sample_id": "coco-val-109992",
+        "score": 0.3247
+      },
+      {
+        "sample_id": "coco-val-119911",
+        "score": 0.3166
+      },
+      {
+        "sample_id": "coco-val-157767",
+        "score": 0.2972
+      },
+      {
+        "sample_id": "coco-val-555005",
+        "score": 0.2575
+      },
+      {
+        "sample_id": "coco-val-122962",
+        "score": 0.2571
+      },
+      {
+        "sample_id": "coco-val-398652",
+        "score": 0.2442
+      },
+      {
+        "sample_id": "coco-val-454067",
+        "score": 0.2422
+      },
+      {
+        "sample_id": "coco-val-226147",
+        "score": 0.2408
+      },
+      {
+        "sample_id": "coco-val-028993",
+        "score": 0.2328
+      },
+      {
+        "sample_id": "coco-val-458325",
+        "score": 0.2262
+      }
+    ],
+    "proposed_small_box_disagreement": [
+      {
+        "sample_id": "coco-val-374545",
+        "score": 4.2519
+      },
+      {
+        "sample_id": "coco-val-411754",
+        "score": 3.0762
+      },
+      {
+        "sample_id": "coco-val-007511",
+        "score": 2.937
+      },
+      {
+        "sample_id": "coco-val-142238",
+        "score": 1.7698
+      },
+      {
+        "sample_id": "coco-val-074646",
+        "score": 1.6565
+      },
+      {
+        "sample_id": "coco-val-044590",
+        "score": 1.3543
+      },
+      {
+        "sample_id": "coco-val-218997",
+        "score": 1.1856
+      },
+      {
+        "sample_id": "coco-val-028993",
+        "score": 1.1156
+      },
+      {
+        "sample_id": "coco-val-458325",
+        "score": 1.087
+      },
+      {
+        "sample_id": "coco-val-551820",
+        "score": 0.9595
+      },
+      {
+        "sample_id": "coco-val-381971",
+        "score": 0.9436
+      },
+      {
+        "sample_id": "coco-val-377588",
+        "score": 0.8352
+      },
+      {
+        "sample_id": "coco-val-292225",
+        "score": 0.7075
+      },
+      {
+        "sample_id": "coco-val-135902",
+        "score": 0.6795
+      },
+      {
+        "sample_id": "coco-val-469192",
+        "score": 0.6347
+      },
+      {
+        "sample_id": "coco-val-438955",
+        "score": 0.5821
+      },
+      {
+        "sample_id": "coco-val-157767",
+        "score": 0.5635
+      },
+      {
+        "sample_id": "coco-val-225670",
+        "score": 0.4652
+      },
+      {
+        "sample_id": "coco-val-268000",
+        "score": 0.4265
+      },
+      {
+        "sample_id": "coco-val-292908",
+        "score": 0.0778
+      }
+    ],
+    "hybrid_fusion_dedup": [
+      {
+        "sample_id": "coco-val-374545",
+        "score": 0.6504
+      },
+      {
+        "sample_id": "coco-val-007511",
+        "score": 0.5857
+      },
+      {
+        "sample_id": "coco-val-377588",
+        "score": 0.5733
+      },
+      {
+        "sample_id": "coco-val-218997",
+        "score": 0.5031
+      },
+      {
+        "sample_id": "coco-val-080273",
+        "score": 0.5
+      },
+      {
+        "sample_id": "coco-val-074646",
+        "score": 0.4949
+      },
+      {
+        "sample_id": "coco-val-008899",
+        "score": 0.4327
+      },
+      {
+        "sample_id": "coco-val-411754",
+        "score": 0.4087
+      },
+      {
+        "sample_id": "coco-val-458325",
+        "score": 0.3979
+      },
+      {
+        "sample_id": "coco-val-028993",
+        "score": 0.3952
+      },
+      {
+        "sample_id": "coco-val-438955",
+        "score": 0.3748
+      },
+      {
+        "sample_id": "coco-val-044590",
+        "score": 0.3718
+      },
+      {
+        "sample_id": "coco-val-292908",
+        "score": 0.3642
+      },
+      {
+        "sample_id": "coco-val-381971",
+        "score": 0.3636
+      },
+      {
+        "sample_id": "coco-val-451879",
+        "score": 0.3584
+      },
+      {
+        "sample_id": "coco-val-239773",
+        "score": 0.3544
+      },
+      {
+        "sample_id": "coco-val-292225",
+        "score": 0.3305
+      },
+      {
+        "sample_id": "coco-val-142238",
+        "score": 0.3273
+      },
+      {
+        "sample_id": "coco-val-551820",
+        "score": 0.3257
+      },
+      {
+        "sample_id": "coco-val-410510",
+        "score": 0.323
+      }
+    ]
+  }
+}

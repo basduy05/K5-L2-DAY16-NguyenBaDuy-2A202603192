@@ -1,0 +1,5 @@
+.cache/
+data/raw_subset/
+__pycache__/
+.pytest_cache/
+*.pyc

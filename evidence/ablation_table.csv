@@ -1,0 +1,6 @@
+method,hits,k,hit_rate_pct,missed_small_persons_found,unique_phash_clusters,diff_vs_random16_pp,diff_vs_random_mean_pp
+baseline_random_seed16,2,20,10.0,11,20,0.0,-4.0
+embedding_maxsim_clip,5,20,25.0,34,20,15.0,11.0
+embedding_maxsim_dino,7,20,35.0,36,20,25.0,21.0
+proposed_small_box_disagreement,17,20,85.0,88,20,75.0,71.0
+hybrid_fusion_dedup,14,20,70.0,83,20,60.0,56.0

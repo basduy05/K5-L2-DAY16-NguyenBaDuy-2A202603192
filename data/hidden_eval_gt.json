@@ -1,0 +1,2702 @@
+{
+  "coco-val-281754": [
+    {
+      "bbox_xyxy": [
+        50.34,
+        20.13,
+        234.43,
+        588.22
+      ],
+      "bbox_area": 104579.69,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        144.61,
+        187.83,
+        299.24,
+        620.22
+      ],
+      "bbox_area": 66860.47,
+      "is_small": false
+    }
+  ],
+  "coco-val-211042": [],
+  "coco-val-292908": [
+    {
+      "bbox_xyxy": [
+        179.3,
+        132.2,
+        225.64,
+        191.73
+      ],
+      "bbox_area": 2758.62,
+      "is_small": false
+    }
+  ],
+  "coco-val-343934": [],
+  "coco-val-243148": [
+    {
+      "bbox_xyxy": [
+        129.96,
+        72.65,
+        481.88,
+        355.96
+      ],
+      "bbox_area": 99702.46,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        254.02,
+        1.62,
+        640.0,
+        355.15
+      ],
+      "bbox_area": 136455.51,
+      "is_small": false
+    }
+  ],
+  "coco-val-398652": [],
+  "coco-val-082765": [],
+  "coco-val-329455": [
+    {
+      "bbox_xyxy": [
+        1.08,
+        3.65,
+        151.69,
+        279.95
+      ],
+      "bbox_area": 41613.54,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        67.32,
+        2.49,
+        375.83,
+        217.77
+      ],
+      "bbox_area": 66416.03,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        573.85,
+        285.06,
+        640.0,
+        375.13
+      ],
+      "bbox_area": 5958.13,
+      "is_small": false
+    }
+  ],
+  "coco-val-467848": [
+    {
+      "bbox_xyxy": [
+        579.89,
+        298.48,
+        631.07,
+        415.86
+      ],
+      "bbox_area": 6007.51,
+      "is_small": false
+    }
+  ],
+  "coco-val-402096": [],
+  "coco-val-489611": [
+    {
+      "bbox_xyxy": [
+        55.91,
+        12.15,
+        524.16,
+        613.19
+      ],
+      "bbox_area": 281436.98,
+      "is_small": false
+    }
+  ],
+  "coco-val-164883": [
+    {
+      "bbox_xyxy": [
+        0.0,
+        2.27,
+        284.86,
+        371.32
+      ],
+      "bbox_area": 105127.58,
+      "is_small": false
+    }
+  ],
+  "coco-val-534639": [],
+  "coco-val-278705": [
+    {
+      "bbox_xyxy": [
+        93.95,
+        115.2,
+        195.84,
+        289.39
+      ],
+      "bbox_area": 17748.22,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        360.62,
+        117.73,
+        511.13,
+        335.54
+      ],
+      "bbox_area": 32782.58,
+      "is_small": false
+    }
+  ],
+  "coco-val-551820": [
+    {
+      "bbox_xyxy": [
+        106.97,
+        143.26,
+        422.13,
+        425.0
+      ],
+      "bbox_area": 88793.18,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        199.46,
+        157.45,
+        257.42,
+        375.43
+      ],
+      "bbox_area": 12634.12,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        56.23,
+        196.69,
+        119.41,
+        317.66
+      ],
+      "bbox_area": 7642.88,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        14.46,
+        234.76,
+        40.49,
+        292.86
+      ],
+      "bbox_area": 1512.34,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        452.95,
+        190.62,
+        531.4,
+        365.29
+      ],
+      "bbox_area": 13702.86,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        536.52,
+        228.54,
+        562.66,
+        302.38
+      ],
+      "bbox_area": 1930.18,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        575.7,
+        233.19,
+        599.84,
+        303.35
+      ],
+      "bbox_area": 1693.66,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        408.32,
+        234.89,
+        426.61,
+        280.62
+      ],
+      "bbox_area": 836.4,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        420.01,
+        240.95,
+        444.31,
+        287.59
+      ],
+      "bbox_area": 1133.35,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        399.25,
+        267.6,
+        431.93,
+        320.71
+      ],
+      "bbox_area": 1735.63,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        141.23,
+        231.84,
+        154.02,
+        268.84
+      ],
+      "bbox_area": 473.23,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        504.78,
+        231.84,
+        528.55,
+        302.12
+      ],
+      "bbox_area": 1670.56,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        611.81,
+        240.31,
+        631.99,
+        307.41
+      ],
+      "bbox_area": 1354.08,
+      "is_small": false
+    }
+  ],
+  "coco-val-039670": [],
+  "coco-val-268000": [
+    {
+      "bbox_xyxy": [
+        601.31,
+        176.02,
+        638.53,
+        256.94
+      ],
+      "bbox_area": 3011.84,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        619.5,
+        147.33,
+        639.57,
+        202.22
+      ],
+      "bbox_area": 1101.64,
+      "is_small": false
+    }
+  ],
+  "coco-val-080273": [
+    {
+      "bbox_xyxy": [
+        171.6,
+        45.58,
+        379.96,
+        419.53
+      ],
+      "bbox_area": 77916.22,
+      "is_small": false
+    }
+  ],
+  "coco-val-005193": [
+    {
+      "bbox_xyxy": [
+        138.8,
+        113.43,
+        247.92,
+        394.85
+      ],
+      "bbox_area": 30708.55,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        1.91,
+        89.78,
+        218.71,
+        420.22
+      ],
+      "bbox_area": 71639.39,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        223.61,
+        63.61,
+        260.92,
+        186.56
+      ],
+      "bbox_area": 4587.26,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        377.31,
+        98.78,
+        580.81,
+        289.39
+      ],
+      "bbox_area": 38789.14,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        289.16,
+        171.75,
+        409.47,
+        400.74
+      ],
+      "bbox_area": 27549.79,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        360.06,
+        220.62,
+        487.08,
+        374.38
+      ],
+      "bbox_area": 19530.6,
+      "is_small": false
+    }
+  ],
+  "coco-val-495054": [],
+  "coco-val-354307": [
+    {
+      "bbox_xyxy": [
+        0.0,
+        0.0,
+        500.0,
+        370.8
+      ],
+      "bbox_area": 185400.0,
+      "is_small": false
+    }
+  ],
+  "coco-val-222094": [],
+  "coco-val-463918": [
+    {
+      "bbox_xyxy": [
+        248.48,
+        72.61,
+        379.17,
+        354.97
+      ],
+      "bbox_area": 36901.63,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        432.97,
+        154.51,
+        500.0,
+        359.0
+      ],
+      "bbox_area": 13706.96,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        52.69,
+        34.95,
+        221.96,
+        359.0
+      ],
+      "bbox_area": 54851.94,
+      "is_small": false
+    }
+  ],
+  "coco-val-149406": [],
+  "coco-val-292225": [
+    {
+      "bbox_xyxy": [
+        65.13,
+        130.76,
+        101.3,
+        175.63
+      ],
+      "bbox_area": 1622.95,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        230.98,
+        152.36,
+        246.31,
+        174.64
+      ],
+      "bbox_area": 341.55,
+      "is_small": true
+    }
+  ],
+  "coco-val-289222": [
+    {
+      "bbox_xyxy": [
+        299.03,
+        415.86,
+        358.8,
+        480.0
+      ],
+      "bbox_area": 3833.65,
+      "is_small": false
+    }
+  ],
+  "coco-val-298738": [],
+  "coco-val-438955": [
+    {
+      "bbox_xyxy": [
+        16.36,
+        130.43,
+        45.33,
+        203.62
+      ],
+      "bbox_area": 2120.31,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        62.4,
+        130.74,
+        133.91,
+        231.18
+      ],
+      "bbox_area": 7182.46,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        329.55,
+        104.4,
+        435.96,
+        227.07
+      ],
+      "bbox_area": 13053.31,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        518.82,
+        87.71,
+        600.03,
+        217.51
+      ],
+      "bbox_area": 10541.06,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        493.36,
+        92.18,
+        558.26,
+        208.95
+      ],
+      "bbox_area": 7578.37,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        231.95,
+        132.79,
+        255.02,
+        188.13
+      ],
+      "bbox_area": 1276.69,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        434.29,
+        89.32,
+        452.61,
+        137.27
+      ],
+      "bbox_area": 878.44,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        416.08,
+        88.5,
+        436.05,
+        138.86
+      ],
+      "bbox_area": 1005.69,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        388.94,
+        94.74,
+        405.1,
+        143.06
+      ],
+      "bbox_area": 780.85,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        358.83,
+        96.69,
+        377.9,
+        114.39
+      ],
+      "bbox_area": 337.54,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        205.84,
+        116.34,
+        224.91,
+        135.23
+      ],
+      "bbox_area": 360.23,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        183.75,
+        118.0,
+        237.7,
+        231.24
+      ],
+      "bbox_area": 6109.3,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        171.9,
+        140.82,
+        182.45,
+        156.54
+      ],
+      "bbox_area": 165.85,
+      "is_small": true
+    }
+  ],
+  "coco-val-430961": [
+    {
+      "bbox_xyxy": [
+        39.43,
+        0.72,
+        380.65,
+        314.7
+      ],
+      "bbox_area": 107136.26,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        299.6,
+        116.66,
+        352.3,
+        198.49
+      ],
+      "bbox_area": 4312.44,
+      "is_small": false
+    }
+  ],
+  "coco-val-061108": [],
+  "coco-val-157767": [
+    {
+      "bbox_xyxy": [
+        196.71,
+        144.89,
+        314.73,
+        421.24
+      ],
+      "bbox_area": 32614.83,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        465.38,
+        159.29,
+        560.38,
+        421.24
+      ],
+      "bbox_area": 24885.25,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        447.06,
+        164.94,
+        485.27,
+        279.57
+      ],
+      "bbox_area": 4380.01,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        562.3,
+        59.33,
+        640.0,
+        422.04
+      ],
+      "bbox_area": 28182.57,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        74.84,
+        178.18,
+        141.05,
+        376.81
+      ],
+      "bbox_area": 13151.29,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        131.71,
+        185.16,
+        178.84,
+        345.26
+      ],
+      "bbox_area": 7545.51,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        30.99,
+        201.29,
+        79.52,
+        370.81
+      ],
+      "bbox_area": 8226.81,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        0.96,
+        190.95,
+        49.9,
+        395.33
+      ],
+      "bbox_area": 10002.36,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        177.23,
+        193.48,
+        211.16,
+        315.78
+      ],
+      "bbox_area": 4149.64,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        476.55,
+        195.43,
+        488.36,
+        209.25
+      ],
+      "bbox_area": 163.21,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        478.91,
+        190.74,
+        500.16,
+        220.23
+      ],
+      "bbox_area": 626.66,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        328.91,
+        157.24,
+        423.15,
+        269.76
+      ],
+      "bbox_area": 10603.88,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        391.29,
+        177.94,
+        420.99,
+        221.91
+      ],
+      "bbox_area": 1305.91,
+      "is_small": false
+    }
+  ],
+  "coco-val-458325": [
+    {
+      "bbox_xyxy": [
+        296.28,
+        154.73,
+        369.86,
+        354.27
+      ],
+      "bbox_area": 14682.15,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        271.92,
+        180.76,
+        299.15,
+        236.99
+      ],
+      "bbox_area": 1531.14,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        203.98,
+        178.63,
+        230.25,
+        239.42
+      ],
+      "bbox_area": 1596.95,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        258.02,
+        182.84,
+        273.11,
+        237.75
+      ],
+      "bbox_area": 828.59,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        237.67,
+        185.38,
+        258.39,
+        230.67
+      ],
+      "bbox_area": 938.41,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        481.1,
+        183.21,
+        490.75,
+        192.0
+      ],
+      "bbox_area": 84.82,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        414.61,
+        184.3,
+        426.19,
+        197.42
+      ],
+      "bbox_area": 151.93,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        271.7,
+        200.61,
+        289.69,
+        235.79
+      ],
+      "bbox_area": 632.89,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        585.55,
+        174.63,
+        614.27,
+        201.17
+      ],
+      "bbox_area": 762.23,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        434.61,
+        177.66,
+        445.28,
+        189.89
+      ],
+      "bbox_area": 130.49,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        220.76,
+        180.89,
+        229.84,
+        205.11
+      ],
+      "bbox_area": 219.92,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        221.48,
+        191.71,
+        236.12,
+        233.02
+      ],
+      "bbox_area": 604.78,
+      "is_small": true
+    }
+  ],
+  "coco-val-010995": [],
+  "coco-val-423123": [
+    {
+      "bbox_xyxy": [
+        36.38,
+        88.07,
+        388.67,
+        421.21
+      ],
+      "bbox_area": 117361.89,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        178.06,
+        44.99,
+        430.79,
+        353.24
+      ],
+      "bbox_area": 77904.02,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        494.86,
+        229.72,
+        640.0,
+        425.12
+      ],
+      "bbox_area": 28360.36,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        0.0,
+        0.0,
+        50.75,
+        141.73
+      ],
+      "bbox_area": 7192.8,
+      "is_small": false
+    }
+  ],
+  "coco-val-465180": [
+    {
+      "bbox_xyxy": [
+        256.13,
+        0.0,
+        315.98,
+        71.79
+      ],
+      "bbox_area": 4296.63,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        80.13,
+        97.46,
+        201.54,
+        195.26
+      ],
+      "bbox_area": 11873.9,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        443.27,
+        150.16,
+        533.46,
+        244.18
+      ],
+      "bbox_area": 8479.66,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        613.52,
+        252.14,
+        640.0,
+        366.31
+      ],
+      "bbox_area": 3023.22,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        436.53,
+        226.72,
+        532.26,
+        339.68
+      ],
+      "bbox_area": 10813.66,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        281.17,
+        262.51,
+        417.47,
+        375.69
+      ],
+      "bbox_area": 15426.43,
+      "is_small": false
+    }
+  ],
+  "coco-val-011699": [
+    {
+      "bbox_xyxy": [
+        187.39,
+        99.46,
+        432.43,
+        632.79
+      ],
+      "bbox_area": 130687.18,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        60.54,
+        82.88,
+        223.42,
+        418.74
+      ],
+      "bbox_area": 54704.88,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        5.44,
+        240.5,
+        57.38,
+        308.35
+      ],
+      "bbox_area": 3524.13,
+      "is_small": false
+    }
+  ],
+  "coco-val-451879": [
+    {
+      "bbox_xyxy": [
+        0.0,
+        88.74,
+        299.58,
+        431.82
+      ],
+      "bbox_area": 102779.91,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        0.0,
+        77.82,
+        135.92,
+        438.0
+      ],
+      "bbox_area": 48955.67,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        355.32,
+        0.0,
+        481.31,
+        282.49
+      ],
+      "bbox_area": 35590.92,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        248.04,
+        130.91,
+        494.1,
+        432.09
+      ],
+      "bbox_area": 74108.35,
+      "is_small": false
+    }
+  ],
+  "coco-val-119911": [
+    {
+      "bbox_xyxy": [
+        276.14,
+        97.58,
+        420.97,
+        334.58
+      ],
+      "bbox_area": 34324.71,
+      "is_small": false
+    }
+  ],
+  "coco-val-431727": [],
+  "coco-val-074646": [
+    {
+      "bbox_xyxy": [
+        188.88,
+        459.49,
+        200.92,
+        497.76
+      ],
+      "bbox_area": 460.77,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        79.78,
+        453.71,
+        100.93,
+        499.65
+      ],
+      "bbox_area": 971.63,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        393.26,
+        456.24,
+        405.86,
+        479.17
+      ],
+      "bbox_area": 288.92,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        387.9,
+        479.88,
+        396.1,
+        489.52
+      ],
+      "bbox_area": 79.05,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        373.08,
+        462.14,
+        382.38,
+        490.65
+      ],
+      "bbox_area": 265.14,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        60.44,
+        477.22,
+        65.18,
+        488.61
+      ],
+      "bbox_area": 53.99,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        398.74,
+        475.69,
+        403.23,
+        489.89
+      ],
+      "bbox_area": 63.76,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        30.96,
+        477.29,
+        35.4,
+        484.78
+      ],
+      "bbox_area": 33.26,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        18.66,
+        478.03,
+        20.79,
+        483.7
+      ],
+      "bbox_area": 12.08,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        39.53,
+        477.3,
+        42.56,
+        483.43
+      ],
+      "bbox_area": 18.57,
+      "is_small": true
+    }
+  ],
+  "coco-val-473118": [
+    {
+      "bbox_xyxy": [
+        84.27,
+        51.69,
+        222.47,
+        387.64
+      ],
+      "bbox_area": 46428.29,
+      "is_small": false
+    }
+  ],
+  "coco-val-018770": [
+    {
+      "bbox_xyxy": [
+        173.91,
+        0.72,
+        640.0,
+        422.93
+      ],
+      "bbox_area": 196787.86,
+      "is_small": false
+    }
+  ],
+  "coco-val-138954": [],
+  "coco-val-218997": [
+    {
+      "bbox_xyxy": [
+        54.83,
+        76.84,
+        156.47,
+        398.95
+      ],
+      "bbox_area": 32739.26,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        127.2,
+        46.13,
+        234.82,
+        336.86
+      ],
+      "bbox_area": 31288.36,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        294.93,
+        345.24,
+        436.1,
+        473.84
+      ],
+      "bbox_area": 18154.46,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        242.55,
+        63.54,
+        334.29,
+        337.79
+      ],
+      "bbox_area": 25159.69,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        582.52,
+        100.02,
+        594.46,
+        130.54
+      ],
+      "bbox_area": 364.41,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        605.4,
+        105.52,
+        618.64,
+        130.41
+      ],
+      "bbox_area": 329.54,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        115.14,
+        63.35,
+        152.43,
+        88.36
+      ],
+      "bbox_area": 932.62,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        251.88,
+        98.28,
+        268.36,
+        120.74
+      ],
+      "bbox_area": 370.14,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        235.8,
+        86.63,
+        249.43,
+        122.13
+      ],
+      "bbox_area": 483.87,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        566.86,
+        86.83,
+        573.63,
+        101.16
+      ],
+      "bbox_area": 97.01,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        529.45,
+        87.82,
+        536.4,
+        100.11
+      ],
+      "bbox_area": 85.42,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        487.92,
+        75.78,
+        502.3,
+        94.34
+      ],
+      "bbox_area": 266.89,
+      "is_small": true
+    }
+  ],
+  "coco-val-383921": [],
+  "coco-val-350054": [],
+  "coco-val-028993": [
+    {
+      "bbox_xyxy": [
+        146.21,
+        243.66,
+        156.31,
+        271.88
+      ],
+      "bbox_area": 285.02,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        62.43,
+        245.58,
+        73.19,
+        273.58
+      ],
+      "bbox_area": 301.28,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        92.12,
+        250.47,
+        99.8,
+        272.35
+      ],
+      "bbox_area": 168.04,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        98.97,
+        248.26,
+        107.71,
+        272.12
+      ],
+      "bbox_area": 208.54,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        114.45,
+        247.4,
+        121.77,
+        272.15
+      ],
+      "bbox_area": 181.17,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        134.2,
+        244.98,
+        145.69,
+        272.11
+      ],
+      "bbox_area": 311.72,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        29.35,
+        239.8,
+        43.08,
+        276.58
+      ],
+      "bbox_area": 504.99,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        54.26,
+        253.06,
+        62.49,
+        271.75
+      ],
+      "bbox_area": 153.82,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        125.29,
+        247.8,
+        132.47,
+        272.04
+      ],
+      "bbox_area": 174.04,
+      "is_small": true
+    }
+  ],
+  "coco-val-512194": [],
+  "coco-val-038678": [
+    {
+      "bbox_xyxy": [
+        0.0,
+        110.5,
+        398.38,
+        602.37
+      ],
+      "bbox_area": 195951.17,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        74.46,
+        85.01,
+        165.23,
+        318.09
+      ],
+      "bbox_area": 21156.67,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        139.51,
+        93.48,
+        184.09,
+        254.56
+      ],
+      "bbox_area": 7180.95,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        53.91,
+        184.85,
+        76.53,
+        256.48
+      ],
+      "bbox_area": 1620.27,
+      "is_small": false
+    }
+  ],
+  "coco-val-377670": [],
+  "coco-val-575357": [],
+  "coco-val-302030": [],
+  "coco-val-454067": [
+    {
+      "bbox_xyxy": [
+        197.72,
+        36.3,
+        479.93,
+        406.0
+      ],
+      "bbox_area": 104333.04,
+      "is_small": false
+    }
+  ],
+  "coco-val-482978": [],
+  "coco-val-066523": [],
+  "coco-val-214205": [],
+  "coco-val-302760": [],
+  "coco-val-097230": [],
+  "coco-val-089045": [],
+  "coco-val-514376": [],
+  "coco-val-118594": [],
+  "coco-val-229111": [
+    {
+      "bbox_xyxy": [
+        68.54,
+        18.76,
+        371.91,
+        492.92
+      ],
+      "bbox_area": 143845.92,
+      "is_small": false
+    }
+  ],
+  "coco-val-007511": [
+    {
+      "bbox_xyxy": [
+        386.16,
+        240.54,
+        509.12,
+        472.45
+      ],
+      "bbox_area": 28515.65,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        269.44,
+        272.78,
+        282.63,
+        305.23
+      ],
+      "bbox_area": 428.02,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        385.74,
+        274.12,
+        391.69,
+        282.09
+      ],
+      "bbox_area": 47.42,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        614.16,
+        297.67,
+        630.1,
+        309.11
+      ],
+      "bbox_area": 182.35,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        523.46,
+        276.22,
+        531.8,
+        297.45
+      ],
+      "bbox_area": 177.06,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        605.67,
+        296.63,
+        615.62,
+        308.64
+      ],
+      "bbox_area": 119.5,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        623.14,
+        280.75,
+        629.54,
+        295.93
+      ],
+      "bbox_area": 97.15,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        610.59,
+        277.12,
+        616.77,
+        286.01
+      ],
+      "bbox_area": 54.94,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        602.26,
+        276.75,
+        610.46,
+        289.46
+      ],
+      "bbox_area": 104.22,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        511.12,
+        286.87,
+        520.04,
+        299.57
+      ],
+      "bbox_area": 113.28,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        592.74,
+        272.63,
+        597.74,
+        288.09
+      ],
+      "bbox_area": 77.3,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        238.78,
+        281.73,
+        252.42,
+        306.32
+      ],
+      "bbox_area": 335.41,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        596.38,
+        293.13,
+        606.87,
+        308.04
+      ],
+      "bbox_area": 156.41,
+      "is_small": true
+    }
+  ],
+  "coco-val-372577": [
+    {
+      "bbox_xyxy": [
+        173.18,
+        114.45,
+        341.84,
+        501.46
+      ],
+      "bbox_area": 65273.11,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        165.9,
+        0.0,
+        241.98,
+        174.43
+      ],
+      "bbox_area": 13270.63,
+      "is_small": false
+    }
+  ],
+  "coco-val-042528": [
+    {
+      "bbox_xyxy": [
+        2.22,
+        192.44,
+        516.13,
+        487.21
+      ],
+      "bbox_area": 151485.25,
+      "is_small": false
+    }
+  ],
+  "coco-val-109992": [
+    {
+      "bbox_xyxy": [
+        23.95,
+        203.58,
+        92.71,
+        320.67
+      ],
+      "bbox_area": 8051.11,
+      "is_small": false
+    }
+  ],
+  "coco-val-044590": [
+    {
+      "bbox_xyxy": [
+        452.42,
+        100.44,
+        475.82,
+        160.88
+      ],
+      "bbox_area": 1414.3,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        305.29,
+        108.49,
+        327.23,
+        132.3
+      ],
+      "bbox_area": 522.39,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        432.0,
+        98.59,
+        453.03,
+        152.62
+      ],
+      "bbox_area": 1136.25,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        56.47,
+        102.21,
+        75.9,
+        135.75
+      ],
+      "bbox_area": 651.68,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        61.64,
+        95.37,
+        112.73,
+        191.44
+      ],
+      "bbox_area": 4908.22,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        487.44,
+        94.47,
+        511.89,
+        146.34
+      ],
+      "bbox_area": 1268.22,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        323.95,
+        102.53,
+        367.1,
+        181.54
+      ],
+      "bbox_area": 3409.28,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        540.74,
+        96.25,
+        578.99,
+        142.91
+      ],
+      "bbox_area": 1784.74,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        584.72,
+        87.2,
+        606.01,
+        138.92
+      ],
+      "bbox_area": 1101.12,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        614.18,
+        83.48,
+        636.36,
+        144.47
+      ],
+      "bbox_area": 1352.76,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        610.77,
+        85.32,
+        621.91,
+        139.85
+      ],
+      "bbox_area": 607.46,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        464.56,
+        95.0,
+        485.76,
+        148.93
+      ],
+      "bbox_area": 1143.32,
+      "is_small": false
+    }
+  ],
+  "coco-val-370999": [],
+  "coco-val-148620": [],
+  "coco-val-239843": [],
+  "coco-val-226147": [
+    {
+      "bbox_xyxy": [
+        207.1,
+        0.0,
+        480.0,
+        409.89
+      ],
+      "bbox_area": 111858.98,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        131.98,
+        1.64,
+        246.31,
+        227.2
+      ],
+      "bbox_area": 25788.27,
+      "is_small": false
+    }
+  ],
+  "coco-val-169356": [
+    {
+      "bbox_xyxy": [
+        228.67,
+        0.07,
+        487.55,
+        236.3
+      ],
+      "bbox_area": 61155.22,
+      "is_small": false
+    }
+  ],
+  "coco-val-555005": [],
+  "coco-val-008899": [],
+  "coco-val-225670": [],
+  "coco-val-498463": [],
+  "coco-val-229858": [],
+  "coco-val-112626": [],
+  "coco-val-099810": [
+    {
+      "bbox_xyxy": [
+        74.77,
+        3.36,
+        373.13,
+        327.89
+      ],
+      "bbox_area": 96826.77,
+      "is_small": false
+    }
+  ],
+  "coco-val-142238": [
+    {
+      "bbox_xyxy": [
+        465.51,
+        210.08,
+        532.83,
+        353.37
+      ],
+      "bbox_area": 9646.28,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        435.97,
+        125.49,
+        505.71,
+        275.91
+      ],
+      "bbox_area": 10490.29,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        420.23,
+        183.04,
+        469.05,
+        356.25
+      ],
+      "bbox_area": 8456.11,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        585.75,
+        229.45,
+        598.82,
+        267.5
+      ],
+      "bbox_area": 497.31,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        270.65,
+        117.86,
+        324.31,
+        259.58
+      ],
+      "bbox_area": 7604.7,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        241.12,
+        183.39,
+        286.39,
+        353.5
+      ],
+      "bbox_area": 7700.88,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        47.02,
+        220.94,
+        83.48,
+        359.11
+      ],
+      "bbox_area": 5037.68,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        336.8,
+        208.22,
+        391.5,
+        356.95
+      ],
+      "bbox_area": 8135.53,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        617.57,
+        247.07,
+        640.0,
+        316.4
+      ],
+      "bbox_area": 1555.07,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        282.44,
+        206.73,
+        329.85,
+        355.87
+      ],
+      "bbox_area": 7070.73,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        269.79,
+        124.15,
+        296.22,
+        184.99
+      ],
+      "bbox_area": 1608.0,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        0.06,
+        242.31,
+        9.15,
+        286.16
+      ],
+      "bbox_area": 398.6,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        152.71,
+        217.01,
+        211.55,
+        356.96
+      ],
+      "bbox_area": 8234.66,
+      "is_small": false
+    }
+  ],
+  "coco-val-252716": [
+    {
+      "bbox_xyxy": [
+        269.13,
+        184.39,
+        300.13,
+        291.02
+      ],
+      "bbox_area": 3305.53,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        206.39,
+        249.16,
+        212.83,
+        266.54
+      ],
+      "bbox_area": 111.93,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        71.11,
+        254.76,
+        78.04,
+        264.28
+      ],
+      "bbox_area": 65.97,
+      "is_small": true
+    }
+  ],
+  "coco-val-368038": [],
+  "coco-val-384651": [],
+  "coco-val-033707": [],
+  "coco-val-383337": [
+    {
+      "bbox_xyxy": [
+        236.22,
+        2.16,
+        437.93,
+        141.3
+      ],
+      "bbox_area": 28065.93,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        171.51,
+        1.08,
+        639.64,
+        364.58
+      ],
+      "bbox_area": 170165.26,
+      "is_small": false
+    }
+  ],
+  "coco-val-442306": [
+    {
+      "bbox_xyxy": [
+        249.52,
+        145.2,
+        417.47,
+        601.84
+      ],
+      "bbox_area": 76692.69,
+      "is_small": false
+    }
+  ],
+  "coco-val-444275": [],
+  "coco-val-438907": [
+    {
+      "bbox_xyxy": [
+        48.79,
+        163.52,
+        129.15,
+        490.69
+      ],
+      "bbox_area": 26291.38,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        123.54,
+        21.43,
+        302.89,
+        402.2
+      ],
+      "bbox_area": 68291.1,
+      "is_small": false
+    }
+  ],
+  "coco-val-244496": [
+    {
+      "bbox_xyxy": [
+        10.11,
+        50.56,
+        264.04,
+        500.0
+      ],
+      "bbox_area": 114126.3,
+      "is_small": false
+    }
+  ],
+  "coco-val-034071": [],
+  "coco-val-054654": [
+    {
+      "bbox_xyxy": [
+        99.24,
+        50.34,
+        371.06,
+        632.81
+      ],
+      "bbox_area": 158327.0,
+      "is_small": false
+    }
+  ],
+  "coco-val-025424": [
+    {
+      "bbox_xyxy": [
+        129.97,
+        243.92,
+        315.89,
+        640.0
+      ],
+      "bbox_area": 73639.19,
+      "is_small": false
+    }
+  ],
+  "coco-val-186296": [],
+  "coco-val-405306": [],
+  "coco-val-239773": [
+    {
+      "bbox_xyxy": [
+        100.49,
+        63.39,
+        300.71,
+        340.13
+      ],
+      "bbox_area": 55408.88,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        409.71,
+        139.92,
+        498.61,
+        339.36
+      ],
+      "bbox_area": 17730.22,
+      "is_small": false
+    }
+  ],
+  "coco-val-475678": [],
+  "coco-val-364166": [],
+  "coco-val-099053": [],
+  "coco-val-202445": [],
+  "coco-val-110042": [
+    {
+      "bbox_xyxy": [
+        293.54,
+        170.38,
+        340.85,
+        225.41
+      ],
+      "bbox_area": 2603.47,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        333.79,
+        160.55,
+        355.79,
+        226.98
+      ],
+      "bbox_area": 1461.46,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        81.58,
+        105.96,
+        112.33,
+        206.42
+      ],
+      "bbox_area": 3089.14,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        24.85,
+        126.93,
+        47.92,
+        175.85
+      ],
+      "bbox_area": 1128.58,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        0.18,
+        158.98,
+        39.69,
+        551.32
+      ],
+      "bbox_area": 15501.35,
+      "is_small": false
+    }
+  ],
+  "coco-val-394611": [],
+  "coco-val-104619": [],
+  "coco-val-269196": [],
+  "coco-val-112298": [
+    {
+      "bbox_xyxy": [
+        128.54,
+        216.05,
+        319.28,
+        480.0
+      ],
+      "bbox_area": 50345.82,
+      "is_small": false
+    }
+  ],
+  "coco-val-433243": [],
+  "coco-val-411754": [
+    {
+      "bbox_xyxy": [
+        35.14,
+        15.95,
+        289.73,
+        237.57
+      ],
+      "bbox_area": 56422.24,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        97.3,
+        69.82,
+        141.08,
+        136.0
+      ],
+      "bbox_area": 2897.36,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        84.52,
+        66.16,
+        97.87,
+        107.6
+      ],
+      "bbox_area": 553.22,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        127.53,
+        62.11,
+        141.32,
+        91.07
+      ],
+      "bbox_area": 399.36,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        71.56,
+        71.25,
+        79.28,
+        92.97
+      ],
+      "bbox_area": 167.68,
+      "is_small": true
+    }
+  ],
+  "coco-val-135902": [
+    {
+      "bbox_xyxy": [
+        563.91,
+        240.9,
+        575.86,
+        279.44
+      ],
+      "bbox_area": 460.55,
+      "is_small": true
+    }
+  ],
+  "coco-val-377588": [
+    {
+      "bbox_xyxy": [
+        301.33,
+        202.09,
+        348.29,
+        315.03
+      ],
+      "bbox_area": 5303.66,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        223.3,
+        361.51,
+        271.05,
+        426.94
+      ],
+      "bbox_area": 3124.28,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        489.65,
+        73.64,
+        509.01,
+        121.6
+      ],
+      "bbox_area": 928.51,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        232.94,
+        212.92,
+        309.4,
+        235.72
+      ],
+      "bbox_area": 1743.29,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        77.18,
+        203.43,
+        124.94,
+        274.57
+      ],
+      "bbox_area": 3397.65,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        318.86,
+        173.66,
+        372.26,
+        232.73
+      ],
+      "bbox_area": 3154.34,
+      "is_small": false
+    }
+  ],
+  "coco-val-224093": [],
+  "coco-val-122962": [
+    {
+      "bbox_xyxy": [
+        203.8,
+        65.22,
+        288.04,
+        201.0
+      ],
+      "bbox_area": 11438.11,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        242.73,
+        133.19,
+        319.35,
+        246.32
+      ],
+      "bbox_area": 8668.02,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        288.7,
+        288.7,
+        411.61,
+        418.28
+      ],
+      "bbox_area": 15926.68,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        300.93,
+        92.1,
+        353.44,
+        190.59
+      ],
+      "bbox_area": 5171.71,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        440.96,
+        211.59,
+        543.85,
+        384.06
+      ],
+      "bbox_area": 17745.44,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        428.05,
+        0.2,
+        467.88,
+        103.78
+      ],
+      "bbox_area": 4125.59,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        497.42,
+        65.38,
+        608.38,
+        240.53
+      ],
+      "bbox_area": 19434.64,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        57.58,
+        290.0,
+        198.91,
+        417.72
+      ],
+      "bbox_area": 18050.67,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        144.95,
+        179.8,
+        237.46,
+        340.16
+      ],
+      "bbox_area": 14834.9,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        209.44,
+        12.3,
+        256.85,
+        106.39
+      ],
+      "bbox_area": 4460.81,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        104.73,
+        0.58,
+        188.32,
+        215.79
+      ],
+      "bbox_area": 17989.4,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        41.31,
+        0.0,
+        146.0,
+        200.63
+      ],
+      "bbox_area": 21003.95,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        330.9,
+        19.73,
+        399.32,
+        116.76
+      ],
+      "bbox_area": 6638.79,
+      "is_small": false
+    }
+  ],
+  "coco-val-127624": [],
+  "coco-val-381971": [
+    {
+      "bbox_xyxy": [
+        166.61,
+        237.04,
+        220.35,
+        328.09
+      ],
+      "bbox_area": 4893.03,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        139.38,
+        275.05,
+        163.46,
+        308.26
+      ],
+      "bbox_area": 799.7,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        129.82,
+        277.39,
+        151.72,
+        307.01
+      ],
+      "bbox_area": 648.68,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        112.19,
+        273.14,
+        135.27,
+        338.77
+      ],
+      "bbox_area": 1514.74,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        310.93,
+        268.45,
+        336.75,
+        292.63
+      ],
+      "bbox_area": 624.33,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        374.75,
+        304.29,
+        408.3,
+        382.16
+      ],
+      "bbox_area": 2612.54,
+      "is_small": false
+    },
+    {
+      "bbox_xyxy": [
+        319.52,
+        342.81,
+        338.99,
+        379.39
+      ],
+      "bbox_area": 712.21,
+      "is_small": true
+    }
+  ],
+  "coco-val-410510": [
+    {
+      "bbox_xyxy": [
+        249.27,
+        192.68,
+        341.17,
+        333.95
+      ],
+      "bbox_area": 12982.71,
+      "is_small": false
+    }
+  ],
+  "coco-val-474452": [],
+  "coco-val-212072": [],
+  "coco-val-374545": [
+    {
+      "bbox_xyxy": [
+        247.91,
+        566.31,
+        273.42,
+        603.01
+      ],
+      "bbox_area": 936.22,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        174.42,
+        521.47,
+        187.77,
+        557.71
+      ],
+      "bbox_area": 483.8,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        208.08,
+        527.94,
+        225.38,
+        562.54
+      ],
+      "bbox_area": 598.58,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        168.46,
+        526.37,
+        175.11,
+        543.27
+      ],
+      "bbox_area": 112.38,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        521.71,
+        546.27,
+        544.73,
+        581.17
+      ],
+      "bbox_area": 803.4,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        126.5,
+        531.12,
+        134.56,
+        544.0
+      ],
+      "bbox_area": 103.81,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        479.1,
+        583.09,
+        497.57,
+        614.73
+      ],
+      "bbox_area": 584.39,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        45.14,
+        532.97,
+        54.91,
+        559.54
+      ],
+      "bbox_area": 259.59,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        116.19,
+        531.79,
+        120.64,
+        543.64
+      ],
+      "bbox_area": 52.73,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        61.74,
+        531.18,
+        72.17,
+        557.28
+      ],
+      "bbox_area": 272.22,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        287.88,
+        547.19,
+        297.22,
+        559.99
+      ],
+      "bbox_area": 119.55,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        144.68,
+        531.26,
+        154.63,
+        543.34
+      ],
+      "bbox_area": 120.2,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        54.0,
+        532.23,
+        61.69,
+        557.64
+      ],
+      "bbox_area": 195.4,
+      "is_small": true
+    }
+  ],
+  "coco-val-174482": [],
+  "coco-val-344100": [],
+  "coco-val-469192": [
+    {
+      "bbox_xyxy": [
+        97.01,
+        283.81,
+        103.23,
+        300.62
+      ],
+      "bbox_area": 104.56,
+      "is_small": true
+    },
+    {
+      "bbox_xyxy": [
+        70.46,
+        289.18,
+        76.84,
+        299.1
+      ],
+      "bbox_area": 63.29,
+      "is_small": true
+    }
+  ],
+  "coco-val-166277": []
+}
