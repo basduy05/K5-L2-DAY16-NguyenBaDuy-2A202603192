@@ -45,8 +45,9 @@
 
 ### SLIDE 04: Dữ Liệu, Bản Quyền & Chống Rò Rỉ Nhãn (Hoàng Nhật Anh — `2A202603183`)
 > "Về dữ liệu, nhóm trích mẫu ngẫu nhiên tái lập được với `seed = 16` gồm **150 ảnh** từ `5.000` ảnh hợp lệ của **COCO 2017 `validation`**.
-> Như sơ đồ luồng dữ liệu đang chạy: tập được tách thành **30 ảnh `dev`** (tìm ra **4 ảnh lỗi mẫu**) và **120 ảnh `pool`** giả lập kho chưa gán nhãn. Toàn bộ nhãn GT của `pool` được **khóa kín** trong `data/hidden_eval_gt.json`; chỉ sau khi mỗi phương pháp chốt đủ `K = 20` ảnh mới mở khóa để kiểm chứng. Nhóm kiểm tra bằng AST test để chứng minh `target_model.py` và `methods.py` không bao giờ chạm tới tệp này, và kiểm tra `pHash` cho thấy **0 cặp gần trùng** xuyên tập.
-> Về pháp lý, `data_manifest.csv` ghi đủ 16 cột chuẩn `day16-codex-v1` kèm `SHA-256` checksum và URL giấy phép từng ảnh (`39` ảnh `yes`, `70` ảnh `review`, `41` ảnh `no` đối với `NoDerivs`). Mời **Nguyễn Đức Cường** trình bày phần triển khai."
+> Tập được chia thành **30 ảnh dev** và **120 ảnh pool**. Em đã kiểm lại đủ **150 checksum**, kích thước và pHash; tái tạo manifest và hai tệp GT cũng khớp dữ liệu nhóm. Trong **3.600 cặp dev–pool**, không có cặp nào đạt ngưỡng gần trùng `pHash <= 4`; kết quả này chưa chứng minh các cảnh hoàn toàn độc lập.
+> Nhãn pool được tách trong `data/hidden_eval_gt.json`. Kiểm AST không tìm thấy tham chiếu nhãn pool trong hai mô-đun suy luận và chọn ảnh; đây là kiểm soát ở mức mã nguồn, không phải khóa truy cập hệ điều hành.
+> Manifest đủ 16 cột. Theo chính sách nhóm, **39 ảnh có cờ yes, 70 review, 41 no** khi chia sẻ. Bốn ảnh minh họa không có điều khoản ND theo metadata COCO; hiện em xác minh được tác giả và giấy phép của 2 ảnh trên Flickr, 2 ảnh còn lại cần kiểm tra thêm nguồn trước khi chia sẻ. Mời **Nguyễn Đức Cường** trình bày phần triển khai."
 - *Action Cue:* Nhấn chuyển giữa `Baseline Random (14%)` → `DINOv2 MaxSim (35%)` → `Proposed Disagreement (85%)` để minh họa cơ chế khóa GT trước khi mở kiểm chứng.
 
 ### SLIDE 05: Kiến Trúc PoC & 5 Nhánh Đối Chứng (Nguyễn Đức Cường — `2A202603040`)

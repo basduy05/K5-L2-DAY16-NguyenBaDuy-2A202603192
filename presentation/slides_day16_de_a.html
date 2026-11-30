@@ -702,18 +702,18 @@
         <span class="speaker-pill">Hoàng Nhật Anh (2A202603183)</span>
       </div>
       <div class="slide-body">
-        <h2>150 ảnh COCO 2017 Val: Tách nhãn tuyệt đối &amp; cơ chế chọn lọc Top K = 20</h2>
+        <h2>150 ảnh COCO 2017 Val: Tách nhãn pool &amp; chọn lọc Top K = 20</h2>
         <div class="grid-3">
           <div class="surface stripe-cobalt" style="padding:10px 14px; flex-direction:row; align-items:center; justify-content:space-between;">
             <div><strong style="font-size:13px;">Tách tập cố định</strong><br><small style="color:var(--ink-muted)"><code>dev=30</code> (4 mẫu) · <code>pool=120</code></small></div>
             <div class="kpi-num c-cobalt" style="font-size:22px;">30 / 120</div>
           </div>
           <div class="surface stripe-emerald" style="padding:10px 14px; flex-direction:row; align-items:center; justify-content:space-between;">
-            <div><strong style="font-size:13px;">Kiểm trùng xuyên tập</strong><br><small style="color:var(--ink-muted)">pHash Hamming <code>&le; 4</code></small></div>
+            <div><strong style="font-size:13px;">Kiểm trùng xuyên tập</strong><br><small style="color:var(--ink-muted)">3.600 cặp · pHash <code>&le; 4</code> (ước lượng)</small></div>
             <div class="kpi-num c-emerald" style="font-size:22px;">0 cặp</div>
           </div>
           <div class="surface stripe-amber" style="padding:10px 14px; flex-direction:row; align-items:center; justify-content:space-between;">
-            <div><strong style="font-size:13px;">Manifest 16 cột</strong><br><small style="color:var(--ink-muted)">SHA-256 · CC BY/NC/ND</small></div>
+            <div><strong style="font-size:13px;">Manifest 16 cột</strong><br><small style="color:var(--ink-muted)">SHA-256 · 39 yes / 70 review / 41 no</small></div>
             <div class="kpi-num c-amber" style="font-size:22px;">150/150</div>
           </div>
         </div>
@@ -732,7 +732,7 @@
             <text x="22" y="38" fill="#0f172a" font-size="13" font-weight="800">candidate_pool (120 ảnh)</text>
             <text x="22" y="56" fill="#64748b" font-size="11">Chỉ đọc ảnh thô · 18 ảnh lỗi (15%)</text>
             <rect x="20" y="72" width="210" height="36" rx="8" fill="#fff1f2" stroke="#fecdd3" />
-            <text x="29" y="94" fill="#be123c" font-size="10.8" font-weight="700">🔒 hidden_eval_gt.json (KHÓA)</text>
+            <text x="29" y="94" fill="#be123c" font-size="10.8" font-weight="700">hidden_eval_gt.json (TÁCH RIÊNG)</text>
             <rect x="20" y="116" width="210" height="32" rx="8" fill="#eff6ff" stroke="#bfdbfe" />
             <text x="29" y="136" fill="#1d4ed8" font-size="11" font-weight="700">seed_dev: 4 ảnh lỗi mẫu</text>
 
@@ -758,7 +758,7 @@
             <text id="sim2Result" x="676" y="76" fill="#059669" font-size="24" font-weight="800">17 / 20 trúng</text>
             <text id="sim2Sub" x="676" y="98" fill="#334155" font-size="11.5" font-weight="600">85.0% (+71.0 pp vs Random)</text>
             <rect x="676" y="114" width="180" height="32" rx="8" fill="#f1f5f9" stroke="#cbd5e1" />
-            <text x="686" y="134" fill="#0f172a" font-size="11" font-weight="700">🔓 Mở GT sau khi chốt K=20</text>
+            <text x="686" y="134" fill="#0f172a" font-size="11" font-weight="700">GT chỉ dùng khi kiểm chứng</text>
           </svg>
           <div class="sim-caption-bar" id="sim2Explain" style="justify-content:flex-start; gap:10px;">
             <span class="tag tag-emerald" id="sim2ExplainTag">Cơ chế Proposed</span>
