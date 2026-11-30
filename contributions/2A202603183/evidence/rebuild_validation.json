@@ -1,0 +1,8 @@
+{
+  "command": "prepare_data.main(seed=16,total=150,dev_size=30), output paths redirected to scratch",
+  "manifest_rows_identical": 150,
+  "splits_json_identical": true,
+  "dev_gt_identical": true,
+  "hidden_eval_gt_identical": true,
+  "project_artifacts_overwritten": false
+}

@@ -1,0 +1,51 @@
+{
+  "member": "Hoàng Nhật Anh",
+  "student_id": "2A202603183",
+  "team": "A-005",
+  "checked_utc": "2026-11-30T04:49:47.257828+00:00",
+  "python": "3.13.0",
+  "source_annotations_sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+  "source_image_count": 5000,
+  "seed": 16,
+  "sampling_matches_original": true,
+  "total_images": 150,
+  "dev": 30,
+  "pool": 120,
+  "manifest_exact_columns": 16,
+  "sha256_pass": 150,
+  "phash_pass": 150,
+  "dimensions_pass": 150,
+  "gt_export_matches_official_annotations": true,
+  "cross_split_pairs_checked": 3600,
+  "cross_split_near_duplicates_le4": 0,
+  "minimum_cross_split_phash_distance": 16,
+  "share_allowed_counts": {
+    "yes": 39,
+    "review": 70,
+    "no": 41
+  },
+  "static_no_hidden_gt_reference_modules": [
+    "src/target_model.py",
+    "src/methods.py"
+  ],
+  "shortlist_ids_are_pool": true,
+  "artifact_sha256": {
+    "data_manifest.csv": "1a453de28caf8e80d6dbd142b45d17889fa228dea91b3932fa7b89539bc3eca7",
+    "data/splits.json": "24191f94ca413490332126e187431c0bf423b06d1687af795c9aed64da40094e",
+    "data/dev_gt.json": "a3db167581df5b5d4d6d7d579f75c68c6911d51a4f5f4cd96cc1ab38a463c336",
+    "data/hidden_eval_gt.json": "aa3216b420a0b8f2a55bc6bfb5e32549fb7f79f3e347530b98f2939be56a37c9",
+    "outputs/shortlists.json": "eae1734eda3a3024fd41510d2a09f7acee254f3fe719ac1cbbe4d102a7caf7d8",
+    "outputs/target_preds_dev.json": "c5ca8233a23cac36f223193e52fbe0cc443ca343d307764050d9be649cecdd8f",
+    "outputs/target_preds_pool.json": "ab733ed18c1937f931f3ea68f380b8eacb7ede80c1ec01c154a7f01c881b335f",
+    "outputs/aux_preds_pool.json": "a23d599f45ce2d66d95c44763a6dc0bf5750b6a0c8acf4eebe67c161df21bd36",
+    "evidence/selected.csv": "bb73016f3a0eb1bb7886bf4a4ab86ccd1dd6a587d91cfe77fb819145d361d5bb",
+    "submission.json": "0b612b5293371853e35d03b2af4cbde0bfa5994bafb09780bab6748ca1d1d5ac"
+  },
+  "limitations": [
+    "pHash clusters are not verified independent scene identities; legacy scene-* IDs retained",
+    "hidden_eval_gt.json is separated by convention; no filesystem access lock is asserted",
+    "static source checks and current file hashes do not prove original selection/evaluation chronology",
+    "audit does not rerun detectors or CLIP/DINO embeddings",
+    "share_allowed is the project's review policy, not blanket legal or commercial permission"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "presentation_sections": 10,
+  "modified_slide_numbers": [
+    4
+  ],
+  "other_slides_preserved": true,
+  "git_diff_check": "see command result",
+  "git_commit_before": "371349b0ca47497361b9dc4be4192b8aa162be9d",
+  "delivery_base_commit": "1919e4978ae91defd9ecf53426559c526793e672",
+  "remote_redesign_preserved": true,
+  "only_slide_04_changed_vs_delivery_base": true
+}

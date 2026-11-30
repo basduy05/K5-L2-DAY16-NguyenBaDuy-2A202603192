@@ -99,12 +99,13 @@ Kết quả ví dụ: đối chứng 0/2, cách của nhóm 1/2, chênh lệch *
 - **Phân chia tập & chống rò rỉ nhãn (Zero-Leakage):**
   - `role = dev` (`30` ảnh): Chạy `SSDlite320` đối chiếu với `data/dev_gt.json`, thu được **4 ảnh lỗi mẫu** (`coco-val-136633`, `coco-val-207306`, `coco-val-282037`, `coco-val-424551`).
   - `role = pool` (`120` ảnh): Tỷ lệ nền thực tế chứa lỗi mục tiêu là **18/120 (15.00%)**. Nhãn GT của `pool` được tách và khóa hoàn toàn trong `data/hidden_eval_gt.json`; các mô-đun `src/target_model.py` và `src/methods.py` chỉ đọc ảnh thô (được kiểm chứng tự động bằng AST test).
-  - **Độc lập cảnh:** Kiểm tra `pHash` cho thấy **0 cặp gần trùng** (`hamming <= 4`) giữa `dev` và `pool`. Toàn bộ 150 ảnh đều được gán cụm `group_id` (`scene-001`…) theo `pHash <= 6` trong [data_manifest.csv](data_manifest.csv).
+  - **Kiểm gần trùng:** Đã tính lại toàn bộ **3.600 cặp** giữa `dev` và `pool`: **0 cặp** có khoảng cách `pHash Hamming <= 4`; khoảng cách nhỏ nhất là **16**. Các ID `scene-001`… được giữ để tương thích kết quả nhóm, nhưng thực chất là cụm pHash ước lượng (`<= 6`), **chưa xác nhận là những cảnh độc lập**. Minh chứng: [data_audit.json](contributions/2A202603183/evidence/data_audit.json).
 - **Quyền sử dụng & chia sẻ:**
   - `data_manifest.csv` ghi đủ 16 cột cho toàn bộ 150 ảnh kèm `source_url`, `source_item_id`, `license_ref` (CC BY 2.0: 28 ảnh; CC BY-SA 2.0: 11 ảnh; CC BY-NC 2.0: 22 ảnh; CC BY-NC-SA 2.0: 48 ảnh; CC BY-NC-ND 2.0: 33 ảnh; CC BY-ND 2.0: 8 ảnh) và `checksum` SHA-256 thực tế.
   - `rights_status = allowed`, `approved_use = lab`. Cờ `share_allowed` phân tách rõ: `yes` cho `CC BY / CC BY-SA`, `review` cho `CC BY-NC / CC BY-NC-SA` (chỉ minh họa phi thương mại trong lab), và `no` cho các ảnh `NoDerivs` (`CC BY-ND / CC BY-NC-ND`). Ảnh gốc trong `data/raw_subset/` không đưa lên Git (đã chặn qua `.gitignore`); các ảnh minh họa trong `evidence/figures/error_analysis_examples.png` đều chỉ dùng mẫu không thuộc `NoDerivs` và có ghi rõ `sample_id` + giấy phép.
   - **Quyền mô hình:** `torchvision` SSDlite320 (BSD-3-Clause), `CLIP` (MIT), `DINOv2` (Apache-2.0), `YOLO11m` (`ultralytics` AGPL-3.0, chỉ dùng nội bộ để tạo tín hiệu đối chiếu trong lab).
 - **Giới hạn dữ liệu:** Tập `pool` nhỏ (`120` ảnh), chủ yếu là ảnh tĩnh tổng quát trên Flickr thay cho camera hành trình thực tế (domain gap khi áp dụng lên ADAS/OMS).
+- **Kiểm chứng phần dữ liệu của Hoàng Nhật Anh:** `150/150` ảnh khớp SHA-256, kích thước và pHash; chạy lại `prepare_data.py` trong thư mục kiểm chứng tái tạo đúng manifest, splits và hai tệp GT. Việc tách `hidden_eval_gt.json` và kiểm AST là kiểm soát ở mức quy trình/mã nguồn, không phải khóa quyền truy cập hệ điều hành hoặc bằng chứng lịch sử không thể sửa. Kiểm Flickr hiện tại xác minh được 2/4 ảnh minh họa; 2 ảnh còn lại chưa truy xuất được tác giả/nguồn, cần tiếp tục xem xét khi chia sẻ. Xem [hồ sơ bàn giao cá nhân](contributions/2A202603183/README.md).
 
 ### Cài đặt và chạy lại
 

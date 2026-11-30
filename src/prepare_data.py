@@ -13,6 +13,7 @@ import zipfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import imagehash
 from PIL import Image
@@ -53,6 +54,11 @@ def download_file(url: str, dest: Path, timeout: int = 30) -> Path:
     if dest.exists() and dest.stat().st_size > 0:
         return dest
     tmp_path = dest.with_suffix(dest.suffix + ".part")
+    # The original COCO metadata uses HTTP and its HTTPS image hostname can
+    # have a certificate mismatch. Use the same official bucket over valid TLS.
+    parts = urlsplit(url)
+    if parts.hostname == "images.cocodataset.org":
+        url = "https://s3.amazonaws.com/images.cocodataset.org" + parts.path
     req = urllib.request.Request(url, headers={"User-Agent": "AutoCVAT-Day16-TrackA/1.0"})
     with urllib.request.urlopen(req, timeout=timeout) as resp, tmp_path.open("wb") as out:
         while True:
@@ -102,6 +108,8 @@ def _prepare_one_image(img_meta: dict[str, Any], images_dir: Path) -> tuple[int,
     raw_bytes = dest.read_bytes()
     sha256_hex = hashlib.sha256(raw_bytes).hexdigest()
     with Image.open(dest) as im:
+        if im.size != (int(img_meta["width"]), int(img_meta["height"])):
+            raise ValueError(f"Image dimensions do not match COCO metadata: {dest.name}")
         phash_hex = str(imagehash.phash(im.convert("RGB")))
     return int(img_meta["id"]), phash_hex, sha256_hex
 
@@ -109,7 +117,10 @@ def _prepare_one_image(img_meta: dict[str, Any], images_dir: Path) -> tuple[int,
 def assign_scene_groups(
     coco_ids: list[int], phashes: dict[int, str], thresh: int = DEFAULT_CONFIG.phash_dedup_thresh
 ) -> dict[int, str]:
-    """Assign scene-cluster group_id via greedy pHash similarity."""
+    """Assign heuristic pHash clusters; these are not verified scene identities.
+
+    The legacy 'scene-' IDs are retained to match the existing team artifacts.
+    """
     hashes = {i: imagehash.hex_to_hash(phashes[i]) for i in coco_ids}
     clusters: list[tuple[str, imagehash.ImageHash]] = []
     group_map: dict[int, str] = {}
@@ -162,6 +173,8 @@ def main() -> None:
     parser.add_argument("--total", type=int, default=DEFAULT_CONFIG.total_images)
     parser.add_argument("--dev-size", type=int, default=DEFAULT_CONFIG.dev_size)
     args = parser.parse_args()
+    if args.total <= 0 or not 0 < args.dev_size < args.total:
+        parser.error("Require total > 0 and 0 < dev-size < total")
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     IMAGES_DIR.mkdir(parents=True, exist_ok=True)
@@ -207,6 +220,11 @@ def main() -> None:
         for pi, ph in pool_hashes.items()
         if int(dh - ph) <= 4
     ]
+    if near_dups:
+        raise ValueError(
+            "Cross-split near-duplicates found; do not export an independent dev/pool split. "
+            "Group the related samples and agree a new split before rerunning selection."
+        )
 
     # Write exact 16-column day16-codex-v1 data_manifest.csv
     fieldnames = [
