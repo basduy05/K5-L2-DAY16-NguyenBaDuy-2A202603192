@@ -94,7 +94,18 @@ def score_small_disagreement(
     iou_match: float = DEFAULT_CONFIG.iou_match,
     small_area_px2: float = DEFAULT_CONFIG.small_area_px2,
 ) -> np.ndarray:
-    """Score pool images by unmatched small-person detections between Aux and Target."""
+    """Score pool images by unmatched small-person detections between Aux and Target.
+
+    Hai tầng tín hiệu (giữ nguyên hành vi đã khóa, chỉ ghi rõ để giải thích khi phản biện):
+      1. Tầng chính, bất đồng: nếu Aux (YOLO11m) có box person nhỏ (score >= aux_conf,
+         area < small_area_px2), điểm = tổng score các box nhỏ đó không khớp box Target
+         >= target_conf (IoU < iou_match). Bằng 0 nếu mọi box nhỏ của Aux đều đã khớp.
+      2. Tầng dự phòng, độ không chắc của Target: nếu Aux KHÔNG có box nhỏ nào, điểm =
+         0.05 * tổng score các box person nhỏ của SSDlite có score trong [0.10, target_conf).
+         Lưu ý: ảnh có rất nhiều box score thấp có thể đạt ~0.47, CHỒNG LẤN với tầng 1
+         (ví dụ coco-val-225670 ở rank 18 lấy điểm từ tầng này, không phải từ YOLO11m).
+    Xem `python -m src.analyze_methods` để biết ảnh nào trong top-K lấy điểm từ tầng nào.
+    """
     scores = np.zeros(len(pool_records), dtype=np.float32)
     for idx, rec in enumerate(pool_records):
         sid = rec["sample_id"]

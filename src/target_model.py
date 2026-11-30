@@ -129,8 +129,12 @@ def ensure_predictions() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]
     if AUX_PREDS_POOL_PATH.exists():
         aux_preds = json.loads(AUX_PREDS_POOL_PATH.read_text(encoding="utf-8"))
     else:
+        # Luôn dùng YOLO11m như protocol đã khóa. Trước đây máy không có file weights sẽ âm thầm
+        # rơi về yolo11n.pt (model khác) -> số liệu không tái lập. Nay nếu không có bản local,
+        # truyền tên "yolo11m.pt" để ultralytics tự tải đúng bản v8.4.0 release.
         local_w = SUBMISSION_ROOT / "yolo11m.pt"
-        weights = local_w if local_w.exists() else (FALLBACK_YOLO_WEIGHTS if FALLBACK_YOLO_WEIGHTS.exists() else Path("yolo11n.pt"))
+        weights = local_w if local_w.exists() else (FALLBACK_YOLO_WEIGHTS if FALLBACK_YOLO_WEIGHTS.exists() else Path("yolo11m.pt"))
+        print(f"[target_model] Auxiliary detector weights: {weights}")
         aux_preds = run_yolo_aux(pool_records, weights)
         AUX_PREDS_POOL_PATH.write_text(json.dumps(aux_preds, indent=2), encoding="utf-8")
 
